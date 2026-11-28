@@ -23,13 +23,13 @@ func on_body_entered(body:Node2D):
 		return
 	if body is Player:
 		Global.inv_manager.attempt_acquire(self,item_stored)
-
 func on_detect(): check_for_chasing = true
-func on_undetect(): check_for_chasing = true
+func on_undetect(): check_for_chasing = false
 func _process(_delta: float) -> void:
 	if delay_before_sentience > 0:
 		chasing = false
 		delay_before_sentience -= _delta
+		check_for_chasing = false
 		return
 	if get_overlapping_bodies().has(Main.instance.get_player()):
 		on_body_entered(Main.instance.get_player())
