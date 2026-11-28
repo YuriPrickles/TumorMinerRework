@@ -25,7 +25,6 @@ func _ready() -> void:
 var rotation_sweep_angle:float = deg_to_rad(135)
 func _physics_process(delta: float) -> void:
 	super(delta)
-	rotation = velocity.angle()
 func sword_tween():
 	var tween = create_tween()
 	tween.tween_property(self, "rotation", rotation_start + rotation_sweep_angle,swing_time).set_ease(Tween.EASE_OUT)

@@ -40,12 +40,6 @@ func _ready() -> void:
 func _physics_process(delta: float) -> void:
 	for body in get_overlapping_bodies():
 		check_collision(body)
-	#if multi_hit_delay > -1:
-		#multi_hit_timer += delta
-		#if multi_hit_timer > multi_hit_delay:
-			#for body in get_overlapping_bodies():
-				#on_body_enter(body)
-			#multi_hit_timer = 0
 	tick_down(delta)
 	movement()
 

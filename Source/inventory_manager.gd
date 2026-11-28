@@ -11,6 +11,8 @@ func _init() -> void:
 	inventory.resize(18)
 	inventory[0] = Pickaxe.new()
 	inventory[1] = Bonesaber.new()
+	inventory[2] = CopperSword.new()
+	inventory[3] = IronSword.new()
 	#inventory[0] = IronPickaxe.new()
 	#inventory[1] = RubyWand.new()
 	#inventory[2] = EmeraldWand.new()
