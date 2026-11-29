@@ -32,6 +32,7 @@ func apply_part_effect(plr:Player, currPart:Part) :
 	if has_sufficient_points(currPart.points, plr):
 		plr.plr_parts.append(currPart)
 		spend_points(currPart.points, plr)
+		currPart.on_apply()
 	else : return
 
 var count:int
@@ -49,7 +50,6 @@ func on_input(event:InputEvent,plr:Player) -> void: pass
 func on_enemy_hurt(enemy:Enemy): pass
 
 func part_effects(plr:Player): pass
-
 
 func has_sufficient_points(newPoints:int, plr:Player) -> bool : 
 	if (self.points + newPoints <= plr.plr_points) :
