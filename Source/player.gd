@@ -284,6 +284,7 @@ func knockless_hurt(elm:ElementalType):
 func true_damage(dmg:int):
 	Global.run_info.health -= dmg
 	Global.popup_text(str(dmg),position,Color.WHITE)
+	Global.trigger_combat_state()
 	check_for_death()
 
 func check_for_death():

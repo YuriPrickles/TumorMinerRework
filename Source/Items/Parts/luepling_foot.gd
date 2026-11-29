@@ -1,7 +1,8 @@
 class_name LueplingFoot
 extends Part
 
-#@export 
+var randInx = RandomNumberGenerator.new()
+var upperLimit = 100 #Can be adjusted with more luepling foot stacks
 
 func _init(stk:int = 1) -> void:
 	super(stk)
@@ -15,5 +16,10 @@ func apply_effects(plr:Player):
 func reset_effect(plr:Player):
 	pass
 
+var currRand:int
 func on_hurt(plr:Player) -> bool : 
+	currRand = randInx.randi() % upperLimit
+	if (currRand > upperLimit/2):
+		return true
+	else : return false 
 	return false
