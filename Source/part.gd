@@ -1,10 +1,19 @@
 class_name Part
 extends Item
 
-var heal_amount:int
-var points:int
-
-var part_type:String
+#Determines type of effect the part will give
+@export var part_type:String
+@export var heal_amount:int
+#Identifier for individual parts, will allow specific parts to be removed 
+@export var part_id:String
+#Used to determine upper-limit of parts tumor can equip
+@export var points:int
+@export var effect_timer:float
+@export var cooldown: float
+@export var disabled: bool = false
+#@export var part_inventory:Array[Part]
+var effect_type: partEffects
+enum partEffects {health, blocker, dmg, resist}
 
 func _init(stk:int = 1) -> void:
 	if get_item_class_name() != "Part":
@@ -23,9 +32,22 @@ func get_texture() -> Texture2D:
 
 func part_effects(plr:Player):
 	pass
+func apply_part_effect(plr:Player, currPart:Part) : return
+func remove_part_effect(plr:Player, currPart:Part) : return
+func on_process(plr:Player, delta:float) : return
 
-func reset_effect(plr:Player):
-	pass
+
+func has_sufficient_points(newPoints:int, plr:Player) -> bool : 
+	if (self.points + newPoints <= plr.plr_points) :
+		return true
+	else : return false
+
+func allocate_points(currPoints:int, plr:Player) -> void :
+	plr.plr_points += currPoints
+	return
+
+func spend_points(newPoints:int, plr:Player) -> void :
+	plr.plr_points -= newPoints
 
 func use_item(plr:Player) -> bool:
 	await super(plr)
@@ -34,10 +56,19 @@ func use_item(plr:Player) -> bool:
 	Global.run_info.build.parts.append(self)
 	return true
 
-func can_use_shift() -> bool:
-	return false
-
 func can_use_item() -> bool:
 	if not Global.run_info.build.can_fit_capacity(points):
 		return false
 	return true
+
+func has_part(plr:Player, target:Part) -> bool : 
+	for currPart in plr.plr_parts : 
+		if (currPart == target) : return true
+	return false 
+
+func is_part(target:Part) -> bool :
+	if (self == target): return true
+	else: return false
+
+func can_use_shift() -> bool:
+	return false

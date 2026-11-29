@@ -18,6 +18,9 @@ var move_points:PackedVector2Array
 var current_point:int
 var current_cell:Vector2i
 var target_cell:Vector2i
+
+var atk : float 
+var def : float
 var global_iframes:float
 var enemy_statuses : Array[StatusEffect]
 var static_immunities:Array[StaticIFrameInfo]
@@ -33,6 +36,7 @@ func _ready() -> void:
 		current_cell = pos_to_cell(global_position)
 		target_cell = current_cell
 	lambda.call_deferred()
+	prepare_stats()
 
 func _physics_process(delta: float) -> void: pass
 func _process(delta: float) -> void:
@@ -147,7 +151,7 @@ func get_current_tile() -> Vector2i:
 
 func suffer_effect(effect:StatusEffect) -> void :
 	#print(effect)
-	StatusEffect.add_effect(enemy_statuses, effect)
+	StatusEffect.add_effect(enemy_statuses, effect, null, self)
 	#print(plr_statuses.active_effects.has(effect))
 	#print(plr_statuses.active_effects.get(effects.burned))
 
@@ -166,6 +170,21 @@ func is_mineable(target_tile:Vector2i):
 func on_mine(strength:int):
 	pass
 
+func prepare_stats() -> void :
+	atk = 1.0
+	def = 1.0
+
+func getEnemy_atk() -> float :
+	return atk
+
+func getEnemy_def() -> float:
+	return def
+
+func setEnemy_atk(mod:float) -> void:
+	atk += mod
+
+func setEnemy_def(mod:float) -> void:
+	def += mod
 class StaticIFrameInfo:
 	var projectile_type:Script
 	var time:float
