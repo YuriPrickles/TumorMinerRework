@@ -32,8 +32,21 @@ func get_texture() -> Texture2D:
 
 func part_effects(plr:Player):
 	pass
-func apply_part_effect(plr:Player, currPart:Part) : return
-func remove_part_effect(plr:Player, currPart:Part) : return
+func apply_part_effect(plr:Player, currPart:Part) : 
+	if has_sufficient_points(currPart.points, plr):
+		plr.plr_parts.append(currPart)
+		spend_points(currPart.points, plr)
+	else : return
+
+var count:int
+func remove_part_effect(plr:Player, currPart:Part) : 
+	count = 0
+	for part in plr.plr_parts:
+		if (part == currPart):
+			allocate_points(part.points, plr)
+			plr.plr_parts.pop_at(count)
+		else : count += 1
+
 func on_process(plr:Player, delta:float) : return
 
 
