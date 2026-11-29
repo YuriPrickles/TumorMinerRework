@@ -18,6 +18,6 @@ func use_item(plr:Player) -> bool:
 func add_recipes():
 	var recipe = Recipe.new()
 	recipe.add_ingredient(Wood, 5)
-	recipe.add_ingredient(IronBar, 2)
+	recipe.add_ingredient(IronSword, 1)
 	recipe.set_result(Spear.new())
 	recipe.register()
