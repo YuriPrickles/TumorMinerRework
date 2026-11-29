@@ -2,6 +2,7 @@ class_name RunInfo
 extends Resource
 
 var depth: int = 1
+var max_health:int = 100
 var health: int = 100
 var build: Build = Build.new()
 

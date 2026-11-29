@@ -46,6 +46,7 @@ func remove_part_effect(plr:Player, currPart:Part) :
 func on_process(plr:Player, delta:float) : return
 func on_hurt(plr:Player) : return false
 func on_input(event:InputEvent,plr:Player) -> void: pass
+func on_enemy_hurt(enemy:Enemy): pass
 
 func part_effects(plr:Player): pass
 

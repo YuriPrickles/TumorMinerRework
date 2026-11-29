@@ -10,7 +10,7 @@
 [ext_resource type="PackedScene" uid="uid://dinl76e0yis8" path="res://Source/parts_menu_ui.tscn" id="6_r8bwp"]
 [ext_resource type="PackedScene" uid="uid://c7heybv5eqhc2" path="res://Source/audio.tscn" id="8_phq82"]
 
-[node name="Main" type="Node" unique_id=1688167972 node_paths=PackedStringArray("fader", "crafting_ui", "parts_menu_ui", "ui", "audio")]
+[node name="Main" type="Node" unique_id=1688167972 node_paths=PackedStringArray("fader", "crafting_ui", "parts_menu_ui", "info_hud", "ui", "audio")]
 process_mode = 3
 script = ExtResource("1_kvypo")
 game_over_scene = ExtResource("2_b67gl")
@@ -18,6 +18,7 @@ floor_scene = ExtResource("1_wkcc7")
 fader = NodePath("UI/Fader")
 crafting_ui = NodePath("UI/CraftingUI")
 parts_menu_ui = NodePath("UI/PartsMenuUI")
+info_hud = NodePath("UI/InfoHUD")
 ui = NodePath("UI")
 audio = NodePath("Audio")
 

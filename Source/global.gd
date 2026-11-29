@@ -43,12 +43,13 @@ func get_current_item() -> Item:
 	return inv_manager.inventory[current_item_index]
 
 func _process(delta: float) -> void:
+	Main.instance
 	if not pause_health_drain:
 		var plr = Main.instance.get_player()
 		health_drain_timer += delta
 		if health_drain_timer >= base_health_drain_delay:
 			health_drain_timer = 0
-			plr.knockless_hurt(ElementalType.ET_Neutral.new(1,plr))
+			plr.true_damage(1)
 	if not get_tree().paused:
 		combat_chill_timer -= delta
 		if combat_chill_timer <= 0 and level_state != LevelState.BOSS:

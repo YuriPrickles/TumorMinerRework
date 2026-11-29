@@ -281,18 +281,13 @@ func knockless_hurt(elm:ElementalType):
 	Global.run_info.health -= (elm.damage - (self.get_plr_Def()))
 	Global.popup_text(str(elm.damage),position,elm.color)
 	check_for_death()
-	#if Global.run_info.health <= 0:
-		#c_state = State.DYING
-		#player_anim.stop()
-		#player_anim.play("death")
-		#await player_anim.animation_finished
-		#Main.instance.game_over()
-
-func true_damage(dmg:float):
+func true_damage(dmg:int):
 	Global.run_info.health -= dmg
+	Global.popup_text(str(dmg),position,Color.WHITE)
 	check_for_death()
 
 func check_for_death():
+	if c_state == State.DYING: return
 	if Global.run_info.health <= 0:
 		c_state = State.DYING
 		player_anim.stop()
@@ -303,7 +298,7 @@ func check_for_death():
 func heal(value):
 	if c_state == State.DYING:
 		return
-	Global.run_info.health += value
+	Global.run_info.health = min(Global.run_info.max_health, Global.run_info.health + value)
 
 #Call this function from your enemy to give the player a status!
 func suffer_effect(effect:StatusEffect) -> void :
