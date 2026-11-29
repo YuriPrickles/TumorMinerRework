@@ -119,28 +119,28 @@ ITEM_TATTEREDFLYWINGS=Tattered Fly Wings
 ITEM_DESC_TATTEREDFLYWINGS=Can be crafted into Fly Wings.
 
 ITEM_FLYWINGS=Fly Wings
-ITEM_DESC_FLYWINGS=Heals 15. Allows flying over rock nodes.
+ITEM_DESC_FLYWINGS=Heals 55. Allows flying over rock nodes.
 
 ITEM_BATLEG=Bat Leg
-ITEM_DESC_BATLEG=Heals 20. +10% speed. Press SPACE for a dash with a 3s cooldown.
+ITEM_DESC_BATLEG=Heals 40. +10% speed. Press SPACE for a dash with a 3s cooldown.
 
 ITEM_BATBITERS=Bat Biters
-ITEM_DESC_BATBITERS=Heals 10. Chance to heal when hitting enemies with melee weapons.
+ITEM_DESC_BATBITERS=Heals 35. Chance to heal when hitting enemies with melee weapons.
 
 ITEM_LUEPLINGFOOT=Lüpling Foot
-ITEM_DESC_LUEPLINGFOOT=Heals 20. Chance to negate damage taken.
+ITEM_DESC_LUEPLINGFOOT=Heals 30. Chance to negate damage taken.
 
 ITEM_LUEPLINGEYE=Lüpling Eye
-ITEM_DESC_LUEPLINGEYE=Heals 5. Chance to find Clay when mining rocks.
+ITEM_DESC_LUEPLINGEYE=Heals 15. Chance to find Clay when mining rocks.
 
-ITEM_LUEPLINGEYE=Lüpling Fangs
-ITEM_DESC_LUEPLINGEYE=Heals 10. Debuffs inflicted on enemies are longer.
+ITEM_LUEPLINGFANGS=Lüpling Fangs
+ITEM_DESC_LUEPLINGFANGS=Heals 25. Debuffs inflicted on enemies are longer.
 
 ITEM_SULFURLUNGS=Sulfur Lungs
 ITEM_DESC_SULFURLUNGS=Heals 25. Great resistance to Sulfur. Weaker to fire.
 
-ITEM_SULFURLUNGS=Sulfur Glands
-ITEM_DESC_SULFURLUNGS=Heals 15. +2 base damage to all Sulfur attacks.
+ITEM_SULFURGLANDS=Sulfur Glands
+ITEM_DESC_SULFURGLANDS=Heals 35. +2 base damage to all Sulfur attacks.
 
 ITEM_COALRATBRAIN=Coal Rat Brain
 ITEM_DESC_COALRATBRAIN=Heals 10. +50 Max HP. ALL Status Effects last 50% longer.

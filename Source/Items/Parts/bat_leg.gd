@@ -6,7 +6,7 @@ var MAX_COOLDOWN:float = 4
 
 func _init(stk:int = 1) -> void:
 	super(stk)
-	heal_amount = 20
+	heal_amount = 40
 	points = 4
 
 func apply_effects(plr:Player):

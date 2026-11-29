@@ -2,7 +2,7 @@ class_name FlyWings
 extends Part
 func _init(stk:int = 1) -> void:
 	super(stk)
-	heal_amount = 15
+	heal_amount = 55
 	points = 5
 
 func reset_effects(plr:Player):

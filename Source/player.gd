@@ -280,9 +280,9 @@ func knockless_hurt(elm:ElementalType):
 		return
 	var dmg_value:int = elm.damage
 	if not elm.status_damage:
-		dmg_value = roundi(max(1, elm.damage - (self.get_plr_Def())))
 		for part in plr_parts:
 			part.on_hurt(self, elm)
+		dmg_value = roundi(max(1, elm.damage - (self.get_plr_Def())))
 	Global.run_info.health -= dmg_value
 	Global.popup_text(str(dmg_value),position,elm.color)
 	check_for_death()

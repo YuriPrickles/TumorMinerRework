@@ -6,7 +6,7 @@ var upperLimit = 100 #Can be adjusted with more luepling foot stacks
 
 func _init(stk:int = 1) -> void:
 	super(stk)
-	heal_amount = 20
+	heal_amount = 30
 	points = 2
 	part_type = "lueplingfoot"
 

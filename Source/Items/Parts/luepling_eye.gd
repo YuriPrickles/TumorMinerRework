@@ -2,7 +2,7 @@ class_name LueplingEye
 extends Part
 func _init(stk:int = 1) -> void:
 	super(stk)
-	heal_amount = 5
+	heal_amount = 15
 	points = 2
 	
 func on_rock_break(plr:Player,rock:RockNode) -> void:

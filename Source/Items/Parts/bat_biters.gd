@@ -2,7 +2,7 @@ class_name BatBiters
 extends Part
 func _init(stk:int = 1) -> void:
 	super(stk)
-	heal_amount = 10
+	heal_amount = 35
 	points = 3
 
 func on_enemy_hurt(enemy:Enemy, elm:ElementalType, source:Variant) -> void:
