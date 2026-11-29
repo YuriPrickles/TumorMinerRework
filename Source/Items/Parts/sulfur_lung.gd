@@ -1,5 +1,7 @@
 class_name SulfurLung extends Part
 
+var burn_dmg_mult = 1.5
+
 func _init(stk:int = 1) -> void :
 	super(stk)
 	heal_amount = 5
@@ -15,6 +17,11 @@ func reset_effect(plr:Player):
 func on_hurt(plr:Player, elm:ElementalType) -> bool:
 	for part in plr.plr_parts:
 		if part is SulfurLung:
-			elm.damage = 0
-			return true
+			if (elm is ElementalType.ET_Fire):
+				elm.damage = elm.damage * burn_dmg_mult
+				return true
+			else : if (elm is ElementalType.ET_Sulfur):
+				elm.damage = 0
+				return true
+			else : return false
 	return false
