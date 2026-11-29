@@ -8,9 +8,6 @@ extends Item
 @export var part_id:String
 #Used to determine upper-limit of parts tumor can equip
 @export var points:int
-@export var effect_timer:float
-@export var cooldown: float
-@export var disabled: bool = false
 #@export var part_inventory:Array[Part]
 var effect_type: partEffects
 enum partEffects {health, blocker, dmg, resist}
@@ -30,8 +27,6 @@ func get_texture() -> Texture2D:
 		get_item_class_name().to_snake_case()
 		])
 
-func part_effects(plr:Player):
-	pass
 
 func apply_part_effect(plr:Player, currPart:Part) : 
 	if has_sufficient_points(currPart.points, plr):
@@ -51,6 +46,9 @@ func remove_part_effect(plr:Player, currPart:Part) :
 func on_process(plr:Player, delta:float) : return
 func on_hurt(plr:Player) : return false
 
+func part_effects(plr:Player): pass
+
+func on_input(event:InputEvent,plr:Player) -> void: pass
 
 func has_sufficient_points(newPoints:int, plr:Player) -> bool : 
 	if (self.points + newPoints <= plr.plr_points) :
@@ -76,7 +74,7 @@ func can_use_item() -> bool:
 		return false
 	return true
 
-func has_part(plr:Player, target:Part) -> bool : 
+static func has_part(plr:Player, target:Part) -> bool : 
 	for currPart in plr.plr_parts : 
 		if (currPart == target) : return true
 	return false 

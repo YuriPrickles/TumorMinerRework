@@ -5,7 +5,8 @@ extends CharacterBody2D
 @export var hand_spot: Marker2D
 @export var player_sprite: Sprite2D
 @export var plr_statuses: Array[StatusEffect]
-@export var plr_parts: Array[Part]
+
+var plr_parts: Array[Part] = Global.run_info.build.parts
 
 @export var plr_points:int = 10
 const SPEED = 300.0
@@ -35,6 +36,9 @@ var stagger: bool:
 var stagger_timer: float = 0
 var stagger_delay: float = 0.2
 var knockback_velocity: Vector2
+
+var iframe_timer:float= 0.0
+var IFRAMES:float = 5 / 60
 
 ##For the purposes of using player position in local_to_map functions.
 var small_position_offset: Vector2 = Vector2(0,1)
@@ -108,13 +112,6 @@ func _physics_process(delta: float) -> void:
 	if not held_item.animating:
 		hand_spot.scale.x = (-1 if aim_to_mouse().x < 0 else 1)
 	
-	#Limb Logic
-	if Input.is_action_just_pressed("dash"):
-		print("Dash Triggered")
-		for part in plr_parts : 
-			if part.part_type == "batleg":
-				part.on_dash_pressed(self)
-
 	#region Limb Logic
 	
 	#Arms
@@ -160,17 +157,19 @@ func _physics_process(delta: float) -> void:
 		#knockback_velocity = Vector2.ZERO
 	
 	var direction := Input.get_vector("left", "right","up","down")
-	if not stagger:
+	if not stagger :
 		rotation += (-PI / 12 * sign(direction.x) - rotation) * delta * 5
 		rotation = clamp(rotation, -PI / 12, PI / 12)
+		knockback_velocity = Vector2.ZERO
 		if direction:
 			velocity = direction * SPEED * speed_mult
 			player_anim.play("walk")
 		else:
 			velocity = velocity.move_toward(Vector2.ZERO, SPEED / 3)
 			player_anim.play("idle")
-	else:
+	if stagger or knockback_velocity != Vector2.ZERO:
 		velocity = knockback_velocity
+		#knockback_velocity = knockback_velocity.move_toward(Vector2.ZERO, SPEED / 3)
 	move_and_slide()
 
 var tickDuration : float
@@ -178,6 +177,8 @@ func _process(delta: float) -> void:
 	if c_state == State.DYING:
 		return
 	tickDuration += delta
+	if iframe_timer > 0:
+		iframe_timer -= delta
 	#prepare_stats()
 	#print(fmod(tickDuration, 100))
 	#if (fmod(tickDuration, 100) > 1) :
@@ -224,6 +225,8 @@ func get_targeted_interactable() -> Interactable:
 func _input(event: InputEvent) -> void:
 	if c_state == State.DYING:
 		return
+	for part in plr_parts:
+		part.on_input(event,self)
 	#region Inventory Control
 	if event.is_action_pressed("drop_item") and Global.get_current_item():
 		var pickup = Pickup.new_pickup(Global.get_current_item(),position)
@@ -261,12 +264,13 @@ func aim_to_mouse() -> Vector2:
 
 
 func hurt(elm:ElementalType, source_position:Vector2, kb_force = 500):
-	if stagger or c_state == State.DYING: return
+	if iframe_timer > 0 or c_state == State.DYING: return
 	for part in plr_parts:
-		if (part.part_id == "lueplingfoot") :
+		if part is LueplingFoot :
 			if (part.on_hurt(self)) : return
 	Global.trigger_combat_state()
 	stagger_timer = stagger_delay
+	iframe_timer = IFRAMES
 	#Test using player position for separting status vs. enemy damage
 	#Revamp atk/def stat for player and enemies
 	knockback_velocity = position.direction_to(source_position) * -kb_force

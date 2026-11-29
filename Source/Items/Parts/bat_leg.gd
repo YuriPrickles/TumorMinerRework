@@ -1,13 +1,15 @@
 class_name BatLeg
 extends Part
 
+var cooldown:float = 0.0
+var MAX_COOLDOWN:float = 4
+
 func _init(stk:int = 1) -> void:
 	super(stk)
+	max_stack = 10
 	heal_amount = 20
-	points = 2
+	points = 4
 	part_type = "batleg"
-	cooldown = 7.0
-	effect_timer = 3.0
 
 func apply_effects(plr:Player):
 	plr.speed_mult += 1.05
@@ -15,27 +17,19 @@ func apply_effects(plr:Player):
 func reset_effect(plr:Player):
 	plr.speed_mult -= 1.05
 
-func end_cooldown(plr:Player):
-	self.disabled = false
-	cooldown = 7.0
 
 func on_process(plr:Player, delta:float):
-	if (effect_timer > 0 and self.disabled):
-		effect_timer -= delta
-		return
-	
-	if (self.disabled):
-		reset_effect(plr)
-	self.cooldown -= delta
-	if (self.cooldown <= 0):
-		end_cooldown(plr)
+	if (cooldown > 0):
+		cooldown -= delta
 	
 
 #Spacebar
-func on_dash_pressed(plr:Player) -> void : 
-	print("Dash Detected in BatLeg")
-	for part in plr.plr_parts:
-		if (part.part_type == "batleg" and not part.disabled) :
-			print("DASH ACTIVATED")
-			apply_effects(plr)
-			part.disabled = true
+func on_input(event:InputEvent,plr:Player) -> void: 
+	if event.is_action_pressed("dash") and cooldown <= 0:
+		plr.stagger_timer = plr.stagger_delay
+		plr.knockback_velocity = plr.velocity * 3
+		cooldown = MAX_COOLDOWN
+	#for part in plr.plr_parts:
+		#print(part.get_item_class_name())
+		#if (part is BatLeg and cooldown):
+			#print("DASH ACTIVATED")
