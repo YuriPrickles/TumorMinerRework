@@ -24,8 +24,12 @@ func _process(delta: float) -> void:
 func on_mine(value, plr:Player):
 	animation_player.stop()
 	animation_player.play("hit")
+	for part in plr.plr_parts:
+		part.on_rock_mine(plr,self)
 	health -= value
 	if health <= 0:
+		for part in plr.plr_parts:
+			part.on_rock_break(plr,self)
 		break_rock()
 
 func break_rock():

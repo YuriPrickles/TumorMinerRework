@@ -1,3 +1,4 @@
+class_name PartsMenuUI
 extends Control
 
 var displayed_part:Part
@@ -8,6 +9,7 @@ var connected_part_container:PartContainer
 @export var remove_button: Button
 @export var part_container_list: VBoxContainer
 @export var capacity_bar: ProgressBar
+@export var capacity_label: RichTextLabel
 
 @export var part_container_scene: PackedScene
 # Called when the node enters the scene tree for the first time.
@@ -28,14 +30,19 @@ func display_part_containers():
 	capacity_bar.value = Global.run_info.build.get_current_capacity()
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
-	pass
+	capacity_label.text = "Tumor Capacity: %s / %s" % [
+		Global.run_info.build.get_current_capacity(),
+		Global.run_info.build.capacity]
 
 func open_menu():
 	show()
 	display_part_containers()
+	get_tree().paused = true
 
 func close_menu():
 	hide()
+	if not Main.instance.in_menu:
+		get_tree().paused = false
 
 func part_selected(part:PartContainer):
 	print("yo")
@@ -49,8 +56,9 @@ func remove_button_pressed():
 	if not (displayed_part and connected_part_container): return
 	Global.run_info.build.parts.erase(displayed_part)
 	connected_part_container.queue_free()
-	displayed_part.reset_effect(Main.instance.get_player())
+	displayed_part.reset_effects(Main.instance.get_player())
 	displayed_part = null
 	part_name.text= ""
 	description.text = ""
 	item_texture.texture = null
+	display_part_containers()

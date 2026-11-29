@@ -32,7 +32,8 @@ func open_crafting():
 
 func close_crafting():
 	hide()
-	get_tree().paused = false
+	if not Main.instance.in_menu:
+		get_tree().paused = false
 
 func reload():
 	if target_recipe and not target_recipe.check_craftable():

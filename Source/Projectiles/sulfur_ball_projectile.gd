@@ -6,7 +6,7 @@ func on_collide_wall():
 
 func on_collide_player(plr:Player) -> bool:
 	if super(plr):
-		plr.suffer_effect(Sulfured.new(2))
+		plr.suffer_effect(Sulfured.new(5))
 		return true
 	return false
 func on_collide_enemy(enemy:Enemy):

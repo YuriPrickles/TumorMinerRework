@@ -1,10 +1,9 @@
 [gd_scene format=3 uid="uid://dinl76e0yis8"]
 
 [ext_resource type="PackedScene" uid="uid://c55ffyrdrt1b7" path="res://Source/part_container.tscn" id="1_7gp4l"]
-[ext_resource type="Texture2D" uid="uid://r42jjc0srpn1" path="res://Assets/Graphics/Gameplay/Items/bonesaber.png" id="1_jw0vt"]
 [ext_resource type="Script" uid="uid://bdmlduy1epd3p" path="res://Source/parts_menu_ui.gd" id="1_uiamn"]
 
-[node name="PartsMenuUI" type="Control" unique_id=588153663 node_paths=PackedStringArray("part_name", "description", "item_texture", "remove_button", "part_container_list", "capacity_bar")]
+[node name="PartsMenuUI" type="Control" unique_id=588153663 node_paths=PackedStringArray("part_name", "description", "item_texture", "remove_button", "part_container_list", "capacity_bar", "capacity_label")]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -17,8 +16,9 @@ part_name = NodePath("MarginContainer/Panel/VBoxContainer/MarginContainer2/VBoxC
 description = NodePath("MarginContainer/Panel/VBoxContainer/MarginContainer2/VBoxContainer/Description")
 item_texture = NodePath("MarginContainer/Panel/VBoxContainer/MarginContainer2/VBoxContainer/ItemTexture")
 remove_button = NodePath("MarginContainer/Panel/VBoxContainer/MarginContainer2/VBoxContainer/RemoveButton")
-part_container_list = NodePath("MarginContainer/Panel/VBoxContainer/MarginContainer/VBoxContainer/PartContainerList")
+part_container_list = NodePath("MarginContainer/Panel/VBoxContainer/MarginContainer/VBoxContainer/ScrollContainer/PartContainerList")
 capacity_bar = NodePath("MarginContainer/Panel/VBoxContainer/MarginContainer/VBoxContainer/CapacityBar")
+capacity_label = NodePath("MarginContainer/Panel/VBoxContainer/MarginContainer/VBoxContainer/CapacityBar/CapacityLabel")
 part_container_scene = ExtResource("1_7gp4l")
 
 [node name="MarginContainer" type="MarginContainer" parent="." unique_id=17962313]
@@ -66,8 +66,25 @@ step = 1.0
 value = 3.0
 show_percentage = false
 
-[node name="PartContainerList" type="VBoxContainer" parent="MarginContainer/Panel/VBoxContainer/MarginContainer/VBoxContainer" unique_id=1613778991]
+[node name="CapacityLabel" type="RichTextLabel" parent="MarginContainer/Panel/VBoxContainer/MarginContainer/VBoxContainer/CapacityBar" unique_id=1324047333]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/normal_font_size = 32
+text = "Tumor Capacity: x/16"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ScrollContainer" type="ScrollContainer" parent="MarginContainer/Panel/VBoxContainer/MarginContainer/VBoxContainer" unique_id=1491004660]
 layout_mode = 2
+size_flags_vertical = 3
+
+[node name="PartContainerList" type="VBoxContainer" parent="MarginContainer/Panel/VBoxContainer/MarginContainer/VBoxContainer/ScrollContainer" unique_id=1613778991]
+layout_mode = 2
+size_flags_horizontal = 3
 
 [node name="MarginContainer2" type="MarginContainer" parent="MarginContainer/Panel/VBoxContainer" unique_id=2127050535]
 layout_mode = 2
@@ -84,7 +101,7 @@ layout_mode = 2
 layout_mode = 2
 theme_override_font_sizes/normal_font_size = 48
 bbcode_enabled = true
-text = "[center]bwuhhhh"
+text = "[center]Select a part to view"
 fit_content = true
 scroll_active = false
 autowrap_mode = 2
@@ -93,16 +110,14 @@ autowrap_mode = 2
 custom_minimum_size = Vector2(256, 256)
 layout_mode = 2
 size_flags_horizontal = 4
-texture = ExtResource("1_jw0vt")
 
 [node name="Description" type="RichTextLabel" parent="MarginContainer/Panel/VBoxContainer/MarginContainer2/VBoxContainer" unique_id=1927710566]
 layout_mode = 2
 theme_override_font_sizes/normal_font_size = 48
 bbcode_enabled = true
-text = "[center]guhhh"
+text = "[center]"
 fit_content = true
 scroll_active = false
-autowrap_mode = 1
 
 [node name="RemoveButton" type="Button" parent="MarginContainer/Panel/VBoxContainer/MarginContainer2/VBoxContainer" unique_id=1620013362]
 custom_minimum_size = Vector2(240, 0)

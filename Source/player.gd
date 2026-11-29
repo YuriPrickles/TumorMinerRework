@@ -21,7 +21,9 @@ var pickups:Array[Pickup]
 #AFFECTS BY PARTS ONLY
 var atk : int = 1
 var def : int = 1
-
+var brick_defense: int:
+	get:
+		return floori(Global.inv_manager.get_item_count(Brick) / 10)
 #Stat modifiers that are used to apply buffs, 
 #can be positive OR negative depending on result of all active buffs
 #AFFECTED BY STATUSES ONLY
@@ -38,7 +40,7 @@ var stagger_delay: float = 0.2
 var knockback_velocity: Vector2
 
 var iframe_timer:float= 0.0
-var IFRAMES:float = 25 / 60
+var IFRAMES:float = 0.2
 
 ##For the purposes of using player position in local_to_map functions.
 var small_position_offset: Vector2 = Vector2(0,1)
@@ -244,8 +246,8 @@ func _input(event: InputEvent) -> void:
 	if event.is_action_pressed("change_invrow"):
 		invmgr.current_row += 1
 		if invmgr.current_row >= invmgr.max_invrows:
-			invmgr.current_row = 0
 			Global.current_item_index -= Global.inv_manager.get_invrow_offset()
+			invmgr.current_row = 0
 		else:
 			Global.current_item_index += Global.inv_manager.get_invrow_offset()
 	if old_item != Global.get_current_item():
@@ -264,8 +266,6 @@ func aim_to_mouse() -> Vector2:
 
 func hurt(elm:ElementalType, source_position:Vector2, kb_force = 500):
 	if iframe_timer > 0 or c_state == State.DYING: return
-	for part in plr_parts:
-		part.on_hurt(self, elm)
 	Global.trigger_combat_state()
 	stagger_timer = stagger_delay
 	iframe_timer = IFRAMES
@@ -278,8 +278,13 @@ func hurt(elm:ElementalType, source_position:Vector2, kb_force = 500):
 func knockless_hurt(elm:ElementalType):
 	if c_state == State.DYING:
 		return
-	Global.run_info.health -= (elm.damage - (self.get_plr_Def()))
-	Global.popup_text(str(elm.damage),position,elm.color)
+	var dmg_value:int = elm.damage
+	if not elm.status_damage:
+		dmg_value = roundi(max(1, elm.damage - (self.get_plr_Def())))
+		for part in plr_parts:
+			part.on_hurt(self, elm)
+	Global.run_info.health -= dmg_value
+	Global.popup_text(str(dmg_value),position,elm.color)
 	check_for_death()
 func true_damage(dmg:int):
 	Global.run_info.health -= dmg
@@ -290,6 +295,8 @@ func check_for_death():
 	if c_state == State.DYING: return
 	if Global.run_info.health <= 0:
 		c_state = State.DYING
+		Main.instance.crafting_ui.close_crafting()
+		Main.instance.parts_menu_ui.close_menu()
 		player_anim.stop()
 		player_anim.play("death")
 		await player_anim.animation_finished
@@ -303,6 +310,8 @@ func heal(value):
 
 #Call this function from your enemy to give the player a status!
 func suffer_effect(effect:StatusEffect) -> void :
+	for part in plr_parts:
+		part.on_suffer_effect(self, effect)
 	StatusEffect.add_effect(plr_statuses, effect, self, null)
 
 func save_effects() -> void:
@@ -310,6 +319,8 @@ func save_effects() -> void:
 
 func retrieve_effects() -> void:
 	plr_statuses = Global.load_plr_effects()
+	for status in plr_statuses:
+		status.on_refresh_floor(plr_statuses,self,null)
 
 ##Returns a Vector2i position on the tilemap. Use map_to_local to actually do things with it.
 func get_current_tile() -> Vector2i:
@@ -327,10 +338,10 @@ func react_to_element(type:ElementalType,is_status:bool = false):
 	pass
 
 func get_plr_Atk() -> float :
-	return self.atk * self.atk_mod
+	return roundi(self.atk * self.atk_mod)
 
 func get_plr_Def() -> float : 
-	return self.def * self.def_mod
+	return roundi((self.def + brick_defense) * self.def_mod)
 
 func prepare_stats() -> void :
 	self.atk_mod = 1.0
@@ -340,7 +351,7 @@ func apply_plr_atkMod(newMod:float) -> void:
 	self.atk_mod += newMod
 
 func apply_plr_defMod(newMod:float) -> void:
-	self.atkDef += newMod
+	self.def_mod += newMod
 
 func apply_plr_speedMod(newMod: float) -> void:
 	self.speed_mult = newMod

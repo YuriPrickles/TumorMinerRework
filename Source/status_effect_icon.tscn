@@ -1,0 +1,45 @@
+[gd_scene format=3 uid="uid://rw6gxtvptgkn"]
+
+[ext_resource type="Texture2D" uid="uid://b354uj2npmoah" path="res://Assets/Graphics/Gameplay/StatusIcons/burned.png" id="1_gt572"]
+[ext_resource type="Script" uid="uid://bq1hxc7dpox6g" path="res://Source/status_effect_icon.gd" id="2_s6lwb"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_v3b0y"]
+bg_color = Color(0.6, 0.6, 0.6, 0)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_coxhp"]
+bg_color = Color(1, 1, 0, 1)
+
+[node name="TextureRect" type="TextureRect" unique_id=781632395 node_paths=PackedStringArray("timer_bar", "stack_text")]
+custom_minimum_size = Vector2(64, 64)
+custom_maximum_size = Vector2(64, 64)
+offset_right = 64.0
+offset_bottom = 64.0
+texture = ExtResource("1_gt572")
+script = ExtResource("2_s6lwb")
+timer_bar = NodePath("TimerBar")
+stack_text = NodePath("StackText")
+
+[node name="TimerBar" type="ProgressBar" parent="." unique_id=1084993292]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 5.0
+grow_horizontal = 2
+theme_override_styles/background = SubResource("StyleBoxFlat_v3b0y")
+theme_override_styles/fill = SubResource("StyleBoxFlat_coxhp")
+value = 50.0
+show_percentage = false
+
+[node name="StackText" type="RichTextLabel" parent="." unique_id=661873190]
+layout_mode = 0
+offset_left = -40.0
+offset_top = 9.0
+offset_bottom = 54.0
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/normal_font_size = 32
+text = "x2"
+fit_content = true
+scroll_active = false
+horizontal_alignment = 1
+vertical_alignment = 1

@@ -1,0 +1,36 @@
+[gd_resource type="Resource" script_class="LootTable" format=3 uid="uid://dd71h8rx2nf66"]
+
+[ext_resource type="Script" uid="uid://c5cy7t2bxitk5" path="res://Resources/LootTables/BaseScripts/loot_table_entry.gd" id="1_innge"]
+[ext_resource type="Script" uid="uid://bonvrdsi1yj8u" path="res://Source/Items/Parts/sulfur_glands.gd" id="2_mg4a1"]
+[ext_resource type="Script" uid="uid://btsn384nha4pf" path="res://Source/Items/Parts/sulfur_lungs.gd" id="3_16kk8"]
+[ext_resource type="Script" uid="uid://2c40omrpows4" path="res://Resources/LootTables/BaseScripts/loot_table.gd" id="4_60lys"]
+
+[sub_resource type="Resource" id="Resource_innge"]
+script = ExtResource("2_mg4a1")
+metadata/_custom_type_script = "uid://bonvrdsi1yj8u"
+
+[sub_resource type="Resource" id="Resource_aje6h"]
+script = ExtResource("1_innge")
+item = SubResource("Resource_innge")
+min_stack = 1
+max_stack = 1
+weight = 1.0
+metadata/_custom_type_script = "uid://c5cy7t2bxitk5"
+
+[sub_resource type="Resource" id="Resource_mg4a1"]
+script = ExtResource("3_16kk8")
+metadata/_custom_type_script = "uid://btsn384nha4pf"
+
+[sub_resource type="Resource" id="Resource_4visq"]
+script = ExtResource("1_innge")
+item = SubResource("Resource_mg4a1")
+min_stack = 1
+max_stack = 1
+weight = 1.0
+metadata/_custom_type_script = "uid://c5cy7t2bxitk5"
+
+[resource]
+script = ExtResource("4_60lys")
+loot_table = Array[ExtResource("1_innge")]([SubResource("Resource_aje6h"), SubResource("Resource_4visq")])
+drop_chance = 0.15
+metadata/_custom_type_script = "uid://2c40omrpows4"

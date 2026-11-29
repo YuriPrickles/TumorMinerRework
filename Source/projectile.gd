@@ -9,6 +9,7 @@ extends Area2D
 @export var knockless: bool = false
 @export var iframes:float = 0.1
 @export var iframe_type:IFrameType = IFrameType.LOCAL
+@export var consider_as_melee:bool = false
 var pierce:int = 1
 enum IFrameType{
 	GLOBAL,
@@ -23,8 +24,7 @@ var hit_enemies_array : Array[Enemy]
 var hit_players_array : Array[Player]
 var hit_rocks_array : Array[RockNode]
 
-
-static func new_projectile(proj:PackedScene, pos, vel, dmg=-1, h=null) -> Projectile:
+static func new_projectile(proj:PackedScene, pos, vel, dmg=-1, h=null, ) -> Projectile:
 	var projectile:Projectile = proj.instantiate()
 	projectile.position = pos
 	projectile.velocity = vel

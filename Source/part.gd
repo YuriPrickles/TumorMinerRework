@@ -44,12 +44,14 @@ func remove_part_effect(plr:Player, currPart:Part) :
 			plr.plr_parts.pop_at(count)
 		else : count += 1
 
-func on_process(plr:Player, delta:float) : return
-func on_hurt(plr:Player, elm:ElementalType) : return false
+func on_process(plr:Player, delta:float) -> void : pass
+func on_hurt(plr:Player, elm:ElementalType) -> void : pass
 func on_input(event:InputEvent,plr:Player) -> void: pass
-func on_enemy_hurt(enemy:Enemy): pass
-
-func part_effects(plr:Player): pass
+func on_enemy_hurt(enemy:Enemy, elm:ElementalType, source:Variant) -> void : pass
+func on_suffer_effect(plr:Player,status:StatusEffect) -> void : pass
+func on_enemy_suffer_effect(enemy:Enemy,status:StatusEffect) -> void : pass
+func on_rock_mine(plr:Player,rock:RockNode) -> void : pass
+func on_rock_break(plr:Player,rock:RockNode) -> void : pass
 
 func has_sufficient_points(newPoints:int, plr:Player) -> bool : 
 	if (self.points + newPoints <= plr.plr_points) :
@@ -63,10 +65,13 @@ func allocate_points(currPoints:int, plr:Player) -> void :
 func spend_points(newPoints:int, plr:Player) -> void :
 	plr.plr_points -= newPoints
 
+func apply_effects(plr:Player): pass
+func reset_effects(plr:Player): pass
+
 func use_item(plr:Player) -> bool:
 	await super(plr)
 	plr.heal(heal_amount)
-	#apply_effects(plr)
+	apply_effects(plr)
 	Global.run_info.build.parts.append(self)
 	return true
 

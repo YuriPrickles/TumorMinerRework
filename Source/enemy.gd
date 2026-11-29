@@ -1,5 +1,8 @@
 class_name Enemy
 extends CharacterBody2D
+@export_group("Loot")
+@export var loot_tables:Array[LootTable]
+@export_group("Stats")
 @export var enemy_sprite:EnemySprite
 
 @export var line_2d: Line2D
@@ -23,9 +26,12 @@ var atk : float
 var def : float
 var global_iframes:float
 var enemy_statuses : Array[StatusEffect]
+##See Invincibility Frames - Entity invincibility on the Terraria wiki
 var static_immunities:Array[StaticIFrameInfo]
 #Add atk, add def, understand how to affect health using status effects
 #Def modifier is additive
+
+var base_part_droprate:float = 0
 
 func _ready() -> void:
 	if max_health < 0: max_health = health
@@ -89,14 +95,29 @@ func destroy():
 	on_destroy()
 	queue_free()
 
+func drop_loot(item:Item):
+	Pickup.new_pickup(item,position)
 ##Override for things like death particles and loot.
 func on_destroy():
-	pass
+	var rng = RandomNumberGenerator.new()
+	for lt in loot_tables:
+		if randf_range(0,1) < lt.drop_chance:
+			var items:Array[Item]
+			var weights:Array[float]
+			for entry:LootTableEntry in lt.loot_table:
+				entry.item.stack = entry.min_stack if entry.min_stack == entry.max_stack else rng.randi_range(entry.min_stack, entry.max_stack)
+				items.append(entry.item)
+				weights.append(entry.weight)
+			drop_loot(items[rng.rand_weighted(weights)])
 	
 func hurt(elm:ElementalType, source=null):
 	if health <= 0 or global_iframes > 0 and source is Projectile and check_static_immunity(source.get_script()):
 		return
 	enemy_sprite.hit_flash_player.play("hit_flash")
+	if source is Projectile and not source.hostile:
+		var plr = Main.instance.get_player()
+		for part:Part in plr.plr_parts:
+			part.on_enemy_hurt(self, elm, source)
 	on_hurt(elm.damage,source)
 	knockless_hurt(elm)
 
@@ -151,6 +172,9 @@ func get_current_tile() -> Vector2i:
 
 func suffer_effect(effect:StatusEffect) -> void :
 	#print(effect)
+	var plr = Main.instance.get_player()
+	for part in plr.plr_parts:
+		part.on_enemy_suffer_effect(self, effect)
 	StatusEffect.add_effect(enemy_statuses, effect, null, self)
 	#print(plr_statuses.active_effects.has(effect))
 	#print(plr_statuses.active_effects.get(effects.burned))

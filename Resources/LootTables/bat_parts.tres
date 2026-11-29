@@ -1,0 +1,36 @@
+[gd_resource type="Resource" script_class="LootTable" format=3 uid="uid://bcvi0pum430eo"]
+
+[ext_resource type="Script" uid="uid://c5cy7t2bxitk5" path="res://Resources/LootTables/BaseScripts/loot_table_entry.gd" id="1_1xm28"]
+[ext_resource type="Script" uid="uid://ca1dag055vtbm" path="res://Source/Items/Parts/bat_leg.gd" id="2_1xm28"]
+[ext_resource type="Script" uid="uid://do8863fvi3kic" path="res://Source/Items/Parts/bat_biters.gd" id="3_1xm28"]
+[ext_resource type="Script" uid="uid://2c40omrpows4" path="res://Resources/LootTables/BaseScripts/loot_table.gd" id="4_hwekx"]
+
+[sub_resource type="Resource" id="Resource_rotsp"]
+script = ExtResource("2_1xm28")
+metadata/_custom_type_script = "uid://ca1dag055vtbm"
+
+[sub_resource type="Resource" id="Resource_aje6h"]
+script = ExtResource("1_1xm28")
+item = SubResource("Resource_rotsp")
+min_stack = 1
+max_stack = 1
+weight = 0.3
+metadata/_custom_type_script = "uid://c5cy7t2bxitk5"
+
+[sub_resource type="Resource" id="Resource_2hkqe"]
+script = ExtResource("3_1xm28")
+metadata/_custom_type_script = "uid://do8863fvi3kic"
+
+[sub_resource type="Resource" id="Resource_4visq"]
+script = ExtResource("1_1xm28")
+item = SubResource("Resource_2hkqe")
+min_stack = 1
+max_stack = 1
+weight = 1.0
+metadata/_custom_type_script = "uid://c5cy7t2bxitk5"
+
+[resource]
+script = ExtResource("4_hwekx")
+loot_table = Array[ExtResource("1_1xm28")]([SubResource("Resource_aje6h"), SubResource("Resource_4visq")])
+drop_chance = 0.35
+metadata/_custom_type_script = "uid://2c40omrpows4"

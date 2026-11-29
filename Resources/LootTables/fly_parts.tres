@@ -1,0 +1,36 @@
+[gd_resource type="Resource" script_class="LootTable" format=3 uid="uid://cq34c6vw14v6t"]
+
+[ext_resource type="Script" uid="uid://c5cy7t2bxitk5" path="res://Resources/LootTables/BaseScripts/loot_table_entry.gd" id="1_w6eqy"]
+[ext_resource type="Script" uid="uid://dph3f24f4uoub" path="res://Source/Items/Parts/fly_wings.gd" id="2_w6eqy"]
+[ext_resource type="Script" uid="uid://dviatlk8cghjr" path="res://Source/Items/tattered_fly_wings.gd" id="3_elpgj"]
+[ext_resource type="Script" uid="uid://2c40omrpows4" path="res://Resources/LootTables/BaseScripts/loot_table.gd" id="4_gefnv"]
+
+[sub_resource type="Resource" id="Resource_rbj5h"]
+script = ExtResource("2_w6eqy")
+metadata/_custom_type_script = "uid://dph3f24f4uoub"
+
+[sub_resource type="Resource" id="Resource_aje6h"]
+script = ExtResource("1_w6eqy")
+item = SubResource("Resource_rbj5h")
+min_stack = 1
+max_stack = 1
+weight = 0.08
+metadata/_custom_type_script = "uid://c5cy7t2bxitk5"
+
+[sub_resource type="Resource" id="Resource_nhioh"]
+script = ExtResource("3_elpgj")
+metadata/_custom_type_script = "uid://dviatlk8cghjr"
+
+[sub_resource type="Resource" id="Resource_4visq"]
+script = ExtResource("1_w6eqy")
+item = SubResource("Resource_nhioh")
+min_stack = 1
+max_stack = 3
+weight = 1.0
+metadata/_custom_type_script = "uid://c5cy7t2bxitk5"
+
+[resource]
+script = ExtResource("4_gefnv")
+loot_table = Array[ExtResource("1_w6eqy")]([SubResource("Resource_aje6h"), SubResource("Resource_4visq")])
+drop_chance = 0.3
+metadata/_custom_type_script = "uid://2c40omrpows4"

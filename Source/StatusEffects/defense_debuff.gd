@@ -1,21 +1,20 @@
-class_name defBuff extends StatusEffect
+class_name DefenseDebuff extends StatusEffect
 
-@export var defMod_instance : float = 0.5
+@export var defMod_instance : float = -0.5
 
 func _init(newDuration:float, newStacks:int):
 	self.duration = newDuration
 	self.current_stacks = newStacks
 	max_stacks = 10
-	max_duration = 99
 
 func process_effect(plr:Player, delta) -> void:
 	super.process_effect(plr, delta)
 	super.decrease_duration(delta)
-	if (self.duration > 0 && self.current_stacks > 0):
-		plr.apply_def_atkMod((defMod_instance * self.current_stacks))
 
 
 func on_apply(effects:Array[StatusEffect], plr:Player = null, enemy:Enemy = null) -> void :
+	on_refresh_floor(effects,plr,enemy)
+func on_refresh_floor(effects:Array[StatusEffect], plr:Player = null, enemy:Enemy = null):
 	print(plr)
 	print(enemy)
 	if not (plr == null): 

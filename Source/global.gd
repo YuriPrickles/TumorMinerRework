@@ -4,7 +4,7 @@ extends Node
 var current_item_index:int
 var run_info:RunInfo
 var health_drain_timer:float = 0
-var base_health_drain_delay:float = 2.4
+var base_health_drain_delay:float = 5.0
 var plr_active_effects:Array[StatusEffect]
 var plrAtkBase : float
 var plrDefBase : float
@@ -47,9 +47,12 @@ func get_current_item() -> Item:
 	return inv_manager.inventory[current_item_index]
 
 func _process(delta: float) -> void:
-	if not pause_health_drain:
+	if not pause_health_drain and not break_room:
 		var plr = Main.instance.get_player()
-		health_drain_timer += delta
+		if not Main.instance.in_menu:
+			health_drain_timer += delta
+		else:
+			health_drain_timer += delta / 2
 		if health_drain_timer >= base_health_drain_delay:
 			health_drain_timer = 0
 			plr.true_damage(1)

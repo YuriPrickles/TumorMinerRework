@@ -102,6 +102,7 @@ text = "[center]Select an item to craft"
 fit_content = true
 scroll_active = false
 autowrap_mode = 2
+vertical_alignment = 1
 
 [node name="ItemTexture" type="TextureRect" parent="MarginContainer/HBoxContainer/ResultContainer/Panel2/MarginContainer/VBoxContainer" unique_id=825142137]
 custom_minimum_size = Vector2(256, 256)
@@ -115,7 +116,6 @@ bbcode_enabled = true
 text = "[center]"
 fit_content = true
 scroll_active = false
-autowrap_mode = 1
 
 [node name="IngredientsContainer" type="GridContainer" parent="MarginContainer/HBoxContainer/ResultContainer/Panel2/MarginContainer/VBoxContainer" unique_id=563450571]
 custom_minimum_size = Vector2(0, 200)

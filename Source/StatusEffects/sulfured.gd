@@ -3,7 +3,7 @@ extends StatusEffect
 
 var DMG_RATE:float:
 	get:
-		return 1.2 - (0.2 * current_stacks)
+		return 1.2 - (0.1 * current_stacks)
 var timer : float = 0
 var damage : int:
 	get:
@@ -15,7 +15,8 @@ func on_apply(array:Array[StatusEffect], plr:Player = null, enemy:Enemy = null):
 	if has_effect(array, Sulfured) and has_effect(array, Burned):
 		remove_effect(array,Sulfured)
 		remove_effect(array,Burned)
-		add_effect(array,Engulfed.new(duration))
+		add_effect(array,Engulfed.new(3))
+	super(array,plr,enemy)
 func process_effect(plr:Player, delta) -> void :
 	super(plr,delta)
 	timer += delta

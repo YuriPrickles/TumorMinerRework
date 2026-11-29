@@ -1,0 +1,36 @@
+[gd_resource type="Resource" script_class="LootTable" format=3 uid="uid://dxuyict423nbu"]
+
+[ext_resource type="Script" uid="uid://c5cy7t2bxitk5" path="res://Resources/LootTables/BaseScripts/loot_table_entry.gd" id="1_eab78"]
+[ext_resource type="Script" uid="uid://ba5c4dp43ua7t" path="res://Source/Items/Parts/coal_rat_brain.gd" id="2_eab78"]
+[ext_resource type="Script" uid="uid://cqtu8g26h3g7w" path="res://Source/Items/Parts/coal_rat_tail.gd" id="3_kj18p"]
+[ext_resource type="Script" uid="uid://2c40omrpows4" path="res://Resources/LootTables/BaseScripts/loot_table.gd" id="4_yhl74"]
+
+[sub_resource type="Resource" id="Resource_cw3e8"]
+script = ExtResource("2_eab78")
+metadata/_custom_type_script = "uid://ba5c4dp43ua7t"
+
+[sub_resource type="Resource" id="Resource_aje6h"]
+script = ExtResource("1_eab78")
+item = SubResource("Resource_cw3e8")
+min_stack = 1
+max_stack = 1
+weight = 0.7
+metadata/_custom_type_script = "uid://c5cy7t2bxitk5"
+
+[sub_resource type="Resource" id="Resource_webxf"]
+script = ExtResource("3_kj18p")
+metadata/_custom_type_script = "uid://cqtu8g26h3g7w"
+
+[sub_resource type="Resource" id="Resource_4visq"]
+script = ExtResource("1_eab78")
+item = SubResource("Resource_webxf")
+min_stack = 1
+max_stack = 1
+weight = 1.0
+metadata/_custom_type_script = "uid://c5cy7t2bxitk5"
+
+[resource]
+script = ExtResource("4_yhl74")
+loot_table = Array[ExtResource("1_eab78")]([SubResource("Resource_aje6h"), SubResource("Resource_4visq")])
+drop_chance = 0.6
+metadata/_custom_type_script = "uid://2c40omrpows4"

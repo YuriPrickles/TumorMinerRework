@@ -8,5 +8,5 @@
 script = ExtResource("2_66l0f")
 health = 4
 
-[node name="Sprite2D" parent="." index="1" unique_id=1306761943]
+[node name="Sprite" parent="." index="1" unique_id=1306761943]
 texture = ExtResource("3_66l0f")

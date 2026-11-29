@@ -8,11 +8,13 @@ var current_floor: Floor
 @export var fader: Fader
 @export var inventory_ui: Control
 @export var crafting_ui: CraftingUI
-@export var parts_menu_ui: Control
+@export var parts_menu_ui: PartsMenuUI
 @export var info_hud: InfoHud
 @export var ui: CanvasLayer
 @export var audio: Audio
-
+var in_menu:bool:
+	get:
+		return crafting_ui.visible or parts_menu_ui.visible
 
 
 static var main_lang:Language
@@ -31,6 +33,7 @@ func _init() -> void:
 func _ready() -> void:
 	pass
 func get_player() -> Player:
+	if not current_floor: return null
 	return current_floor.get_node("Player")
 @export var boss_intro_scene: PackedScene = preload("res://Source/BossIntros/lupus_boss_intro.tscn")
 func game_over():
@@ -55,14 +58,14 @@ func refresh_floor():
 func _input(event: InputEvent) -> void:
 	if not current_floor: return
 	var plr = Main.instance.get_player()
-	if plr and plr.c_state == Player.State.DYING: return
+	if (plr and plr.c_state == Player.State.DYING): return
 	if event.is_action_pressed("crafting") and not fader.animation_player.is_playing():
-		if not crafting_ui.visible:
+		if not crafting_ui.visible and not in_menu:
 			crafting_ui.open_crafting()
 		else:
 			crafting_ui.close_crafting()
 	if event.is_action_pressed("parts_menu") and not fader.animation_player.is_playing():
-		if not parts_menu_ui.visible:
+		if not parts_menu_ui.visible and not in_menu:
 			parts_menu_ui.open_menu()
 		else:
 			parts_menu_ui.close_menu()

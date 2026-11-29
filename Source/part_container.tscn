@@ -4,6 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://qdspkqsuyc2n" path="res://Assets/Graphics/Gameplay/Items/Parts/bat_leg.png" id="1_h85go"]
 
 [node name="PartContainer" type="Control" unique_id=861394738 node_paths=PackedStringArray("part_name", "points_label", "icon", "button")]
+custom_minimum_size = Vector2(0, 128)
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0

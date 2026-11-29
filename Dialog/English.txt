@@ -3,10 +3,10 @@
 
 
 ITEM_BONESABER=Bonesaber
-ITEM_DESC_BONESABER=A sword.
+ITEM_DESC_BONESABER=Your starting sword. Craftable at any time using your Health.
 
 ITEM_PICKAXE=Flimsy Pickaxe
-ITEM_DESC_PICKAXE=For mining.
+ITEM_DESC_PICKAXE=For below-average mining.
 
 ITEM_ROCK=Rock
 ITEM_DESC_ROCK=For throwing and crafting.
@@ -24,19 +24,17 @@ ITEM_IRONBAR=Iron Bar
 ITEM_DESC_IRONBAR=A helpful metal.
 
 ITEM_MINISMELTER=Mini Smelter
-ITEM_DESC_MINISMELTER=Smelts ores.
-
-ITEM_BATLEG=Bat Leg
-ITEM_DESC_BATLEG=Heals 20. +10% speed. Press SPACE for a dash with a 3s cooldown.
-
-ITEM_LUEPLINGFOOT=Lüpling Foot
-ITEM_DESC_LUEPLINGFOOT=Heals 10. Chance to negate damage taken.
+ITEM_DESC_MINISMELTER=Smelts ores. Powered by the infection.
 
 ITEM_COPPERPICKAXE=Copper Pickaxe
 ITEM_DESC_COPPERPICKAXE=For mining.
+ITEM_COPPERSWORD=Copper Sword
+ITEM_DESC_COPPERSWORD=A slight upgrade.
 
-ITEM_COPPERPICKAXE=Copper Pickaxe
-ITEM_DESC_COPPERPICKAXE=For mining.
+ITEM_IRONPICKAXE=Iron Pickaxe
+ITEM_DESC_IRONPICKAXE=For better mining.
+ITEM_IRONSWORD=Iron Sword
+ITEM_DESC_IRONSWORD=A respectable weapon.
 
 ITEM_SULFUR=Sulfur
 ITEM_DESC_SULFUR=Smells like something bad.
@@ -44,8 +42,14 @@ ITEM_DESC_SULFUR=Smells like something bad.
 ITEM_CLAY=Clay
 ITEM_DESC_CLAY=Soft. Heat to harden.
 
+ITEM_CHARCOAL=Charcoal
+ITEM_DESC_CHARCOAL=How can something burnt burn again?
+
 ITEM_DYNAMITEWEAK=Weak Dynamite
 ITEM_DESC_DYNAMITEWEAK=Blows up a small area. LMB to place, Shift + LMB to throw.
+
+ITEM_DYNAMITEDECENT=Decent Dynamite
+ITEM_DESC_DYNAMITEDECENT=Blows up a big area. LMB to place, Shift + LMB to throw.
 
 ITEM_CLAYPOTMOLD=Pot Mold
 ITEM_DESC_CLAYPOTMOLD=Heat into a Terracotta Pot.
@@ -57,21 +61,91 @@ ITEM_WATERPOT=Water Pot
 ITEM_DESC_WATERPOT=A pot of water. Useful for mixing stuff.
 
 ITEM_BRICK=Brick
-ITEM_DESC_BRICK=For crafting and throwing. +2 Defense for each full stack of bricks in your inventory.
+ITEM_DESC_BRICK=For crafting. +2 Defense for each full stack of 10 bricks in your inventory.
+
+ITEM_WOOD=Wood
+ITEM_DESC_WOOD=Wood.
 
 ITEM_CROCKPOT=Crock Pot
 ITEM_DESC_CROCKPOT=Put two Parts in and wait for a meal.
 
 ITEM_EMERALD=Emerald
-ITEM_DESC_EMERALD=Has poisonous powers.
+ITEM_DESC_EMERALD=Has magical green powers.
 
 ITEM_RUBY=Ruby
-ITEM_DESC_RUBY=Has fiery powers.
+ITEM_DESC_RUBY=Has magical red powers.
 
 ITEM_RUBYWAND=Ruby Wand
 ITEM_DESC_RUBYWAND=Shoots a fast fire bolt.
 
 ITEM_EMERALDWAND=Emerald Wand
 ITEM_DESC_EMERALDWAND=Shoots a poison bolt.
+
+ITEM_BOILERBLASTER=Boiler Blaster
+ITEM_DESC_BOILERBLASTER=Shoots a powerful jet of boiling water.
+
+ITEM_BOOMERANG=Boomerang
+ITEM_DESC_BOOMERANG=A throwable weapon. NOT a melee. End of discussion.
+
+ITEM_SPEAR=Spear
+ITEM_DESC_SPEAR=Pokes things.
+
+ITEM_GUNPOWDER=Gunpowder
+ITEM_DESC_GUNPOWDER=You know what this does.
+
+ITEM_SHERDDAGGERS=Sherd Daggers
+ITEM_DESC_SHERDDAGGERS=Chance to dig Clay from enemies when hitting with them?? How??
+
+ITEM_SULFURANG=Sulfurang
+ITEM_DESC_SULFURANG=Creates Sulfur Clouds as it spins.
+
+ITEM_SULFURDUSTSPRAYER=Sulfur Dust Sprayer.
+ITEM_DESC_SULFURDUSTSPRAYER=Great at spreading Sulfur.
+
+ITEM_SULFURICACIDPOT=Sulfuric Acid Pot
+ITEM_DESC_SULFURICACIDPOT=Drinkable for ATK Up 3, but also inflicts Poison 9. Why would you do this?
+
+ITEM_WEIRDDISH=Weird Dish
+ITEM_DESC_WEIRDDISH=It's so subpar, but it does the job.
+
+ITEM_DAMAGEELIXIRWEAK=Weak Damage Elixir
+ITEM_DESC_DAMAGEELIXIRWEAK=Grants ATK Up 1 for 90 seconds.
+
+ITEM_DEFENSEELIXIRWEAK=Weak Defense Elixir
+ITEM_DESC_DEFENSEELIXIRWEAK=Grants DEF Up 1 for 90 seconds.
+
+# PARTS
+ITEM_TATTEREDFLYWINGS=Tattered Fly Wings
+ITEM_DESC_TATTEREDFLYWINGS=Can be crafted into Fly Wings.
+
+ITEM_FLYWINGS=Fly Wings
+ITEM_DESC_FLYWINGS=Heals 15. Allows flying over rock nodes.
+
+ITEM_BATLEG=Bat Leg
+ITEM_DESC_BATLEG=Heals 20. +10% speed. Press SPACE for a dash with a 3s cooldown.
+
+ITEM_BATBITERS=Bat Biters
+ITEM_DESC_BATBITERS=Heals 10. Chance to heal when hitting enemies with melee weapons.
+
+ITEM_LUEPLINGFOOT=Lüpling Foot
+ITEM_DESC_LUEPLINGFOOT=Heals 20. Chance to negate damage taken.
+
+ITEM_LUEPLINGEYE=Lüpling Eye
+ITEM_DESC_LUEPLINGEYE=Heals 5. Chance to find Clay when mining rocks.
+
+ITEM_LUEPLINGEYE=Lüpling Fangs
+ITEM_DESC_LUEPLINGEYE=Heals 10. Debuffs inflicted on enemies are longer.
+
+ITEM_SULFURLUNGS=Sulfur Lungs
+ITEM_DESC_SULFURLUNGS=Heals 25. Great resistance to Sulfur. Weaker to fire.
+
+ITEM_SULFURLUNGS=Sulfur Glands
+ITEM_DESC_SULFURLUNGS=Heals 15. +2 base damage to all Sulfur attacks.
+
+ITEM_COALRATBRAIN=Coal Rat Brain
+ITEM_DESC_COALRATBRAIN=Heals 10. +50 Max HP. ALL Status Effects last 50% longer.
+
+ITEM_COALRATTAIL=Coal Rat Tail
+ITEM_DESC_LUEPLINGEYE=Heals 35. Leave a trail of fire when damaged.
 
 END_OF_DIALOG_FILE

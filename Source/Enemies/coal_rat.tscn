@@ -3,6 +3,8 @@
 [ext_resource type="PackedScene" uid="uid://ddqn8m1w1gwt1" path="res://Source/enemy.tscn" id="1_8w7xd"]
 [ext_resource type="Script" uid="uid://b73ss8ufm66nw" path="res://Source/Enemies/coal_rat.gd" id="2_8w7xd"]
 [ext_resource type="PackedScene" uid="uid://j4v7lci25bs" path="res://Source/EnemySprites/coal_rat_sprite.tscn" id="3_4c8tl"]
+[ext_resource type="Script" uid="uid://2c40omrpows4" path="res://Resources/LootTables/BaseScripts/loot_table.gd" id="3_roro6"]
+[ext_resource type="Resource" uid="uid://dxuyict423nbu" path="res://Resources/LootTables/coal_rat_parts.tres" id="4_47ynv"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_coxhp"]
 radius = 203.0
@@ -40,6 +42,7 @@ collision_mask = 87
 script = ExtResource("2_8w7xd")
 detection_range = NodePath("DetectionRange")
 tail_fire = NodePath("CoalRatSprite/Sprite/Tail_A/Tail_B/Tail_Fire")
+loot_tables = Array[ExtResource("3_roro6")]([ExtResource("4_47ynv")])
 enemy_sprite = NodePath("CoalRatSprite")
 health = 180
 kb_res = 1.0

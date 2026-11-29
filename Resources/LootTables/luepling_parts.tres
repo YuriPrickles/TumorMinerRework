@@ -1,0 +1,49 @@
+[gd_resource type="Resource" script_class="LootTable" format=3 uid="uid://b67csiijd3230"]
+
+[ext_resource type="Script" uid="uid://c5cy7t2bxitk5" path="res://Resources/LootTables/BaseScripts/loot_table_entry.gd" id="1_aqam0"]
+[ext_resource type="Script" uid="uid://7mjficwhlr0c" path="res://Source/Items/Parts/luepling_eye.gd" id="2_aqam0"]
+[ext_resource type="Script" uid="uid://bq57nhkk10lfs" path="res://Source/Items/Parts/luepling_fangs.gd" id="3_w2ay8"]
+[ext_resource type="Script" uid="uid://de8ewgjsb8i53" path="res://Source/Items/Parts/luepling_foot.gd" id="4_wu8bk"]
+[ext_resource type="Script" uid="uid://2c40omrpows4" path="res://Resources/LootTables/BaseScripts/loot_table.gd" id="5_w2ay8"]
+
+[sub_resource type="Resource" id="Resource_2uvvv"]
+script = ExtResource("2_aqam0")
+metadata/_custom_type_script = "uid://7mjficwhlr0c"
+
+[sub_resource type="Resource" id="Resource_aje6h"]
+script = ExtResource("1_aqam0")
+item = SubResource("Resource_2uvvv")
+min_stack = 1
+max_stack = 1
+weight = 0.3
+metadata/_custom_type_script = "uid://c5cy7t2bxitk5"
+
+[sub_resource type="Resource" id="Resource_bpd28"]
+script = ExtResource("3_w2ay8")
+metadata/_custom_type_script = "uid://bq57nhkk10lfs"
+
+[sub_resource type="Resource" id="Resource_4visq"]
+script = ExtResource("1_aqam0")
+item = SubResource("Resource_bpd28")
+min_stack = 1
+max_stack = 1
+weight = 0.6
+metadata/_custom_type_script = "uid://c5cy7t2bxitk5"
+
+[sub_resource type="Resource" id="Resource_lcaqc"]
+script = ExtResource("4_wu8bk")
+metadata/_custom_type_script = "uid://de8ewgjsb8i53"
+
+[sub_resource type="Resource" id="Resource_ukryf"]
+script = ExtResource("1_aqam0")
+item = SubResource("Resource_lcaqc")
+min_stack = 1
+max_stack = 1
+weight = 0.1
+metadata/_custom_type_script = "uid://c5cy7t2bxitk5"
+
+[resource]
+script = ExtResource("5_w2ay8")
+loot_table = Array[ExtResource("1_aqam0")]([SubResource("Resource_aje6h"), SubResource("Resource_4visq"), SubResource("Resource_ukryf")])
+drop_chance = 0.4
+metadata/_custom_type_script = "uid://2c40omrpows4"
