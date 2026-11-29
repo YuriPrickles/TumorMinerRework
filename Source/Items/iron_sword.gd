@@ -5,7 +5,7 @@ func _init(stk:int=1) -> void:
 	type = Type.WEAPON
 	anim_type = AnimationType.INVISIBLE
 	use_delay = 0.27
-	damage = 9
+	damage = 10
 	super(stk)
 
 const sword = preload("res://Source/Projectiles/generic_sword.tscn")

@@ -119,10 +119,11 @@ func dig_sequence():
 func start_bite():
 	var plr : Player = Main.instance.get_player()
 	for i in 3:
+		enemy_sprite.animation_player.speed_scale = 1 + float(float((max_health - health)/2) / max_health)
 		enemy_sprite.force_animate("bite")
 		bite_hitbox.rotation = deg_to_rad(90) + plr.position.direction_to(position).angle()
 
-		var temp_vel:Vector2 = position.direction_to(plr.position) * (12 * movement_speed)
+		var temp_vel:Vector2 = position.direction_to(plr.position) * (10 * movement_speed)
 		await enemy_sprite.hit
 		velocity = temp_vel
 		enemy_sprite.sprite.scale.x = -1 if position.x <= plr.position.x else 1
@@ -133,6 +134,7 @@ func start_bite():
 			var bite_dmg = 18 if head_armor.visible else 9
 			plr.hurt(ElementalType.ET_Neutral.new(bite_dmg,plr), position)
 		await enemy_sprite.animation_player.animation_finished
+	enemy_sprite.animation_player.speed_scale = 1
 	bite_cooldown_timer = BITE_COOLDOWN
 	c_state = State.CHASING
 
@@ -152,3 +154,19 @@ func hurt(elm:ElementalType,source:Variant=null):
 	armor -= armor_dmg
 	Global.popup_text(str(armor_dmg),position - Vector2(0,64),Color.WEB_GRAY)
 	super(elm,source)
+
+func destroy():
+	c_state = State.DYING
+	velocity = Vector2.ZERO
+	var flr = Main.instance.current_floor
+	for rck in flr.get_rock_nodes():
+		if rck is LuepusEgg:
+			rck.break_rock()
+	for enemy in flr.get_enemies():
+		if enemy is Luepling:
+			enemy.destroy()
+	enemy_sprite.force_animate("death")
+	await enemy_sprite.animation_player.animation_finished
+	#enemy_sprite.position += position
+	enemy_sprite.reparent(flr)
+	super()
