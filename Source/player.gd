@@ -88,7 +88,6 @@ func _ready() -> void:
 
 func _physics_process(delta: float) -> void:
 	if c_state == State.DYING:
-		
 		velocity = Vector2.ZERO
 		move_and_slide()
 		return
@@ -266,8 +265,7 @@ func aim_to_mouse() -> Vector2:
 func hurt(elm:ElementalType, source_position:Vector2, kb_force = 500):
 	if iframe_timer > 0 or c_state == State.DYING: return
 	for part in plr_parts:
-		if part is LueplingFoot :
-			if (part.on_hurt(self)) : return
+		part.on_hurt(self)
 	Global.trigger_combat_state()
 	stagger_timer = stagger_delay
 	iframe_timer = IFRAMES
