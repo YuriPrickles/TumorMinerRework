@@ -5,9 +5,13 @@ extends CharacterBody2D
 @export var hand_spot: Marker2D
 @export var player_sprite: Sprite2D
 @export var plr_statuses: Array[StatusEffect]
+@export var plr_parts: Array[Part]
 
+@export var plr_points:int = 10
 const SPEED = 300.0
-var   ACCEL = 1.0 #Multiplier used to adjust player speed with debuffs/buffs
+var   ACCEL = 1.0 #Multiplier used to adjust player speed with status effects
+var speed_mult = 1 #Adjusted via Parts
+
 var rocks:Array[RockNode]
 var interactables:Array[Interactable]
 var pickups:Array[Pickup]
@@ -31,8 +35,6 @@ var stagger: bool:
 var stagger_timer: float = 0
 var stagger_delay: float = 0.2
 var knockback_velocity: Vector2
-
-var speed_mult = 1
 
 ##For the purposes of using player position in local_to_map functions.
 var small_position_offset: Vector2 = Vector2(0,1)
@@ -71,6 +73,7 @@ func _ready() -> void:
 	prepare_stats()
 	retrieve_effects() #Re-applies effects accrued on a previous floor IF APPLICABLE
 
+
 func _physics_process(delta: float) -> void:
 	var mouse_vector:Vector2 = position.direction_to(get_global_mouse_position()).normalized()
 	snapped_facing_dir = mouse_vector.snapped(Vector2.ONE)
@@ -105,6 +108,11 @@ func _physics_process(delta: float) -> void:
 		hand_spot.scale.x = (-1 if aim_to_mouse().x < 0 else 1)
 	
 	#Limb Logic
+	if Input.is_action_just_pressed("dash"):
+		print("Dash Triggered")
+		for part in plr_parts : 
+			if part.part_type == "batleg":
+				part.on_dash_pressed(self)
 	
 	#Arms
 	var arms = [ArmLeft, ArmRight]
@@ -173,6 +181,8 @@ func _process(delta: float) -> void:
 		eff.process_effect(self, delta) 
 			#NOTE: Consider changing this to a set interval, 
 				#since this is already set to be called once a second
+	for part in plr_parts:
+		part.on_process(self, delta)
 
 ## leftovers of a bygone system... maybe it will find its use someday
 func detect_thing(body:Node2D):
@@ -300,6 +310,12 @@ func apply_plr_atkMod(newMod:float) -> void:
 
 func apply_plr_defMod(newMod:float) -> void:
 	self.atkDef += newMod
+
+func apply_plr_speedMod(newMod: float) -> void:
+	self.speed_mult = newMod
+
+func reset_plr_speedMod() -> void :
+	self.speed_mult = 1.0
 
 #Let me know if you want me to move this somewhere else in the script
 ## Pulse the arm for juicy effect

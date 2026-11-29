@@ -11,7 +11,7 @@ var damage : int:
 func _init(time:float,stack:int = 1) -> void:
 	super(time,stack)
 	max_stacks = 5
-func on_apply(array:Array[StatusEffect]):
+func on_apply(array:Array[StatusEffect], plr:Player = null, enemy:Enemy = null):
 	if has_effect(array, Sulfured) and has_effect(array, Burned):
 		remove_effect(array,Sulfured)
 		remove_effect(array,Burned)
@@ -32,5 +32,4 @@ func process_enemy_effect(enemy:Enemy, delta) -> void :
 		timer = 0
 
 
-func on_apply(array:Array[StatusEffect], plr:Player = null, enemy:Enemy = null): return
 func on_remove(plr:Player=null, enemy:Enemy=null): return
