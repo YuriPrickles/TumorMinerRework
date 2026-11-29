@@ -44,7 +44,7 @@ func remove_part_effect(plr:Player, currPart:Part) :
 		else : count += 1
 
 func on_process(plr:Player, delta:float) : return
-func on_hurt(plr:Player) : return false
+func on_hurt(plr:Player, elm:ElementalType) : return false
 func on_input(event:InputEvent,plr:Player) -> void: pass
 func on_enemy_hurt(enemy:Enemy): pass
 
