@@ -4,13 +4,15 @@
 [ext_resource type="AudioStream" uid="uid://cxr8vg2pg523x" path="res://Assets/Audio/cave1_calm.ogg" id="2_1e6kq"]
 [ext_resource type="AudioStream" uid="uid://dtps7jx17xwoj" path="res://Assets/Audio/cave1_battle.ogg" id="3_1e6kq"]
 [ext_resource type="AudioStream" uid="uid://cqc1hk2h0xftx" path="res://Assets/Audio/cave1_boss_intro.ogg" id="3_ilmjg"]
+[ext_resource type="AudioStream" uid="uid://rhtue4vol521" path="res://Assets/Audio/cave1_break.ogg" id="4_ilmjg"]
 [ext_resource type="AudioStream" uid="uid://c5tdmocvfgvsm" path="res://Assets/Audio/cave1_boss.ogg" id="4_upyu2"]
 [ext_resource type="AudioStream" uid="uid://b0o2b5ad3dsrj" path="res://Assets/Audio/cave1_boss_vocals.ogg" id="5_6vgnx"]
 
-[node name="Audio" type="Node" unique_id=134069284 node_paths=PackedStringArray("calm_layer", "battle_layer", "boss_intro", "boss_layer", "boss_vocals_layer")]
+[node name="Audio" type="Node" unique_id=134069284 node_paths=PackedStringArray("calm_layer", "battle_layer", "break_layer", "boss_intro", "boss_layer", "boss_vocals_layer")]
 script = ExtResource("1_vem32")
 calm_layer = NodePath("CalmLayer")
 battle_layer = NodePath("BattleLayer")
+break_layer = NodePath("BreakLayer")
 boss_intro = NodePath("BossIntro")
 boss_layer = NodePath("BossLayer")
 boss_vocals_layer = NodePath("BossVocalsLayer")
@@ -21,6 +23,10 @@ stream = ExtResource("2_1e6kq")
 
 [node name="BattleLayer" type="AudioStreamPlayer" parent="." unique_id=487528249]
 stream = ExtResource("3_1e6kq")
+volume_db = -80.0
+
+[node name="BreakLayer" type="AudioStreamPlayer" parent="." unique_id=1622277363]
+stream = ExtResource("4_ilmjg")
 volume_db = -80.0
 
 [node name="BossIntro" type="AudioStreamPlayer" parent="." unique_id=975549762]

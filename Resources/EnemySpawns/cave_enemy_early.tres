@@ -41,5 +41,5 @@ metadata/_custom_type_script = "uid://dtatoef65ifuw"
 [resource]
 script = ExtResource("2_13mhs")
 enemy_weights = Array[ExtResource("1_stq03")]([SubResource("Resource_h5b18"), SubResource("Resource_4xtxy"), SubResource("Resource_2kfcb"), SubResource("Resource_fnuag"), SubResource("Resource_8w7xd")])
-enemy_spawn_chance = 0.25
+enemy_spawn_chance = 0.2
 metadata/_custom_type_script = "uid://dtatoef65ifuw"

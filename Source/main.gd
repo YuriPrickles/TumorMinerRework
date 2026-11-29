@@ -6,6 +6,7 @@ var current_floor: Floor
 @export var game_over_scene: PackedScene
 @export var floor_scene: PackedScene
 @export var fader: Fader
+@export var inventory_ui: Control
 @export var crafting_ui: CraftingUI
 @export var parts_menu_ui: Control
 @export var info_hud: InfoHud

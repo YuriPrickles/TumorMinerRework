@@ -3,6 +3,7 @@ extends Node
 
 @export var calm_layer: AudioStreamPlayer
 @export var battle_layer: AudioStreamPlayer
+@export var break_layer: AudioStreamPlayer
 
 @export var boss_intro: AudioStreamPlayer
 @export var boss_layer: AudioStreamPlayer
@@ -15,12 +16,13 @@ func _ready() -> void:
 func initialize_tracks():
 	calm_layer.play()
 	battle_layer.play()
+	break_layer.play()
 	boss_layer.play()
 	boss_vocals_layer.play()
 
 func activate_track(track:AudioStreamPlayer):
 	var track_arr:Array[AudioStreamPlayer] =[
-		calm_layer,battle_layer,boss_layer,boss_vocals_layer
+		calm_layer,battle_layer,break_layer,boss_layer,boss_vocals_layer
 	]
 	var tween = create_tween().set_parallel()
 	for t in track_arr:

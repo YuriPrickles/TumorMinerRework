@@ -15,6 +15,7 @@ const ENEMY_SPAWN = Vector2i(1,1)
 const PLAYER_SPAWN = Vector2i(1,2)
 const CRATE_SPAWN = Vector2i(2,0)
 const GUARANTEED_LADDER_ON_CLEAR = Vector2i(2,1)
+const REJUVENATOR_SPAWN = Vector2i(2,2)
 
 var guaranteed_ladder_spots:Array
 var rng = RandomNumberGenerator.new()
@@ -36,6 +37,7 @@ func astar_setup() -> void:
 	print(layout_tiles.get_used_rect())
 	print(astar_grid.region)
 
+static var rejuvenator:PackedScene = preload("res://Source/Interactables/rejuvenator.tscn")
 func spawn_things():
 	for tile in event_tiles.get_used_cells():
 		match get_event_tile(tile):
@@ -49,6 +51,10 @@ func spawn_things():
 				spawn_crate(tile)
 			GUARANTEED_LADDER_ON_CLEAR:
 				guaranteed_ladder_spots.append(tile)
+			REJUVENATOR_SPAWN:
+				var juv:Rejuvenator = rejuvenator.instantiate()
+				juv.position = layout_tiles.map_to_local(tile)
+				Main.instance.current_floor.interactables.add_child(juv)
 	for tile in layout_tiles.get_used_cells():
 		if is_wall(tile):
 			astar_grid.set_point_solid(tile)

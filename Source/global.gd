@@ -13,6 +13,9 @@ var plrDefBase : float
 var boss_room:bool:
 	get:
 		return Global.run_info.depth % 10 == 0
+var break_room:bool:
+	get:
+		return Global.run_info.depth % 5 == 0 and not Global.run_info.depth % 10 == 0
 
 @export_dir var items_texture_path: String
 @export_dir var parts_texture_path: String
@@ -21,7 +24,8 @@ var level_state:LevelState = LevelState.CALM
 enum LevelState {
 	CALM,
 	BATTLE,
-	BOSS
+	BREAK,
+	BOSS,
 }
 var combat_chill_timer:float = 0.0
 const COMBAT_CHILL_THRESHOLD:float = 7.0
@@ -43,7 +47,6 @@ func get_current_item() -> Item:
 	return inv_manager.inventory[current_item_index]
 
 func _process(delta: float) -> void:
-	Main.instance
 	if not pause_health_drain:
 		var plr = Main.instance.get_player()
 		health_drain_timer += delta
@@ -52,13 +55,14 @@ func _process(delta: float) -> void:
 			plr.true_damage(1)
 	if not get_tree().paused:
 		combat_chill_timer -= delta
-		if combat_chill_timer <= 0 and level_state != LevelState.BOSS:
+		if combat_chill_timer <= 0 and (level_state != LevelState.BOSS and level_state != LevelState.BREAK):
 			level_state = LevelState.CALM
 			audio.activate_track(audio.calm_layer)
 func start_new_run():
 	get_tree().paused = false
 	run_info = RunInfo.new()
 	inv_manager = InventoryManager.new()
+	Main.instance.inventory_ui.reset()
 	Main.instance.refresh_floor()
 
 

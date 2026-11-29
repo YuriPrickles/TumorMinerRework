@@ -1,11 +1,13 @@
+class_name InventoryUI
 extends Control
 
 @export var grid_containers: Array[GridContainer]
 var inv: Array[Item]
 
 func _ready() -> void:
+	reset()
+func reset():
 	inv = Global.inv_manager.inventory
-
 
 func _process(delta: float) -> void:
 	for i in (inv.size()):

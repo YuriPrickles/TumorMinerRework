@@ -12,10 +12,10 @@ func _init(stk:int = 1) -> void:
 	part_type = "batleg"
 
 func apply_effects(plr:Player):
-	plr.speed_mult += 1.05
+	plr.speed_mult += 0.1
 
 func reset_effect(plr:Player):
-	plr.speed_mult -= 1.05
+	plr.speed_mult -= 0.1
 
 
 func on_process(plr:Player, delta:float):

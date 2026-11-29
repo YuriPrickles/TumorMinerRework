@@ -42,6 +42,7 @@ func start_bite():
 	if not landed:
 		prepare_bite_on_land = true
 		return
+	if doing_bite_attack: return
 	var plr : Player = Main.instance.get_player()
 	doing_bite_attack = true
 	enemy_sprite.animate("pre_bite")

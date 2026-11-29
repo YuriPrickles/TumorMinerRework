@@ -5,6 +5,7 @@ extends Resource
 
 @export_range(0.0,1.0) var enemy_spawn_chance: float
 
+
 func get_weights() ->  Array[float]:
 	var array: Array[float]
 	for w in enemy_weights:

@@ -38,7 +38,7 @@ var stagger_delay: float = 0.2
 var knockback_velocity: Vector2
 
 var iframe_timer:float= 0.0
-var IFRAMES:float = 5 / 60
+var IFRAMES:float = 25 / 60
 
 ##For the purposes of using player position in local_to_map functions.
 var small_position_offset: Vector2 = Vector2(0,1)
@@ -284,7 +284,6 @@ func knockless_hurt(elm:ElementalType):
 func true_damage(dmg:int):
 	Global.run_info.health -= dmg
 	Global.popup_text(str(dmg),position,Color.WHITE)
-	Global.trigger_combat_state()
 	check_for_death()
 
 func check_for_death():
@@ -299,6 +298,7 @@ func check_for_death():
 func heal(value):
 	if c_state == State.DYING:
 		return
+	Global.popup_text(str("+",value),position,Color.GREEN)
 	Global.run_info.health = min(Global.run_info.max_health, Global.run_info.health + value)
 
 #Call this function from your enemy to give the player a status!
