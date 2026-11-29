@@ -32,6 +32,7 @@ func get_texture() -> Texture2D:
 
 func part_effects(plr:Player):
 	pass
+
 func apply_part_effect(plr:Player, currPart:Part) : 
 	if has_sufficient_points(currPart.points, plr):
 		plr.plr_parts.append(currPart)
@@ -48,6 +49,7 @@ func remove_part_effect(plr:Player, currPart:Part) :
 		else : count += 1
 
 func on_process(plr:Player, delta:float) : return
+func on_hurt(plr:Player) : return false
 
 
 func has_sufficient_points(newPoints:int, plr:Player) -> bool : 

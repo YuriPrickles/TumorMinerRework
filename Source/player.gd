@@ -79,6 +79,7 @@ func _ready() -> void:
 	interact_range.area_exited.connect(undetect_thing)
 	prepare_stats()
 	retrieve_effects() #Re-applies effects accrued on a previous floor IF APPLICABLE
+	
 
 
 func _physics_process(delta: float) -> void:
@@ -261,6 +262,9 @@ func aim_to_mouse() -> Vector2:
 
 func hurt(elm:ElementalType, source_position:Vector2, kb_force = 500):
 	if stagger or c_state == State.DYING: return
+	for part in plr_parts:
+		if (part.part_id == "lueplingfoot") :
+			if (part.on_hurt(self)) : return
 	Global.trigger_combat_state()
 	stagger_timer = stagger_delay
 	#Test using player position for separting status vs. enemy damage
@@ -274,6 +278,19 @@ func knockless_hurt(elm:ElementalType):
 		return
 	Global.run_info.health -= (elm.damage - (self.get_plr_Def()))
 	Global.popup_text(str(elm.damage),position,elm.color)
+	check_for_death()
+	#if Global.run_info.health <= 0:
+		#c_state = State.DYING
+		#player_anim.stop()
+		#player_anim.play("death")
+		#await player_anim.animation_finished
+		#Main.instance.game_over()
+
+func true_damage(dmg:float):
+	Global.run_info.health -= dmg
+	check_for_death()
+
+func check_for_death():
 	if Global.run_info.health <= 0:
 		c_state = State.DYING
 		player_anim.stop()
