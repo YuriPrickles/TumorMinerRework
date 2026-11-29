@@ -17,9 +17,10 @@ func reset_effect(plr:Player):
 	pass
 
 var currRand:int
-func on_hurt(plr:Player) -> bool : 
+func on_hurt(plr:Player, elm:ElementalType) -> bool : 
 	currRand = randInx.randi() % upperLimit
 	if (currRand > upperLimit/2):
+		elm.damage = 0
 		return true
 	else : return false 
 	return false
