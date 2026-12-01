@@ -301,6 +301,7 @@ func check_for_death():
 		player_anim.play("death")
 		await player_anim.animation_finished
 		Main.instance.game_over()
+		plr_statuses.clear()
 
 func heal(value):
 	if c_state == State.DYING:

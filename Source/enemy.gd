@@ -31,7 +31,6 @@ var static_immunities:Array[StaticIFrameInfo]
 #Add atk, add def, understand how to affect health using status effects
 #Def modifier is additive
 
-var base_part_droprate:float = 0
 
 func _ready() -> void:
 	if max_health < 0: max_health = health
@@ -101,7 +100,10 @@ func drop_loot(item:Item):
 func on_destroy():
 	var rng = RandomNumberGenerator.new()
 	for lt in loot_tables:
-		if randf_range(0,1) < lt.drop_chance:
+		var added_drop_chance: float = 0.5 - Global.run_info.parts_dropped / 4
+		var final_drop_chance: float = maxf(0.1,lt.drop_chance + added_drop_chance)
+		if randf_range(0,1) < final_drop_chance:
+			Global.run_info.parts_dropped += 1
 			var items:Array[Item]
 			var weights:Array[float]
 			for entry:LootTableEntry in lt.loot_table:
@@ -109,7 +111,8 @@ func on_destroy():
 				items.append(entry.item)
 				weights.append(entry.weight)
 			drop_loot(items[rng.rand_weighted(weights)])
-	
+	Global.run_info.vanquishes += 1
+
 func hurt(elm:ElementalType, source=null):
 	if health <= 0 or global_iframes > 0 and source is Projectile and check_static_immunity(source.get_script()):
 		return
