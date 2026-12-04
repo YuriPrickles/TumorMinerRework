@@ -14,7 +14,7 @@ func _ready() -> void:
 	super()
 	detection_range.body_entered.connect(
 		func(body):
-			if body is Player:
+			if body is Player and state != State.DYING:
 				if is_inital_idle:
 					enemy_sprite.force_animate("walk_start")
 					await enemy_sprite.animation_player.animation_finished
@@ -24,7 +24,7 @@ func _ready() -> void:
 	)
 	detection_range.body_exited.connect(
 		func(body):
-			if body is Player:
+			if body is Player and state != State.DYING:
 				state = State.IDLE
 	)
 var is_inital_idle: bool = true

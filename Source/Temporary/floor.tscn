@@ -1,10 +1,10 @@
 [gd_scene format=3 uid="uid://dc0xl5lw86f5c"]
 
 [ext_resource type="Script" uid="uid://cctenaidiwaci" path="res://Source/Temporary/floor.gd" id="1_gl3tf"]
-[ext_resource type="Resource" uid="uid://dlecevi0rrqc8" path="res://Resources/LayoutPools/cave_layouts.tres" id="2_h30fj"]
+[ext_resource type="Resource" uid="uid://dlecevi0rrqc8" path="res://Resources/LayoutPools/cave1/cave1_layouts.tres" id="2_h30fj"]
 [ext_resource type="PackedScene" uid="uid://bokb41tlveis0" path="res://Source/Interactables/ladder.tscn" id="2_mvrx8"]
-[ext_resource type="Resource" uid="uid://d3g5g64rd8u4s" path="res://Resources/LayoutPools/cave_boss.tres" id="3_mvrx8"]
-[ext_resource type="Resource" uid="uid://dtbov7s3umwv6" path="res://Resources/LayoutPools/cave1_breakrooms.tres" id="5_huill"]
+[ext_resource type="Resource" uid="uid://d3g5g64rd8u4s" path="res://Resources/LayoutPools/cave1/cave1_boss.tres" id="3_mvrx8"]
+[ext_resource type="Resource" uid="uid://dtbov7s3umwv6" path="res://Resources/LayoutPools/cave1/cave1_breakrooms.tres" id="5_huill"]
 
 [node name="Floor" type="Node2D" unique_id=1371881429 node_paths=PackedStringArray("enemies", "interactables", "pickups", "projectiles", "rock_nodes", "environment")]
 process_mode = 1
