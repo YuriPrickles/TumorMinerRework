@@ -7,6 +7,7 @@ var health: int = 100
 var build: Build = Build.new()
 var vanquishes: int = 0
 var parts_dropped: int = 0
+var rocks_broken: int = 0
 class Build:
 	var capacity: int = 16
 	var parts: Array[Part]

@@ -107,8 +107,12 @@ func on_destroy():
 			var items:Array[Item]
 			var weights:Array[float]
 			for entry:LootTableEntry in lt.loot_table:
-				entry.item.stack = entry.min_stack if entry.min_stack == entry.max_stack else rng.randi_range(entry.min_stack, entry.max_stack)
-				items.append(entry.item)
+				var loot_stack = entry.min_stack if entry.min_stack == entry.max_stack else rng.randi_range(entry.min_stack, entry.max_stack)
+
+				var script:Script = entry.item.get_script()
+				var item:Item = script.new(loot_stack)
+				item.stack = loot_stack
+				items.append(item)
 				weights.append(entry.weight)
 			drop_loot(items[rng.rand_weighted(weights)])
 	Global.run_info.vanquishes += 1
