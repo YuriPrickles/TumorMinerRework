@@ -59,6 +59,7 @@ func spawn_things():
 		if is_wall(tile):
 			astar_grid.set_point_solid(tile)
 	event_tiles.hide()
+	layout_tiles.hide()
 
 func spawn_player(coords:Vector2i):
 	var plr:Player = preload("res://Source/player.tscn").instantiate()

@@ -1,6 +1,6 @@
 [gd_resource type="Resource" script_class="LayoutPool" format=3 uid="uid://dtbov7s3umwv6"]
 
-[ext_resource type="PackedScene" uid="uid://bw7ivi8sat43q" path="res://Source/Layouts/cave_break.tscn" id="1_xgo64"]
+[ext_resource type="PackedScene" uid="uid://bw7ivi8sat43q" path="res://Source/Layouts/cave1/cave_break.tscn" id="1_xgo64"]
 [ext_resource type="Script" uid="uid://o0k5hbnfusc4" path="res://Source/layout_pool.gd" id="2_c1ug2"]
 
 [resource]
