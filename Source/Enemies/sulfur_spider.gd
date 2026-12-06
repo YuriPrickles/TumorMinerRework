@@ -10,6 +10,7 @@ func _ready() -> void:
 			if body is Player:
 				state = State.CHASING
 	)
+	status_effect_immunities = [Sulfured]
 enum State {
 	IDLE,
 	CHASING,

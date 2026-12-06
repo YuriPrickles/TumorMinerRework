@@ -2,13 +2,51 @@
 
 [ext_resource type="Script" uid="uid://b2utyhahhssvf" path="res://Source/main.gd" id="1_kvypo"]
 [ext_resource type="PackedScene" uid="uid://dc0xl5lw86f5c" path="res://Source/Temporary/floor.tscn" id="1_wkcc7"]
-[ext_resource type="PackedScene" uid="uid://co78l3rcm8net" path="res://game_over.tscn" id="2_b67gl"]
+[ext_resource type="PackedScene" uid="uid://co78l3rcm8net" path="res://Source/game_over.tscn" id="2_b67gl"]
 [ext_resource type="PackedScene" uid="uid://b7q8apajncdte" path="res://Source/inventory_ui.tscn" id="3_p7x2e"]
 [ext_resource type="PackedScene" uid="uid://b2gw4rdorx81b" path="res://Source/info_hud.tscn" id="4_fqc6k"]
 [ext_resource type="PackedScene" uid="uid://xrvwyhie6pxy" path="res://Source/fader.tscn" id="4_uglvk"]
 [ext_resource type="PackedScene" uid="uid://cvum5b21xj4gy" path="res://Source/crafting_ui.tscn" id="5_8cnld"]
 [ext_resource type="PackedScene" uid="uid://dinl76e0yis8" path="res://Source/parts_menu_ui.tscn" id="6_r8bwp"]
 [ext_resource type="PackedScene" uid="uid://c7heybv5eqhc2" path="res://Source/audio.tscn" id="8_phq82"]
+[ext_resource type="PackedScene" uid="uid://dfo6dkvbo17yu" path="res://Source/start_screen.tscn" id="9_bavwr"]
+
+[sub_resource type="Animation" id="Animation_b67gl"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("HelpInfo:self_modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_bavwr"]
+resource_name = "displayhelp"
+length = 4.000003541949764
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("HelpInfo:self_modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 2, 4),
+"transitions": PackedFloat32Array(1, 2.2191389, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_44vw2"]
+_data = {
+&"RESET": SubResource("Animation_b67gl"),
+&"displayhelp": SubResource("Animation_bavwr")
+}
 
 [node name="Main" type="Node" unique_id=1688167972 node_paths=PackedStringArray("fader", "inventory_ui", "crafting_ui", "parts_menu_ui", "info_hud", "ui", "audio")]
 process_mode = 3
@@ -27,17 +65,62 @@ audio = NodePath("Audio")
 process_mode = 3
 
 [node name="InfoHUD" parent="UI" unique_id=860616321 instance=ExtResource("4_fqc6k")]
+visible = false
 
 [node name="PartsMenuUI" parent="UI" unique_id=588153663 instance=ExtResource("6_r8bwp")]
 
 [node name="InventoryUI" parent="UI" unique_id=2022789841 instance=ExtResource("3_p7x2e")]
+visible = false
 
 [node name="CraftingUI" parent="UI" unique_id=338385566 instance=ExtResource("5_8cnld")]
 
 [node name="Fader" parent="UI" unique_id=223549807 instance=ExtResource("4_uglvk")]
 process_mode = 3
+visible = false
 z_index = 491
 z_as_relative = false
+
+[node name="HelpInfo" type="RichTextLabel" parent="UI" unique_id=132631966]
+self_modulate = Color(1, 1, 1, 0)
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -352.0
+offset_right = -1048.0
+grow_horizontal = 2
+grow_vertical = 0
+mouse_filter = 2
+theme_override_font_sizes/normal_font_size = 32
+bbcode_enabled = true
+text = "WASD - Move
+LMB - Use Item
+RMB - Interact
+E - Open/Close Crafting Menu
+R - Open/Close Equipped Parts
+Q - Drop Item
+Tab - Swap to second inventory row
+Scroll Wheel / Left&Right - Scroll through inventory"
+fit_content = true
+scroll_active = false
+vertical_alignment = 1
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="UI/HelpInfo" unique_id=43593210]
+root_node = NodePath("../..")
+libraries/ = SubResource("AnimationLibrary_44vw2")
+
+[node name="RichTextLabel" type="RichTextLabel" parent="UI" unique_id=1314571857]
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 23.0
+grow_horizontal = 2
+theme_override_font_sizes/normal_font_size = 32
+bbcode_enabled = true
+text = "Press [F1] for help"
+fit_content = true
+horizontal_alignment = 2
+
+[node name="StartScreen" parent="UI" unique_id=251832512 instance=ExtResource("9_bavwr")]
 
 [node name="Audio" parent="." unique_id=134069284 instance=ExtResource("8_phq82")]
 process_mode = 3

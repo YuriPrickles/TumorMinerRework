@@ -14,8 +14,8 @@ const beam = preload("res://Source/Projectiles/boiling_blast_projectile.tscn")
 func use_item(plr:Player) -> bool:
 	super(plr)
 	var flr : Floor = Main.instance.current_floor
-	var vel: Vector2 = plr.aim_to_mouse()
-	var proj : Projectile = Projectile.new_projectile(beam,plr.position,vel,damage + plr.get_plr_Atk())
+	var vel: Vector2 = plr.aim_hand_to_mouse()
+	var proj : Projectile = Projectile.new_projectile(beam,plr.get_hand_pos(),vel,damage + plr.get_plr_Atk())
 	proj.hostile = false
 	return true
 

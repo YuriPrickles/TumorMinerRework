@@ -11,13 +11,6 @@ func _init() -> void:
 	inventory.resize(18)
 	inventory[0] = Pickaxe.new()
 	inventory[1] = Bonesaber.new()
-	#inventory[0] = IronPickaxe.new()
-	#inventory[1] = RubyWand.new()
-	#inventory[2] = EmeraldWand.new()
-	#inventory[3] = Spear.new()
-	#inventory[4] = BoilerBlaster.new()
-	#inventory[5] = Sulfurang.new()
-	#inventory[6] = SulfurDustSprayer.new()
 
 func validate_item_slot(item:Item) -> void:
 	if item.stack <= 0 and inventory.has(item):
@@ -67,6 +60,7 @@ func consume_item(item:Script, amount) -> void:
 
 func attempt_acquire(pickup:Pickup,item:Item):
 	var priority_start:int = Global.inv_manager.get_invrow_offset()
+	print(item.name, item.stack)
 	for i in range(inventory.size()):
 		i = (priority_start + i) % inventory.size()
 		if inventory[i] and item.get_item_class_name() == inventory[i].get_item_class_name() and inventory[i].stack < inventory[i].max_stack:

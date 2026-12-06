@@ -20,7 +20,7 @@ func can_use_item() -> bool:
 
 func use_item(plr:Player) -> bool:
 	super(plr)
-	rangproj = Projectile.new_projectile(rang,plr.position,plr.aim_to_mouse() * 18,damage)
+	rangproj = Projectile.new_projectile(rang,plr.get_hand_pos(),plr.aim_hand_to_mouse() * 18,damage)
 	return true
 
 func add_recipes():

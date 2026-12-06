@@ -1,0 +1,68 @@
+[gd_scene format=3 uid="uid://dfo6dkvbo17yu"]
+
+[ext_resource type="Script" uid="uid://c0kjjtp3cqhsc" path="res://Source/start_screen.gd" id="1_hv0d0"]
+
+[node name="StartScreen" type="Control" unique_id=251832512 node_paths=PackedStringArray("start_button")]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_hv0d0")
+start_button = NodePath("VBoxContainer/MarginContainer/StartButton")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1819925153]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+alignment = 1
+
+[node name="RichTextLabel" type="RichTextLabel" parent="VBoxContainer" unique_id=1160844001]
+layout_mode = 2
+theme_override_font_sizes/normal_font_size = 64
+bbcode_enabled = true
+text = "[wave]Center of the Earth[/wave]
+[font_size=32](Jam Version)"
+fit_content = true
+scroll_active = false
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="MarginContainer" type="MarginContainer" parent="VBoxContainer" unique_id=886071915]
+layout_mode = 2
+theme_override_constants/margin_left = 512
+theme_override_constants/margin_right = 512
+
+[node name="StartButton" type="Button" parent="VBoxContainer/MarginContainer" unique_id=1981877736]
+layout_mode = 2
+theme_override_font_sizes/font_size = 48
+text = "Start New Run"
+
+[node name="QuickTutorial" type="RichTextLabel" parent="." unique_id=898067952]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 1032.0
+offset_top = -360.0
+grow_horizontal = 2
+grow_vertical = 0
+mouse_filter = 2
+theme_override_font_sizes/normal_font_size = 40
+bbcode_enabled = true
+text = "Dig. Craft. Vanquish. Eat.
+
+Your health will constantly drain
+even while paused.
+
+Eat enemy parts for
+healing and upgrades."
+fit_content = true
+scroll_active = false
+horizontal_alignment = 2
+vertical_alignment = 1

@@ -9,7 +9,7 @@
 [sub_resource type="CircleShape2D" id="CircleShape2D_coxhp"]
 radius = 203.0
 
-[sub_resource type="Shader" id="Shader_8w7xd"]
+[sub_resource type="Shader" id="Shader_roro6"]
 resource_local_to_scene = true
 code = "shader_type canvas_item;
 
@@ -27,9 +27,9 @@ void fragment() {
 	}
 }"
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_4c8tl"]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_47ynv"]
 resource_local_to_scene = true
-shader = SubResource("Shader_8w7xd")
+shader = SubResource("Shader_roro6")
 shader_parameter/active = false
 shader_parameter/tint = Color(1, 1, 1, 1)
 
@@ -61,7 +61,7 @@ debug_color = Color(0.9882353, 0, 0.3137255, 0.039215688)
 position = Vector2(-16, 0)
 
 [node name="Sprite" parent="CoalRatSprite" index="0" unique_id=1916043660]
-material = SubResource("ShaderMaterial_4c8tl")
+material = SubResource("ShaderMaterial_47ynv")
 
 [node name="PointLight2D" parent="CoalRatSprite/Sprite/FrontEar" parent_id_path=PackedInt32Array(872872831, 1696872550) index="0" unique_id=138410909]
 visible = false

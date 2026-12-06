@@ -37,6 +37,7 @@ func break_rock():
 	Main.instance.current_floor.current_layout.astar_grid.set_point_solid(
 		Main.instance.current_floor.current_layout.layout_tiles.local_to_map(position), false
 	)
+	Global.run_info.rocks_broken += 1
 	queue_free()
 	
 func on_break():

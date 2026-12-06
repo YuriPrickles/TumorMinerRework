@@ -32,5 +32,5 @@ metadata/_custom_type_script = "uid://c5cy7t2bxitk5"
 [resource]
 script = ExtResource("4_gefnv")
 loot_table = Array[ExtResource("1_w6eqy")]([SubResource("Resource_aje6h"), SubResource("Resource_4visq")])
-drop_chance = 0.3
+drop_chance = 0.25
 metadata/_custom_type_script = "uid://2c40omrpows4"

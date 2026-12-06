@@ -19,6 +19,7 @@ enum IFrameType{
 signal lifetime_end
 var multi_hit_timer:float = 0.0
 var velocity: Vector2
+var immunity_timer:float = 0.05
 
 var hit_enemies_array : Array[Enemy]
 var hit_players_array : Array[Player]
@@ -48,6 +49,7 @@ func movement():
 
 func tick_down(delta:float):
 	lifetime -= delta
+	if immunity_timer > 0: immunity_timer -= delta
 	if lifetime <= 0 and lifetime > -1:
 		lifetime_end.emit()
 		destroy()
@@ -64,7 +66,7 @@ func check_collision(body:Node2D):
 		on_collide_player(body as Player)
 	if body is Enemy:
 		on_collide_enemy(body as Enemy)
-	if body is TileMapLayer:
+	if body is TileMapLayer and immunity_timer <= 0:
 		on_collide_wall()
 	if body is RockNode:
 		on_collide_rock(body as RockNode)

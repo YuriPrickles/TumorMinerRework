@@ -13,8 +13,8 @@ func _init(stk:int=1) -> void:
 const bubble = preload("res://Source/Projectiles/poison_bubble.tscn")
 func use_item(plr:Player) -> bool:
 	var flr : Floor = Main.instance.current_floor
-	var vel: Vector2 = plr.aim_to_mouse() * 7
-	var proj : Projectile = Projectile.new_projectile(bubble,plr.position,vel,damage + plr.get_plr_Atk())
+	var vel: Vector2 = plr.aim_hand_to_mouse() * 7
+	var proj : Projectile = Projectile.new_projectile(bubble,plr.get_hand_pos(),vel,damage + plr.get_plr_Atk())
 	proj.hostile = false
 	await super(plr)
 	return true

@@ -30,6 +30,7 @@ func display_part_containers():
 	capacity_bar.value = Global.run_info.build.get_current_capacity()
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
+	if not Global.run_info: return
 	capacity_label.text = "Tumor Capacity: %s / %s" % [
 		Global.run_info.build.get_current_capacity(),
 		Global.run_info.build.capacity]

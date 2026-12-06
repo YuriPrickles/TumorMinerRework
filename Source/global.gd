@@ -40,7 +40,6 @@ func trigger_combat_state():
 
 func _ready() -> void:
 	audio = Main.instance.audio
-	start_new_run()
 
 
 func get_current_item() -> Item:
@@ -66,7 +65,10 @@ func start_new_run():
 	run_info = RunInfo.new()
 	inv_manager = InventoryManager.new()
 	Main.instance.inventory_ui.reset()
-	Main.instance.refresh_floor()
+	Main.instance.fader.show()
+	await Main.instance.refresh_floor()
+	Main.instance.inventory_ui.show()
+	Main.instance.info_hud.show()
 
 
 func save_plr_effects(plr:Player) -> void:

@@ -15,6 +15,6 @@ func on_process(plr:Player, delta:float) -> void:
 	
 func add_recipes():
 	var recipe:Recipe = Recipe.new()
-	recipe.add_ingredient(TatteredFlyWings,8)
+	recipe.add_ingredient(TatteredFlyWings,15)
 	recipe.set_result(FlyWings.new())
 	recipe.register()

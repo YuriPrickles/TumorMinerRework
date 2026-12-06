@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://cllivo5p8hnw8" path="res://Source/game_over.gd" id="1_y26ei"]
 
-[node name="GameOver" type="Control" unique_id=386961286 node_paths=PackedStringArray("button")]
+[node name="GameOver" type="Control" unique_id=386961286 node_paths=PackedStringArray("button", "run_stats")]
 process_mode = 3
 layout_mode = 3
 anchors_preset = 15
@@ -12,6 +12,7 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_y26ei")
 button = NodePath("VBoxContainer/Button")
+run_stats = NodePath("RunStats")
 
 [node name="ColorRect" type="ColorRect" parent="." unique_id=2027478233]
 layout_mode = 1
@@ -46,4 +47,21 @@ horizontal_alignment = 1
 layout_mode = 2
 size_flags_horizontal = 4
 theme_override_font_sizes/font_size = 64
-text = "Respawn"
+text = "Restart"
+
+[node name="RunStats" type="RichTextLabel" parent="." unique_id=173122392]
+clip_contents = false
+layout_mode = 0
+offset_left = 66.0
+offset_top = 744.0
+offset_right = 1986.0
+offset_bottom = 1008.0
+theme_override_font_sizes/normal_font_size = 48
+bbcode_enabled = true
+text = "X Creatures Vanquished
+X Floors Descended
+X Things Broken
+"
+fit_content = true
+scroll_active = false
+vertical_alignment = 1
