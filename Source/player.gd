@@ -237,7 +237,13 @@ func _input(event: InputEvent) -> void:
 	var old_item = Global.get_current_item()
 	var invmgr:InventoryManager = Global.inv_manager
 	Global.current_item_index += roundi(Input.get_axis("inv_back","inv_forward"))
-	
+	for i: int in 9:
+		if event.is_action_pressed("slot%s" % (i + 1)):
+			if Input.is_action_pressed("send_to_other_row"):
+				invmgr.swap_slots(Global.current_item_index, i,true)
+			else:
+				invmgr.swap_slots(Global.current_item_index, i,false)
+			return
 	#print(Global.current_item_index," ",invmgr.get_invrow_offset())
 	if Global.current_item_index < 0 + invmgr.get_invrow_offset():
 		Global.current_item_index = 8 + invmgr.get_invrow_offset() 

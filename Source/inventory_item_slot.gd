@@ -11,7 +11,7 @@ func _ready() -> void:
 
 
 func _process(delta: float) -> void:
-	color_rect.color = Color("00000073") if not selected else Color("ffffff73")
+	color_rect.color = Color("3936578c") if not selected else Color("7e68a88c")
 
 
 func _on_button_mouse_entered() -> void:

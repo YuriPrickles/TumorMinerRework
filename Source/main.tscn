@@ -99,8 +99,9 @@ RMB - Interact
 E - Open/Close Crafting Menu
 R - Open/Close Equipped Parts
 Q - Drop Item
-Tab - Swap to second inventory row
-Scroll Wheel / Left&Right - Scroll through inventory"
+TAB - Swap to second inventory row
+Scroll Wheel / Left&Right - Scroll through inventory
+ALT (Hold) - Manage inventory"
 fit_content = true
 scroll_active = false
 vertical_alignment = 1

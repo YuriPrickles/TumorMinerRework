@@ -107,3 +107,13 @@ func check_can_acquire(item:Item) -> bool:
 			else:
 				return true
 	return false
+
+func swap_slots(old_slot:int,new_slot:int,at_other_row:bool):
+	if at_other_row:
+		if current_row == 1:
+			new_slot -= INVROW_SIZE
+		else:
+			new_slot += INVROW_SIZE
+	var temp_item = inventory[new_slot]
+	inventory[new_slot] = inventory[old_slot]
+	inventory[old_slot] = temp_item

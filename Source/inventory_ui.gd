@@ -1,5 +1,6 @@
 class_name InventoryUI
 extends Control
+@export var swap_hint: RichTextLabel
 
 @export var grid_containers: Array[GridContainer]
 var inv: Array[Item]
@@ -8,6 +9,7 @@ func reset():
 	inv = Global.inv_manager.inventory
 
 func _process(delta: float) -> void:
+	swap_hint.visible = Input.is_action_pressed("display_swap_hint")
 	if not Main.instance.current_floor: return
 	for i in (inv.size()):
 		var item_slot:ItemSlot = grid_containers[((9 - (i % 9) + i) - 1) / 9].get_child(i % 9)
