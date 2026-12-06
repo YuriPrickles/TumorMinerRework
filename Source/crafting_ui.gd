@@ -56,8 +56,16 @@ func reload():
 		button.pressed.connect(update_results.bind(recipe))
 		button.stack_number.text = "[right]%s" % recipe.result_item.stack
 		button.name_display.text = recipe.result_item.name
-		if !recipe.check_craftable():
-			button.modulate.v = 0.5
+		if not recipe.check_craftable():
+			var sbox:StyleBoxFlat = button.panel.get_theme_stylebox("panel").duplicate()
+			sbox.border_color = Color("ff545dac")
+			(button.panel.remove_theme_stylebox_override("panel"))
+			(button.panel.add_theme_stylebox_override("panel",sbox))
+		else:
+			var sbox:StyleBoxFlat = button.panel.get_theme_stylebox("panel").duplicate()
+			sbox.border_color = Color("54ff82ac")
+			(button.panel.remove_theme_stylebox_override("panel"))
+			(button.panel.add_theme_stylebox_override("panel",sbox))
 		grid_container.add_child(button)
 	
 	
@@ -73,11 +81,13 @@ func update_results(recipe:Recipe):
 	item_description.text = "[center][font_size=32]%s" % recipe.result_item.description
 	if recipe.result_item is Pickaxe and (recipe.result_item as Pickaxe).strength:
 		item_description.text += "\n[font_size=32][br][color=gray]Mining Power: " + str((recipe.result_item as Pickaxe).strength)
+		if recipe.result_item.use_delay:
+			item_description.text += "\n[font_size=32][color=gray]Use Speed: " + str(recipe.result_item.use_delay)
 	if recipe.result_item.damage:
 		item_description.text += "\n[font_size=32][br][color=gray]Damage: " + str(recipe.result_item.damage)
-	if recipe.result_item.use_delay:
-		item_description.text += "\n[font_size=32][color=gray]Use Speed: " + str(recipe.result_item.use_delay)
-	item_description.text
+		if recipe.result_item.use_delay:
+			item_description.text += "\n[font_size=32][color=gray]Use Speed: " + str(recipe.result_item.use_delay)
+
 	craft_button.visible = recipe.check_craftable()
 	
 	for child in ingredients_container.get_children():

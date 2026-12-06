@@ -66,3 +66,7 @@ func start_bite():
 func on_collide_player(plr:Player):
 	plr.hurt(ElementalType.ET_Neutral.new(3,plr), position)
 	enemy_sprite.animate("hurt")
+
+func on_hurt(damage:int, source):
+	super(damage,source)
+	print(damage)

@@ -2,7 +2,55 @@
 
 [ext_resource type="Script" uid="uid://c0kjjtp3cqhsc" path="res://Source/start_screen.gd" id="1_hv0d0"]
 
-[node name="StartScreen" type="Control" unique_id=251832512 node_paths=PackedStringArray("start_button")]
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hv0d0"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(0.3, 0.044999994, 0, 0.8980392)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+corner_detail = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_42ctt"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(0.3, 0.044999994, 0, 0.8980392)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+corner_detail = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_5fwcn"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(0.3, 0.044999994, 0, 0.8980392)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+corner_detail = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_5ae10"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(0.3, 0.044999994, 0, 0.8980392)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+corner_detail = 5
+
+[node name="StartScreen" type="Control" unique_id=251832512 node_paths=PackedStringArray("start_button", "check_box")]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -11,6 +59,7 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_hv0d0")
 start_button = NodePath("VBoxContainer/MarginContainer/StartButton")
+check_box = NodePath("VBoxContainer/CheckBox")
 
 [node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1819925153]
 layout_mode = 1
@@ -41,6 +90,17 @@ theme_override_constants/margin_right = 512
 layout_mode = 2
 theme_override_font_sizes/font_size = 48
 text = "Start New Run"
+
+[node name="CheckBox" type="CheckBox" parent="VBoxContainer" unique_id=1054805541]
+self_modulate = Color(1, 0.5, 0.5, 1)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_font_sizes/font_size = 24
+theme_override_styles/normal = SubResource("StyleBoxFlat_hv0d0")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_42ctt")
+theme_override_styles/hover = SubResource("StyleBoxFlat_5fwcn")
+theme_override_styles/hover_pressed = SubResource("StyleBoxFlat_5ae10")
+text = "Disable Health Drain"
 
 [node name="QuickTutorial" type="RichTextLabel" parent="." unique_id=898067952]
 layout_mode = 1

@@ -1,8 +1,9 @@
 [gd_scene format=3 uid="uid://dyr22ngy6rc2w"]
 
 [ext_resource type="PackedScene" uid="uid://c6v8kcfr3mjg7" path="res://Source/enemy_sprite.tscn" id="1_20jqf"]
+[ext_resource type="Texture2D" uid="uid://doe2nwrrx6ci1" path="res://Assets/Graphics/Gameplay/Enemies/bat.png" id="2_7xxar"]
 
-[sub_resource type="Shader" id="Shader_20jqf"]
+[sub_resource type="Shader" id="Shader_vljno"]
 resource_local_to_scene = true
 code = "shader_type canvas_item;
 
@@ -20,18 +21,15 @@ void fragment() {
 	}
 }"
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_7xxar"]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_546hj"]
 resource_local_to_scene = true
-shader = SubResource("Shader_20jqf")
+shader = SubResource("Shader_vljno")
 shader_parameter/active = false
 shader_parameter/tint = Color(1, 1, 1, 1)
 
-[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_546hj"]
-load_path = "res://.godot/imported/bat.png-2119e5e3eeb973d47203d7221785c06a.ctex"
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_vljno"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_x8qlp"]
 resource_local_to_scene = true
-atlas = SubResource("CompressedTexture2D_546hj")
+atlas = ExtResource("2_7xxar")
 region = Rect2(0, 0, 256, 128)
 
 [sub_resource type="Animation" id="Animation_7xxar"]
@@ -325,8 +323,8 @@ _data = {
 animation_player = NodePath("AnimationPlayer")
 
 [node name="Sprite" parent="." index="0" unique_id=1916043660]
-material = SubResource("ShaderMaterial_7xxar")
-texture = SubResource("AtlasTexture_vljno")
+material = SubResource("ShaderMaterial_546hj")
+texture = SubResource("AtlasTexture_x8qlp")
 offset = Vector2(0, -64)
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." index="2" unique_id=844320095]

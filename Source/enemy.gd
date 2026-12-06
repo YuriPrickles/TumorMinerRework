@@ -47,6 +47,7 @@ func _ready() -> void:
 
 func _physics_process(delta: float) -> void: pass
 func _process(delta: float) -> void:
+	show()
 	if global_iframes > 0:
 		global_iframes -= delta
 	for imm in static_immunities:

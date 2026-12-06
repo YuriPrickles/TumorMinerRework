@@ -57,8 +57,7 @@ func refresh_floor():
 
 func _input(event: InputEvent) -> void:
 	if event.is_action_pressed("show_help"):
-		$UI/HelpInfo/AnimationPlayer.stop()
-		$UI/HelpInfo/AnimationPlayer.play("displayhelp")
+		$UI/HelpInfo.visible = !$UI/HelpInfo.visible
 	if not current_floor: return
 	var plr = Main.instance.get_player()
 	if (plr and plr.c_state == Player.State.DYING): return

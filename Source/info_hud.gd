@@ -16,12 +16,16 @@ var status_icon_scene:PackedScene = preload("res://Source/status_effect_icon.tsc
 func _process(delta: float) -> void:
 	var plr :Player = Main.instance.get_player()
 	if not plr: return
+	for ic:StatusEffectIcon in status_icon_container.get_children():
+		if not ic.status:
+			ic.queue_free()
 	for status in plr.plr_statuses:
 		var skip:bool = false
 		if not status: continue
 		for ic:StatusEffectIcon in status_icon_container.get_children():
 			if not ic.status or not status:
 				skip = true
+				ic.queue_free()
 			elif ic.status.get_script() == status.get_script():
 				skip = true
 		if not skip:

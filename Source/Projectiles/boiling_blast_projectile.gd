@@ -2,9 +2,9 @@ extends Projectile
 @export var gpu_particles_2d: GPUParticles2D
 
 func _physics_process(delta: float) -> void:
+	for body in get_overlapping_bodies():
+		check_collision(body)
 	for i in 50:
-		for body in get_overlapping_bodies():
-			check_collision(body)
 		movement()
 	tick_down(delta)
 

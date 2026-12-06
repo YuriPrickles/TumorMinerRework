@@ -24,7 +24,7 @@ bite_range = NodePath("BiteRange")
 bite_hitbox = NodePath("BiteHitbox")
 loot_tables = Array[ExtResource("3_sxuel")]([ExtResource("4_btpax")])
 enemy_sprite = NodePath("BatSprite")
-health = 70
+health = 40
 kb_res = 0.5
 tribes = 1
 

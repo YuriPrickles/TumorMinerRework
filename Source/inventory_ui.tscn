@@ -100,6 +100,7 @@ layout_mode = 2
 layout_mode = 2
 
 [node name="MarginContainer" type="MarginContainer" parent="HBoxContainer/MarginContainer/VBoxContainer" unique_id=605068801]
+visible = false
 layout_mode = 2
 theme_override_constants/margin_left = 32
 theme_override_constants/margin_top = 32
@@ -107,9 +108,10 @@ theme_override_constants/margin_right = 360
 theme_override_constants/margin_bottom = 32
 
 [node name="ColorRect" type="ColorRect" parent="HBoxContainer/MarginContainer/VBoxContainer/MarginContainer" unique_id=1686634571]
+custom_minimum_size = Vector2(0, 512)
 layout_mode = 2
 mouse_filter = 2
-color = Color(0, 0, 0, 1)
+color = Color(0.70980394, 0.5137255, 0.83137256, 0.54901963)
 
 [node name="MarginContainer2" type="MarginContainer" parent="HBoxContainer" unique_id=1800089300]
 layout_mode = 2

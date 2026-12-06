@@ -2,6 +2,7 @@ class_name CraftingRecipeButton
 extends TextureButton
 @export var stack_number: RichTextLabel
 @export var name_display: Label
+@export var panel: Panel
 
 
 func _ready() -> void:

@@ -3,6 +3,16 @@
 [ext_resource type="Script" uid="uid://dq7wunwtmmbse" path="res://Source/pickup.gd" id="1_5x616"]
 [ext_resource type="Texture2D" uid="uid://yqvrv4mwldyt" path="res://Assets/Graphics/Gameplay/Items/rock.png" id="2_5x616"]
 
+[sub_resource type="Gradient" id="Gradient_h6ae0"]
+offsets = PackedFloat32Array(0.40358743, 0.5515695)
+colors = PackedColorArray(0, 0, 0, 0.62352943, 0, 0, 0, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_5x616"]
+gradient = SubResource("Gradient_h6ae0")
+height = 32
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_coxhp"]
 size = Vector2(64, 64)
 
@@ -10,6 +20,10 @@ size = Vector2(64, 64)
 collision_mask = 33
 script = ExtResource("1_5x616")
 sprite = NodePath("Sprite2D")
+
+[node name="Shadow" type="Sprite2D" parent="." unique_id=2081823904]
+position = Vector2(0, -8)
+texture = SubResource("GradientTexture2D_5x616")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=325027600]
 position = Vector2(0, -32)

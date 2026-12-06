@@ -146,6 +146,6 @@ ITEM_COALRATBRAIN=Coal Rat Brain
 ITEM_DESC_COALRATBRAIN=Heals 10. +50 Max HP. ALL Status Effects last 50% longer.
 
 ITEM_COALRATTAIL=Coal Rat Tail
-ITEM_DESC_LUEPLINGEYE=Heals 35. Leave a trail of fire when damaged.
+ITEM_DESC_COALRATTAIL=Heals 35. Leave a trail of fire when damaged.
 
 END_OF_DIALOG_FILE

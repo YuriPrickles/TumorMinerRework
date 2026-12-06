@@ -24,8 +24,7 @@ func use_item(plr:Player) -> bool:
 
 func add_recipes():
 	var recipe = Recipe.new()
-	recipe.add_ingredient(Rock, 12)
-	recipe.add_ingredient(CopperOre, 12)
-	recipe.add_health_sacrifice(10)
+	recipe.add_ingredient(Rock, 8)
+	recipe.add_ingredient(CopperOre, 8)
 	recipe.set_result(MiniSmelter.new())
 	recipe.register()

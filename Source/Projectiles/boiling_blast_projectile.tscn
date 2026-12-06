@@ -37,6 +37,8 @@ hostile = true
 knockback = 0.0
 lifetime = 8.0
 knockless = true
+iframes = 0.3
+iframe_type = 1
 
 [node name="CollisionShape" parent="." index="0" unique_id=1151676331]
 shape = SubResource("CircleShape2D_21tc1")

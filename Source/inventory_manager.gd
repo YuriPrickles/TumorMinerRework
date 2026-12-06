@@ -10,7 +10,7 @@ func get_invrow_offset():
 func _init() -> void:
 	inventory.resize(18)
 	inventory[0] = Pickaxe.new()
-	inventory[1] = Bonesaber.new()
+	inventory[1] = BoilerBlaster.new()
 
 func validate_item_slot(item:Item) -> void:
 	if item.stack <= 0 and inventory.has(item):

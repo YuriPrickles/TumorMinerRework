@@ -6,24 +6,21 @@
 [ext_resource type="Texture2D" uid="uid://bbtfkfv0slby2" path="res://Assets/Graphics/Gameplay/Interactables/crock_pot_interactable.png" id="3_jowap"]
 [ext_resource type="Texture2D" uid="uid://dtdu0p3vsisvx" path="res://Assets/Graphics/Gameplay/Items/iron_ore.png" id="4_y5nvg"]
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_xmeww"]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_e40vj"]
 resource_local_to_scene = true
 shader = ExtResource("3_e40vj")
 shader_parameter/line_color = Color(1, 1, 1, 1)
 shader_parameter/line_thickness = 0.0
 shader_parameter/add_margins = true
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_5vfvr"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_xmeww"]
 resource_local_to_scene = true
 atlas = ExtResource("3_jowap")
 region = Rect2(0, 64, 64, 64)
 
-[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_xmeww"]
-load_path = "res://.godot/imported/crock_pot_interactable.png-8c724a8390a257de5dcfa5de8f58c690.ctex"
-
 [sub_resource type="AtlasTexture" id="AtlasTexture_y5nvg"]
 resource_local_to_scene = true
-atlas = SubResource("CompressedTexture2D_xmeww")
+atlas = ExtResource("3_jowap")
 region = Rect2(0, 0, 64, 64)
 
 [sub_resource type="Animation" id="Animation_uj41n"]
@@ -229,9 +226,9 @@ progress_bar = NodePath("ProgressBar")
 main_sprite = NodePath("Sprite2D")
 
 [node name="Sprite2D" parent="." index="0" unique_id=1306761943]
-material = SubResource("ShaderMaterial_xmeww")
+material = SubResource("ShaderMaterial_e40vj")
 position = Vector2(0, 32)
-texture = SubResource("AtlasTexture_5vfvr")
+texture = SubResource("AtlasTexture_xmeww")
 
 [node name="Lid" type="Sprite2D" parent="Sprite2D" index="0" unique_id=1410841595]
 use_parent_material = true

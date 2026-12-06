@@ -11,7 +11,8 @@ func _ready() -> void:
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
-	if not status or status.duration <= 0:
+	var plr = Main.instance.get_player()
+	if not status or status.duration <= 0 or not StatusEffect.has_effect(plr.plr_statuses,status.get_script()):
 		queue_free()
 		return
 	timer_bar.value = status.duration

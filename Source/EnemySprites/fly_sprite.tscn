@@ -1,8 +1,9 @@
 [gd_scene format=3 uid="uid://312k1hvh2gau"]
 
 [ext_resource type="PackedScene" uid="uid://c6v8kcfr3mjg7" path="res://Source/enemy_sprite.tscn" id="1_t2lu0"]
+[ext_resource type="Texture2D" uid="uid://bnv7cj5pbiux4" path="res://Assets/Graphics/Gameplay/Enemies/fly.png" id="2_8tfyj"]
 
-[sub_resource type="Shader" id="Shader_t2lu0"]
+[sub_resource type="Shader" id="Shader_6rtlv"]
 resource_local_to_scene = true
 code = "shader_type canvas_item;
 
@@ -20,17 +21,14 @@ void fragment() {
 	}
 }"
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_8tfyj"]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_bwlt3"]
 resource_local_to_scene = true
-shader = SubResource("Shader_t2lu0")
+shader = SubResource("Shader_6rtlv")
 shader_parameter/active = false
 shader_parameter/tint = Color(1, 1, 1, 1)
 
-[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_ustt8"]
-load_path = "res://.godot/imported/fly.png-3ff2cd02f0f7f7f6d15d594f58ba977c.ctex"
-
 [sub_resource type="AtlasTexture" id="AtlasTexture_efdis"]
-atlas = SubResource("CompressedTexture2D_ustt8")
+atlas = ExtResource("2_8tfyj")
 region = Rect2(0, 0, 64, 64)
 
 [sub_resource type="Animation" id="Animation_6rtlv"]
@@ -124,7 +122,7 @@ _data = {
 animation_player = NodePath("AnimationPlayer")
 
 [node name="Sprite" parent="." index="0" unique_id=1916043660]
-material = SubResource("ShaderMaterial_8tfyj")
+material = SubResource("ShaderMaterial_bwlt3")
 texture = SubResource("AtlasTexture_efdis")
 offset = Vector2(0, -20)
 

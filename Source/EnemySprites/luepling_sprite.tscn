@@ -1,8 +1,9 @@
 [gd_scene format=3 uid="uid://l1e53yngr1f7"]
 
 [ext_resource type="PackedScene" uid="uid://c6v8kcfr3mjg7" path="res://Source/enemy_sprite.tscn" id="1_hx5u2"]
+[ext_resource type="Texture2D" uid="uid://52atj615fi2r" path="res://Assets/Graphics/Gameplay/Enemies/luepling.png" id="2_pil1o"]
 
-[sub_resource type="Shader" id="Shader_hx5u2"]
+[sub_resource type="Shader" id="Shader_e6jny"]
 resource_local_to_scene = true
 code = "shader_type canvas_item;
 
@@ -20,18 +21,15 @@ void fragment() {
 	}
 }"
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_pil1o"]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_lc8cy"]
 resource_local_to_scene = true
-shader = SubResource("Shader_hx5u2")
+shader = SubResource("Shader_e6jny")
 shader_parameter/active = false
 shader_parameter/tint = Color(1, 1, 1, 1)
 
-[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_lc8cy"]
-load_path = "res://.godot/imported/luepling.png-39ddda60712464fb4ac41631ecd945fb.ctex"
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_e6jny"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_2b8e4"]
 resource_local_to_scene = true
-atlas = SubResource("CompressedTexture2D_lc8cy")
+atlas = ExtResource("2_pil1o")
 region = Rect2(0, 0, 128, 128)
 
 [sub_resource type="Animation" id="Animation_6rtlv"]
@@ -529,9 +527,9 @@ _data = {
 animation_player = NodePath("AnimationPlayer")
 
 [node name="Sprite" parent="." index="0" unique_id=1916043660]
-material = SubResource("ShaderMaterial_pil1o")
+material = SubResource("ShaderMaterial_lc8cy")
 position = Vector2(0, 8)
-texture = SubResource("AtlasTexture_e6jny")
+texture = SubResource("AtlasTexture_2b8e4")
 offset = Vector2(0, -64)
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." index="2" unique_id=2098921351]

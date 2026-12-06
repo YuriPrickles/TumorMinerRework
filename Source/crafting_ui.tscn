@@ -45,9 +45,10 @@ theme_override_constants/margin_top = 16
 theme_override_constants/margin_right = 16
 theme_override_constants/margin_bottom = 16
 
-[node name="Panel" type="Panel" parent="MarginContainer/HBoxContainer/RecipeContainer" unique_id=178952832]
+[node name="Panel" type="ColorRect" parent="MarginContainer/HBoxContainer/RecipeContainer" unique_id=99311760]
 layout_mode = 2
 mouse_filter = 1
+color = Color(0.21941333, 0.2108, 0.34, 0.7058824)
 
 [node name="GridContainer" type="GridContainer" parent="MarginContainer/HBoxContainer/RecipeContainer/Panel" unique_id=609134743]
 layout_mode = 1
@@ -64,6 +65,7 @@ offset_left = 37.0
 offset_top = 753.0
 offset_right = 457.0
 offset_bottom = 898.0
+theme_override_font_sizes/font_size = 32
 text = "View Recipe Glossary"
 
 [node name="ResultContainer" type="MarginContainer" parent="MarginContainer/HBoxContainer" unique_id=1692203581]
@@ -75,9 +77,10 @@ theme_override_constants/margin_top = 16
 theme_override_constants/margin_right = 16
 theme_override_constants/margin_bottom = 16
 
-[node name="Panel2" type="Panel" parent="MarginContainer/HBoxContainer/ResultContainer" unique_id=669803218]
+[node name="Panel2" type="ColorRect" parent="MarginContainer/HBoxContainer/ResultContainer" unique_id=591201612]
 layout_mode = 2
 mouse_filter = 1
+color = Color(0.2215667, 0.2108, 0.34, 0.7058824)
 
 [node name="MarginContainer" type="MarginContainer" parent="MarginContainer/HBoxContainer/ResultContainer/Panel2" unique_id=1267030378]
 layout_mode = 1

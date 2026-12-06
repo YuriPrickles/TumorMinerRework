@@ -31,6 +31,7 @@ var combat_chill_timer:float = 0.0
 const COMBAT_CHILL_THRESHOLD:float = 7.0
 var audio:Audio
 var pause_health_drain:bool = true
+var disable_health_drain:bool = false
 func trigger_combat_state():
 	if level_state == LevelState.BOSS: return
 	if level_state != LevelState.BATTLE:
@@ -46,7 +47,7 @@ func get_current_item() -> Item:
 	return inv_manager.inventory[current_item_index]
 
 func _process(delta: float) -> void:
-	if not pause_health_drain and not break_room:
+	if not pause_health_drain and not break_room and not disable_health_drain:
 		var plr = Main.instance.get_player()
 		if not Main.instance.in_menu:
 			health_drain_timer += delta
