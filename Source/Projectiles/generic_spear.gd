@@ -34,7 +34,7 @@ func _physics_process(delta: float) -> void:
 			tween2.tween_callback(destroy)
 	)
 func movement():
-	position = Main.instance.get_player().position + position_offset
+	position = Main.instance.get_player().get_hand_pos() + position_offset
 
 func tick_down(delta:float):
 	pass

@@ -106,7 +106,7 @@ ITEM_SULFURICACIDPOT=Sulfuric Acid Pot
 ITEM_DESC_SULFURICACIDPOT=Drinkable for ATK Up 3, but also inflicts Poison 9. Why would you do this?
 
 ITEM_WEIRDDISH=Weird Dish
-ITEM_DESC_WEIRDDISH=It's so subpar, but it does the job.
+ITEM_DESC_WEIRDDISH=It's so subpar, but it does the job. Heals 80.
 
 ITEM_DAMAGEELIXIRWEAK=Weak Damage Elixir
 ITEM_DESC_DAMAGEELIXIRWEAK=Grants ATK Up 1 for 90 seconds.

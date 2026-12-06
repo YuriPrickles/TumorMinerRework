@@ -56,6 +56,9 @@ func refresh_floor():
 	Global.pause_health_drain = false
 
 func _input(event: InputEvent) -> void:
+	if event.is_action_pressed("show_help"):
+		$UI/HelpInfo/AnimationPlayer.stop()
+		$UI/HelpInfo/AnimationPlayer.play("displayhelp")
 	if not current_floor: return
 	var plr = Main.instance.get_player()
 	if (plr and plr.c_state == Player.State.DYING): return

@@ -48,6 +48,7 @@ func _physics_process(delta: float) -> void:
 		move_and_collide(velocity * delta)
 
 func destroy():
+	if state == State.DYING: return
 	state = State.DYING
 	velocity = Vector2.ZERO
 	move_and_slide()
@@ -67,3 +68,6 @@ func react_to_element(type:ElementalType,is_status=false):
 		doused = true
 	if type is ElementalType.ET_Fire:
 		doused = false
+	if type is ElementalType.ET_Sulfur:
+		suffer_effect(Engulfed.new(2))
+		StatusEffect.remove_effect(enemy_statuses, Sulfured)

@@ -13,6 +13,7 @@ extends CharacterBody2D
 @export var acceleration: float = 256
 ##Enemy will have an outline when in range of a pickaxe.
 @export var allow_mining: bool = false
+
 @export_flags("Neutral", "Fire", "Sulfur", "Bug", "Flying",) var tribes: int
 
 var grid:AStarGrid2D
@@ -30,8 +31,9 @@ var enemy_statuses : Array[StatusEffect]
 var static_immunities:Array[StaticIFrameInfo]
 #Add atk, add def, understand how to affect health using status effects
 #Def modifier is additive
-
-
+## This must be set manually in the ready function for each enemy.[br]
+## It sucks. But you gotta work with what you got.
+var status_effect_immunities:Array
 func _ready() -> void:
 	if max_health < 0: max_health = health
 	var lambda = func():
@@ -100,7 +102,7 @@ func drop_loot(item:Item):
 func on_destroy():
 	var rng = RandomNumberGenerator.new()
 	for lt in loot_tables:
-		var added_drop_chance: float = 0.5 - Global.run_info.parts_dropped / 4
+		var added_drop_chance: float = 0.32 - Global.run_info.parts_dropped / 4
 		var final_drop_chance: float = maxf(0.1,lt.drop_chance + added_drop_chance)
 		if randf_range(0,1) < final_drop_chance:
 			Global.run_info.parts_dropped += 1
@@ -179,6 +181,10 @@ func get_current_tile() -> Vector2i:
 
 func suffer_effect(effect:StatusEffect) -> void :
 	#print(effect)
+	if status_effect_immunities:
+		for imm in status_effect_immunities:
+			if imm == effect.get_script():
+				return
 	var plr = Main.instance.get_player()
 	for part in plr.plr_parts:
 		part.on_enemy_suffer_effect(self, effect)

@@ -11,5 +11,5 @@ func _init(stk:int=1) -> void:
 
 func use_item(plr:Player) -> bool:
 	super(plr)
-	plr.heal(40)
+	plr.heal(80)
 	return true

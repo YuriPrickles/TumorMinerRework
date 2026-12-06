@@ -110,8 +110,8 @@ func _physics_process(delta: float) -> void:
 	if Input.is_action_just_pressed("interact"):
 		if get_targeted_interactable():
 			get_targeted_interactable().interact(self)
-	if not held_item.animating:
-		hand_spot.scale.x = (-1 if aim_to_mouse().x < 0 else 1)
+	#if not held_item.animating:
+	hand_spot.scale.x = (-1 if aim_to_mouse().x < 0 else 1)
 	
 	#region Limb Logic
 	
@@ -262,7 +262,8 @@ func request_mine_action(rock, strength):
 
 func aim_to_mouse() -> Vector2:
 	return position.direction_to(get_global_mouse_position())
-
+func aim_hand_to_mouse() -> Vector2:
+	return get_hand_pos().direction_to(get_global_mouse_position())
 
 func hurt(elm:ElementalType, source_position:Vector2, kb_force = 500):
 	if iframe_timer > 0 or c_state == State.DYING: return
@@ -428,3 +429,6 @@ func load_limb_visuals(limbs:Array):
 		parent.add_child(limb_instance)
 		limb_instance.Origin = limb.Origin
 		limb_instance.modulate.v = max(0, 1 - int( (i + 1) / 2) * 0.1)
+
+func get_hand_pos()->Vector2:
+	return hand_spot.global_position

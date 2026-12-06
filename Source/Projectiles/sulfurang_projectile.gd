@@ -8,7 +8,7 @@ var saved_vel_length:float
 func _ready() -> void:
 	body_entered.connect(
 		func(body):
-			if body is TileMapLayer:
+			if body is TileMapLayer and immunity_timer <= 0:
 				on_collide_wall()
 	)
 	outer_area.body_entered.connect(
@@ -26,7 +26,7 @@ func _physics_process(delta: float) -> void:
 	hit_enemies_array.clear()
 	sprite.rotation += deg_to_rad(25)
 	if Engine.get_frames_drawn() % 5 == 0:
-		var proj = Projectile.new_projectile(sulfur_cloud,position,Vector2.ZERO,damage/3)
+		var proj:SulfurCloudProj = Projectile.new_projectile(sulfur_cloud,position,Vector2.ZERO,damage/3)
 		proj.hostile = false
 	if not returning:
 		velocity = velocity.move_toward(Vector2.ZERO,delta * 32)

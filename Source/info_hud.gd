@@ -1,5 +1,7 @@
 class_name InfoHud
 extends Control
+@export var health_drain_bar: ProgressBar
+
 @export var healthbar: ProgressBar
 @export var hp_text: RichTextLabel
 @export var status_icon_container: VBoxContainer
@@ -32,4 +34,6 @@ func _process(delta: float) -> void:
 	healthbar.value = Global.run_info.health
 	healthbar.max_value = Global.run_info.max_health
 	hp_text.text = str(Global.run_info.health)
+	health_drain_bar.value = Global.base_health_drain_delay - Global.health_drain_timer
+	health_drain_bar.max_value = Global.base_health_drain_delay
 	pass

@@ -12,7 +12,7 @@ func _ready() -> void:
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
 	texture = Global.get_current_item().texture if Global.get_current_item() else null
-	pass
+	offset = Vector2(16,-16)
 
 func do_animation(item:Item):
 	animating = true
