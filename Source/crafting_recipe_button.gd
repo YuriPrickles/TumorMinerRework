@@ -1,6 +1,7 @@
 class_name CraftingRecipeButton
 extends TextureButton
 @export var stack_number: RichTextLabel
+@export var name_display: Label
 
 
 func _ready() -> void:
@@ -8,3 +9,11 @@ func _ready() -> void:
 
 func _process(delta: float) -> void:
 	pass
+
+
+func _on_mouse_entered() -> void:
+	name_display.visible = true
+
+
+func _on_mouse_exited() -> void:
+	name_display.visible = false

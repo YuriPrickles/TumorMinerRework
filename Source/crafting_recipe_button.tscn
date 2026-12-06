@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://b1wfuiyccgltu" path="res://Source/crafting_recipe_button.gd" id="2_u6t7q"]
 
-[node name="Slot1" type="TextureButton" unique_id=849633412 node_paths=PackedStringArray("stack_number")]
+[node name="Slot1" type="TextureButton" unique_id=849633412 node_paths=PackedStringArray("stack_number", "name_display")]
 custom_minimum_size = Vector2(64, 64)
 custom_maximum_size = Vector2(64, 64)
 offset_right = 64.0
@@ -13,6 +13,7 @@ mouse_behavior_recursive = 2
 mouse_default_cursor_shape = 2
 script = ExtResource("2_u6t7q")
 stack_number = NodePath("StackNumber")
+name_display = NodePath("NameDisplay")
 
 [node name="StackNumber" type="RichTextLabel" parent="." unique_id=191903640]
 clip_contents = false
@@ -32,3 +33,18 @@ text = "[right]99"
 fit_content = true
 scroll_active = false
 autowrap_mode = 0
+
+[node name="NameDisplay" type="Label" parent="." unique_id=551337223]
+visible = false
+z_index = 1
+layout_mode = 0
+offset_left = -30.0
+offset_top = 64.0
+offset_right = 91.0
+offset_bottom = 87.0
+theme_override_constants/outline_size = 4
+text = "Item Name"
+horizontal_alignment = 1
+
+[connection signal="mouse_entered" from="." to="." method="_on_mouse_entered"]
+[connection signal="mouse_exited" from="." to="." method="_on_mouse_exited"]
