@@ -15,9 +15,11 @@ func _process(delta: float) -> void:
 		if inv[i]:
 			item_slot.stack_number.text = "[right]%s" % inv[i].stack if inv[i].stack > 1 else ""
 			item_slot.texture = inv[i].texture
+			item_slot.item_name = inv[i].name
 		else:
 			item_slot.stack_number.text = ""
 			item_slot.texture = null
+			item_slot.item_name = ""
 	for i in grid_containers.size():
 		if i == Global.inv_manager.current_row:
 			grid_containers[i].show()

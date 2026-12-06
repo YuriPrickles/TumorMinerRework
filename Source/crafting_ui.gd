@@ -55,6 +55,7 @@ func reload():
 		button.texture_normal = recipe.result_item.texture
 		button.pressed.connect(update_results.bind(recipe))
 		button.stack_number.text = "[right]%s" % recipe.result_item.stack
+		button.name_display.text = recipe.result_item.name
 		if !recipe.check_craftable():
 			button.modulate.v = 0.5
 		grid_container.add_child(button)
@@ -70,15 +71,29 @@ func update_results(recipe:Recipe):
 	item_name.text = "[center]%s" % recipe.result_item.name
 	item_texture.texture = recipe.result_item.texture
 	item_description.text = "[center]%s" % recipe.result_item.description
+	if recipe.result_item.damage:
+		item_description.text += "\nDamage: " + str(recipe.result_item.damage)
+	if recipe.result_item.use_delay:
+		item_description.text += "\nUse Speed: " + str(recipe.result_item.use_delay)
+	item_description.text
 	craft_button.visible = recipe.check_craftable()
 	
 	for child in ingredients_container.get_children():
 		child.queue_free()
 	
+	if recipe.health_requirement:
+		var button:CraftingRecipeButton = crafting_recipe_button.instantiate()
+		button.texture_normal = load("res://Assets/Temporary/heart.png")
+		button.stack_number.text = str(recipe.health_requirement)
+		button.name_display.text = "Costs %s HP" % recipe.health_requirement
+		ingredients_container.add_child(button)
+	
 	for ingredient in recipe.ingredient_list:
 		var button:CraftingRecipeButton = crafting_recipe_button.instantiate()
-		button.texture_normal = ingredient.new().texture
+		var instance = ingredient.new()
+		button.texture_normal = instance.texture
 		button.stack_number.text = "[right]%s" % recipe.ingredient_list[ingredient]
+		button.name_display.text = instance.name
 		ingredients_container.add_child(button)
 
 func craft():

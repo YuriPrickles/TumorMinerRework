@@ -3,7 +3,7 @@
 [ext_resource type="Texture2D" uid="uid://bpardmxmg1fad" path="res://Assets/Graphics/Gameplay/Items/pickaxe.png" id="1_jxrwr"]
 [ext_resource type="Script" uid="uid://daomip0e4xccx" path="res://Source/inventory_item_slot.gd" id="2_53bxo"]
 
-[node name="Slot1" type="TextureRect" unique_id=1581804889 node_paths=PackedStringArray("stack_number", "color_rect")]
+[node name="Slot1" type="TextureRect" unique_id=1581804889 node_paths=PackedStringArray("stack_number", "color_rect", "name_display")]
 custom_minimum_size = Vector2(64, 64)
 custom_maximum_size = Vector2(64, 64)
 offset_right = 64.0
@@ -14,6 +14,7 @@ texture = ExtResource("1_jxrwr")
 script = ExtResource("2_53bxo")
 stack_number = NodePath("StackNumber")
 color_rect = NodePath("ColorRect")
+name_display = NodePath("NameDisplay")
 
 [node name="ColorRect" type="ColorRect" parent="." unique_id=69201015]
 z_index = -1
@@ -42,3 +43,25 @@ text = "[right]99"
 fit_content = true
 scroll_active = false
 autowrap_mode = 0
+
+[node name="NameDisplay" type="Label" parent="." unique_id=1976456097]
+visible = false
+layout_mode = 0
+offset_left = -26.0
+offset_top = 64.0
+offset_right = 97.0
+offset_bottom = 87.0
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 4
+text = "Item Name"
+horizontal_alignment = 1
+
+[node name="Button" type="Button" parent="." unique_id=784742646]
+layout_mode = 0
+offset_right = 64.0
+offset_bottom = 64.0
+mouse_default_cursor_shape = 2
+flat = true
+
+[connection signal="mouse_entered" from="Button" to="." method="_on_button_mouse_entered"]
+[connection signal="mouse_exited" from="Button" to="." method="_on_button_mouse_exited"]

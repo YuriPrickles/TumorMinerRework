@@ -109,6 +109,12 @@ custom_minimum_size = Vector2(256, 256)
 layout_mode = 2
 size_flags_horizontal = 4
 
+[node name="IngredientsContainer" type="GridContainer" parent="MarginContainer/HBoxContainer/ResultContainer/Panel2/MarginContainer/VBoxContainer" unique_id=563450571]
+custom_minimum_size = Vector2(0, 200)
+custom_maximum_size = Vector2(-1, 400)
+layout_mode = 2
+columns = 3
+
 [node name="Description" type="RichTextLabel" parent="MarginContainer/HBoxContainer/ResultContainer/Panel2/MarginContainer/VBoxContainer" unique_id=1762222992]
 layout_mode = 2
 theme_override_font_sizes/normal_font_size = 48
@@ -116,12 +122,6 @@ bbcode_enabled = true
 text = "[center]"
 fit_content = true
 scroll_active = false
-
-[node name="IngredientsContainer" type="GridContainer" parent="MarginContainer/HBoxContainer/ResultContainer/Panel2/MarginContainer/VBoxContainer" unique_id=563450571]
-custom_minimum_size = Vector2(0, 200)
-custom_maximum_size = Vector2(-1, 400)
-layout_mode = 2
-columns = 3
 
 [node name="CraftButton" type="Button" parent="MarginContainer/HBoxContainer/ResultContainer/Panel2/MarginContainer/VBoxContainer" unique_id=884911330]
 custom_minimum_size = Vector2(240, 0)
