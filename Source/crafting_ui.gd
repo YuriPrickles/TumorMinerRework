@@ -70,11 +70,13 @@ func update_results(recipe:Recipe):
 	target_recipe = recipe
 	item_name.text = "[center]%s" % recipe.result_item.name
 	item_texture.texture = recipe.result_item.texture
-	item_description.text = "[center]%s" % recipe.result_item.description
+	item_description.text = "[center][font_size=32]%s" % recipe.result_item.description
+	if recipe.result_item is Pickaxe and (recipe.result_item as Pickaxe).strength:
+		item_description.text += "\n[font_size=32][br][color=gray]Mining Power: " + str((recipe.result_item as Pickaxe).strength)
 	if recipe.result_item.damage:
-		item_description.text += "\nDamage: " + str(recipe.result_item.damage)
+		item_description.text += "\n[font_size=32][br][color=gray]Damage: " + str(recipe.result_item.damage)
 	if recipe.result_item.use_delay:
-		item_description.text += "\nUse Speed: " + str(recipe.result_item.use_delay)
+		item_description.text += "\n[font_size=32][color=gray]Use Speed: " + str(recipe.result_item.use_delay)
 	item_description.text
 	craft_button.visible = recipe.check_craftable()
 	

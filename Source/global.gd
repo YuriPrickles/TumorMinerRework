@@ -67,6 +67,8 @@ func start_new_run():
 	Main.instance.inventory_ui.reset()
 	Main.instance.fader.show()
 	await Main.instance.refresh_floor()
+	Main.instance.get_player().plr_statuses.clear()
+	health_drain_timer = 0
 	Main.instance.inventory_ui.show()
 	Main.instance.info_hud.show()
 

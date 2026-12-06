@@ -19,12 +19,17 @@ func _ready() -> void:
 	sprite.offset.y *= -1
 	(collision_shape.shape as RectangleShape2D).size.y = hypotenuse
 	collision_shape.position.y = hypotenuse / -2
-	rotation_start = velocity.angle() + deg_to_rad(90)
+	rotation_start = wrapf(wrapf(velocity.angle(),0,TAU) + deg_to_rad(90),0,TAU)
+	if rotation_start + rotation_sweep_angle > TAU:
+		rotation_start = wrapf(rotation_start - rotation_sweep_angle * 2,0,TAU)
+		rotation_sweep_angle *= 1
+	print(rad_to_deg(rotation_start), "  ", rad_to_deg(wrapf(velocity.angle(),0,TAU)),"  ",rad_to_deg(rotation_sweep_angle))
 	sword_tween()
 
 var rotation_sweep_angle:float = deg_to_rad(135)
 func _physics_process(delta: float) -> void:
 	super(delta)
+	#rotation = wrapf(rotation,0,TAU)
 func sword_tween():
 	var tween = create_tween()
 	tween.tween_property(self, "rotation", rotation_start + rotation_sweep_angle,swing_time).set_ease(Tween.EASE_OUT)
