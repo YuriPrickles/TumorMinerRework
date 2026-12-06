@@ -4,7 +4,7 @@
 [ext_resource type="Script" uid="uid://bj1e07yyxtkya" path="res://Source/Layouts/base_layout.gd" id="1_efew0"]
 
 [node name="BaseLayout" type="Node2D" unique_id=2101204380 node_paths=PackedStringArray("layout_tiles", "event_tiles", "top_left", "bottom_right")]
-z_index = -1
+z_index = -2
 y_sort_enabled = true
 script = ExtResource("1_efew0")
 layout_tiles = NodePath("LayoutTiles")
