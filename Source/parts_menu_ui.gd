@@ -46,7 +46,6 @@ func close_menu():
 		get_tree().paused = false
 
 func part_selected(part:PartContainer):
-	print("yo")
 	connected_part_container = part
 	displayed_part = part.attached_part
 	part_name.text=part.attached_part.name

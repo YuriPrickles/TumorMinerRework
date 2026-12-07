@@ -69,4 +69,3 @@ func on_collide_player(plr:Player):
 
 func on_hurt(damage:int, source):
 	super(damage,source)
-	print(damage)

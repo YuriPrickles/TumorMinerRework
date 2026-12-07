@@ -27,7 +27,3 @@ func on_input(event:InputEvent,plr:Player) -> void:
 		plr.stagger_timer = plr.stagger_delay
 		plr.knockback_velocity = plr.velocity * 3
 		cooldown = MAX_COOLDOWN
-	#for part in plr.plr_parts:
-		#print(part.get_item_class_name())
-		#if (part is BatLeg and cooldown):
-			#print("DASH ACTIVATED")

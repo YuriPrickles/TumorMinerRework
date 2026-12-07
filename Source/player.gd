@@ -279,7 +279,6 @@ func hurt(elm:ElementalType, source_position:Vector2, kb_force = 500):
 	#Test using player position for separting status vs. enemy damage
 	#Revamp atk/def stat for player and enemies
 	knockback_velocity = position.direction_to(source_position) * -kb_force
-	#print(knockback_velocity)
 	knockless_hurt(elm)
 
 func knockless_hurt(elm:ElementalType):

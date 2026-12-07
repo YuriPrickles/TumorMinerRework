@@ -15,21 +15,15 @@ func process_effect(plr:Player, delta) -> void:
 func on_apply(effects:Array[StatusEffect], plr:Player = null, enemy:Enemy = null) -> void :
 	on_refresh_floor(effects,plr,enemy)
 func on_refresh_floor(effects:Array[StatusEffect], plr:Player = null, enemy:Enemy = null):
-	print(plr)
-	print(enemy)
-	if not (plr == null): 
-		print("PLAYER DEF HANDLER")
+	if not (plr == null):
 		plr.apply_plr_defMod(self.current_stacks * defMod_instance)
 		return
-	else : if not (enemy == null) : 
-		print("ENEMY DEF HANDLER")
+	else : if not (enemy == null):
 		enemy.setEnemy_def(defMod_instance * self.current_stacks)
 		return
-	print("ERR: NO DEF BUFF APPLIED")
 
 func on_remove(plr:Player=null, enemy:Enemy=null) -> void :
 	if not (plr==null):
 		plr.apply_plr_defMod(self.current_stacks * defMod_instance * -1)
 	else : if not (enemy==null):
 		enemy.setEnemy_def(defMod_instance * -1)
-	else : print("ERR: NO PLR OR ENEMY FOUND")

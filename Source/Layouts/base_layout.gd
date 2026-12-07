@@ -34,8 +34,7 @@ func astar_setup() -> void:
 	astar_grid.default_estimate_heuristic = AStarGrid2D.HEURISTIC_CHEBYSHEV
 	astar_grid.region = Rect2(top_left.position/ astar_grid.cell_size,(bottom_right.position - top_left.position)/ astar_grid.cell_size)
 	astar_grid.update()
-	print(layout_tiles.get_used_rect())
-	print(astar_grid.region)
+
 
 static var rejuvenator:PackedScene = preload("res://Source/Interactables/rejuvenator.tscn")
 func spawn_things():
