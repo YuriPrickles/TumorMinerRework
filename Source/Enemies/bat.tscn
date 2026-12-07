@@ -4,7 +4,7 @@
 [ext_resource type="PackedScene" uid="uid://dyr22ngy6rc2w" path="res://Source/EnemySprites/bat_sprite.tscn" id="2_0tius"]
 [ext_resource type="Script" uid="uid://d07pqtxlsioyi" path="res://Source/Enemies/bat.gd" id="2_d6ajj"]
 [ext_resource type="Script" uid="uid://2c40omrpows4" path="res://Resources/LootTables/BaseScripts/loot_table.gd" id="3_sxuel"]
-[ext_resource type="Resource" uid="uid://bcvi0pum430eo" path="res://Resources/LootTables/bat_parts.tres" id="4_btpax"]
+[ext_resource type="Resource" uid="uid://bcvi0pum430eo" path="res://Resources/LootTables/PartLootTables/bat_parts.tres" id="4_btpax"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_coxhp"]
 radius = 384.1302

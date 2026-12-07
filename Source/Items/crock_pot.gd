@@ -2,7 +2,7 @@ class_name CrockPot
 extends Item
 
 func _init(stk:int=1) -> void:
-	type = Type.PLACEABLE
+	type = Type.UTILITY
 	anim_type = AnimationType.INVISIBLE
 	use_delay = 0.3
 	max_stack = 99

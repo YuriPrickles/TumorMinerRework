@@ -10,7 +10,7 @@ func get_invrow_offset():
 func _init() -> void:
 	inventory.resize(18)
 	inventory[0] = Pickaxe.new()
-	inventory[1] = BoilerBlaster.new()
+	inventory[1] = Bonesaber.new()
 
 func validate_item_slot(item:Item) -> void:
 	if item.stack <= 0 and inventory.has(item):
@@ -60,7 +60,6 @@ func consume_item(item:Script, amount) -> void:
 
 func attempt_acquire(pickup:Pickup,item:Item):
 	var priority_start:int = Global.inv_manager.get_invrow_offset()
-	print(item.name, item.stack)
 	for i in range(inventory.size()):
 		i = (priority_start + i) % inventory.size()
 		if inventory[i] and item.get_item_class_name() == inventory[i].get_item_class_name() and inventory[i].stack < inventory[i].max_stack:
@@ -92,6 +91,13 @@ func attempt_acquire(pickup:Pickup,item:Item):
 				continue
 			pickup.queue_free()
 			break
+	do_pickup_notif(item)
+func do_pickup_notif(item:Item):
+	var plr:Player = Main.instance.get_player()
+	var popup:PopupText = Global.popup_text(
+		"%s (%s)" % [item.name,item.stack],
+		plr.position, Color.WHITE, true)
+	popup.global_position.y -= 36 * Global.tracked_popuptext_array.find(popup)
 
 func check_can_acquire(item:Item) -> bool:
 	var priority_start:int = Global.inv_manager.get_invrow_offset()
@@ -111,7 +117,7 @@ func check_can_acquire(item:Item) -> bool:
 func swap_slots(old_slot:int,new_slot:int,at_other_row:bool):
 	if at_other_row:
 		if current_row == 1:
-			new_slot -= INVROW_SIZE
+			pass
 		else:
 			new_slot += INVROW_SIZE
 	var temp_item = inventory[new_slot]

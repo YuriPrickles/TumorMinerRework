@@ -6,7 +6,7 @@ var current_floor: Floor
 @export var game_over_scene: PackedScene
 @export var floor_scene: PackedScene
 @export var fader: Fader
-@export var inventory_ui: Control
+@export var inventory_ui: InventoryUI
 @export var crafting_ui: CraftingUI
 @export var parts_menu_ui: PartsMenuUI
 @export var info_hud: InfoHud
@@ -29,7 +29,11 @@ func _init() -> void:
 	for item in Item.items:
 		var temp_item:Item = item.new()
 		temp_item.add_recipes()
+	mrec = Recipe.recipes
+	mgrp = Recipe.groups
 	#endregion
+var mrec
+var mgrp
 func _ready() -> void:
 	pass
 func get_player() -> Player:

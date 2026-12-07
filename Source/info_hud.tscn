@@ -34,7 +34,7 @@ expand_margin_bottom = 8.0
 resource_local_to_scene = true
 bg_color = Color(0.13333334, 0.1254902, 0.20392157, 1)
 
-[node name="InfoHUD" type="Control" unique_id=860616321 node_paths=PackedStringArray("health_drain_bar", "healthbar", "hp_text", "status_icon_container")]
+[node name="InfoHUD" type="Control" unique_id=860616321 node_paths=PackedStringArray("health_drain_bar", "depth_text", "healthbar", "hp_text", "status_icon_container")]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -44,6 +44,7 @@ grow_vertical = 2
 mouse_filter = 2
 script = ExtResource("1_kepfp")
 health_drain_bar = NodePath("MarginContainer/VBoxContainer/HBoxContainer/HealthDrainBar")
+depth_text = NodePath("MarginContainer2/ColorRect/DepthText")
 healthbar = NodePath("MarginContainer/VBoxContainer/HBoxContainer/Healthbar")
 hp_text = NodePath("MarginContainer/VBoxContainer/HBoxContainer/Healthbar/HPText")
 status_icon_container = NodePath("MarginContainer/VBoxContainer/StatusIconContainer")
@@ -108,5 +109,50 @@ theme_override_font_sizes/normal_font_size = 48
 text = "100"
 fit_content = true
 scroll_active = false
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="MarginContainer2" type="MarginContainer" parent="." unique_id=71454917]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 1664
+theme_override_constants/margin_top = 952
+theme_override_constants/margin_right = 160
+theme_override_constants/margin_bottom = 32
+
+[node name="ColorRect" type="ColorRect" parent="MarginContainer2" unique_id=219858425]
+layout_mode = 2
+color = Color(0.22352941, 0.21176471, 0.34117648, 0.54901963)
+
+[node name="ExtraText" type="RichTextLabel" parent="MarginContainer2/ColorRect" unique_id=345045087]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/outline_size = 8
+theme_override_font_sizes/normal_font_size = 24
+text = "Floor"
+autowrap_mode = 0
+horizontal_alignment = 1
+
+[node name="DepthText" type="RichTextLabel" parent="MarginContainer2/ColorRect" unique_id=2098571807]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/outline_size = 8
+theme_override_font_sizes/normal_font_size = 48
+text = "999"
+autowrap_mode = 0
 horizontal_alignment = 1
 vertical_alignment = 1

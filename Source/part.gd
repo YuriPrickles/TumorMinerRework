@@ -20,6 +20,8 @@ func _init(stk:int = 1) -> void:
 	anim_type = AnimationType.EAT
 	consumable = true
 	stack = 1
+	type = Type.PART
+	food_value = 3
 
 func get_texture() -> Texture2D:
 	return load("%s/%s.png" % [
@@ -69,16 +71,19 @@ func apply_effects(plr:Player): pass
 func reset_effects(plr:Player): pass
 
 func use_item(plr:Player) -> bool:
+	if not Global.run_info.build.can_fit_capacity(points):
+		Global.popup_text("Not enough space", plr.position + Vector2(0,-144),Color.WEB_PURPLE)
+		return false
 	await super(plr)
 	plr.heal(heal_amount)
 	apply_effects(plr)
 	Global.run_info.build.parts.append(self)
 	return true
 
-func can_use_item() -> bool:
-	if not Global.run_info.build.can_fit_capacity(points):
-		return false
-	return true
+#func can_use_item() -> bool:
+	#if not Global.run_info.build.can_fit_capacity(points):
+		#return false
+	#return true
 
 static func has_part(plr:Player, target:Part) -> bool : 
 	for currPart in plr.plr_parts : 

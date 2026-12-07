@@ -2,6 +2,7 @@ class_name WeirdDish
 extends Item
 
 func _init(stk:int=1) -> void:
+	type = Type.CONSUMABLE
 	anim_type = AnimationType.EAT
 	max_stack = 20
 	use_delay = 0.3

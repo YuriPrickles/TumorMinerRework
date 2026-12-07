@@ -31,6 +31,7 @@ var enemy_statuses : Array[StatusEffect]
 var static_immunities:Array[StaticIFrameInfo]
 #Add atk, add def, understand how to affect health using status effects
 #Def modifier is additive
+
 ## This must be set manually in the ready function for each enemy.[br]
 ## It sucks. But you gotta work with what you got.
 var status_effect_immunities:Array
@@ -104,14 +105,13 @@ func on_destroy():
 	var rng = RandomNumberGenerator.new()
 	for lt in loot_tables:
 		var added_drop_chance: float = 0.32 - Global.run_info.parts_dropped / 4
-		var final_drop_chance: float = maxf(0.1,lt.drop_chance + added_drop_chance)
+		var final_drop_chance: float = maxf(lt.drop_chance,lt.drop_chance + added_drop_chance)
 		if randf_range(0,1) < final_drop_chance:
 			Global.run_info.parts_dropped += 1
 			var items:Array[Item]
 			var weights:Array[float]
 			for entry:LootTableEntry in lt.loot_table:
 				var loot_stack = entry.min_stack if entry.min_stack == entry.max_stack else rng.randi_range(entry.min_stack, entry.max_stack)
-
 				var script:Script = entry.item.get_script()
 				var item:Item = script.new(loot_stack)
 				item.stack = loot_stack

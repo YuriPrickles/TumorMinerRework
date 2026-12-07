@@ -43,6 +43,7 @@ mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_coxhp")
 
 [node name="StackNumber" type="RichTextLabel" parent="." unique_id=191903640]
+z_index = 1
 clip_contents = false
 layout_mode = 1
 anchors_preset = 3
@@ -50,16 +51,30 @@ anchor_left = 1.0
 anchor_top = 1.0
 anchor_right = 1.0
 anchor_bottom = 1.0
+offset_left = -27.0
+offset_top = -34.0
 grow_horizontal = 0
 grow_vertical = 0
+offset_transform_enabled = true
 mouse_filter = 1
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
-theme_override_constants/outline_size = 5
+theme_override_constants/outline_size = 10
+theme_override_font_sizes/normal_font_size = 24
 bbcode_enabled = true
 text = "[right]99"
 fit_content = true
 scroll_active = false
 autowrap_mode = 0
+
+[node name="MarginContainer" type="MarginContainer" parent="StackNumber" unique_id=878239501]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = -4
+theme_override_constants/margin_right = -4
 
 [node name="NameDisplay" type="Label" parent="." unique_id=551337223]
 visible = false

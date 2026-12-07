@@ -1,0 +1,52 @@
+[gd_scene format=3 uid="uid://b0v06p6k4gb8a"]
+
+[ext_resource type="Script" uid="uid://cpkibvml7sk36" path="res://Source/crafting_category.gd" id="1_bp1sn"]
+
+[sub_resource type="StyleBoxLine" id="StyleBoxLine_204cw"]
+content_margin_left = 4.0
+content_margin_top = 0.0
+content_margin_right = 4.0
+content_margin_bottom = 0.0
+color = Color(0.70980394, 0.5137255, 0.83137256, 0.54901963)
+thickness = 4
+
+[node name="CraftingCategory" type="MarginContainer" unique_id=2017858455 node_paths=PackedStringArray("category_label", "grid_container")]
+theme_override_constants/margin_left = 8
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 8
+theme_override_constants/margin_bottom = 8
+script = ExtResource("1_bp1sn")
+category_label = NodePath("VBoxContainer/MarginContainer/CategoryLabel")
+grid_container = NodePath("VBoxContainer/MarginContainer2/GridContainer")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=960491919]
+custom_minimum_size = Vector2(256, 0)
+layout_mode = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="VBoxContainer" unique_id=291497821]
+layout_mode = 2
+theme_override_constants/margin_left = 8
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 8
+theme_override_constants/margin_bottom = -4
+
+[node name="CategoryLabel" type="RichTextLabel" parent="VBoxContainer/MarginContainer" unique_id=1532623505]
+layout_mode = 2
+theme_override_font_sizes/normal_font_size = 32
+bbcode_enabled = true
+text = "Mining"
+fit_content = true
+scroll_active = false
+
+[node name="HSeparator" type="HSeparator" parent="VBoxContainer" unique_id=1523374851]
+layout_mode = 2
+theme_override_styles/separator = SubResource("StyleBoxLine_204cw")
+
+[node name="MarginContainer2" type="MarginContainer" parent="VBoxContainer" unique_id=277310187]
+layout_mode = 2
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_bottom = 24
+
+[node name="GridContainer" type="GridContainer" parent="VBoxContainer/MarginContainer2" unique_id=630259825]
+layout_mode = 2
+columns = 16

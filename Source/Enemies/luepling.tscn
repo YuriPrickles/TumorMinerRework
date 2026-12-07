@@ -4,7 +4,7 @@
 [ext_resource type="Script" uid="uid://ckuj6vob8xqyb" path="res://Source/Enemies/luepling.gd" id="2_2kfcb"]
 [ext_resource type="PackedScene" uid="uid://l1e53yngr1f7" path="res://Source/EnemySprites/luepling_sprite.tscn" id="3_2kfcb"]
 [ext_resource type="Script" uid="uid://2c40omrpows4" path="res://Resources/LootTables/BaseScripts/loot_table.gd" id="3_gkv50"]
-[ext_resource type="Resource" uid="uid://b67csiijd3230" path="res://Resources/LootTables/luepling_parts.tres" id="4_tu607"]
+[ext_resource type="Resource" uid="uid://b67csiijd3230" path="res://Resources/LootTables/PartLootTables/luepling_parts.tres" id="4_tu607"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_coxhp"]
 radius = 229.21169

@@ -14,7 +14,8 @@ offset_right = 64.0
 offset_bottom = 64.0
 size_flags_horizontal = 4
 size_flags_vertical = 4
-mouse_filter = 2
+mouse_filter = 0
+mouse_default_cursor_shape = 2
 texture = ExtResource("1_jxrwr")
 script = ExtResource("2_53bxo")
 stack_number = NodePath("StackNumber")
@@ -64,13 +65,3 @@ theme_override_font_sizes/font_size = 32
 theme_override_styles/normal = SubResource("StyleBoxFlat_8bbf4")
 text = "Item Name"
 horizontal_alignment = 1
-
-[node name="Button" type="Button" parent="." unique_id=784742646]
-layout_mode = 0
-offset_right = 64.0
-offset_bottom = 64.0
-mouse_default_cursor_shape = 2
-flat = true
-
-[connection signal="mouse_entered" from="Button" to="." method="_on_button_mouse_entered"]
-[connection signal="mouse_exited" from="Button" to="." method="_on_button_mouse_exited"]

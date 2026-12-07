@@ -10,11 +10,13 @@ static func register_item(script:Script):
 	items.append(script)
 
 enum Type {
-	ITEM,
-	PICKAXE,
+	NONE,
+	MINING,
+	UTILITY,
 	WEAPON,
-	PART,
-	PLACEABLE
+	MATERIAL,
+	CONSUMABLE,
+	PART
 }
 
 enum AnimationType {
@@ -33,14 +35,14 @@ enum AnimationType {
 		return Main.main_lang.get_dialog("ITEM_DESC_%s" % get_item_class_name().to_upper())
 @export var max_stack : int = 1
 @export var texture : Texture2D
-@export var type : Type
+@export var type : Type = Type.NONE
 @export var anim_type: AnimationType = AnimationType.NONE
 @export var use_delay: float = 1
 @export var consumable: bool = false
 @export var auto_use:bool = false
 
 @export var damage: int = 0
-
+@export var food_value: int = 0
 var stack: int = 1:
 	set(value):
 		if value > max_stack:
@@ -50,9 +52,25 @@ var stack: int = 1:
 
 var fail_use:bool
 
+func get_full_description():
+	var full_desc:String = ""
+	full_desc += "[font_size=48]%s[font_size=32][br]" % name
+	full_desc += "%s[font_size=24][br]" % description
+	if self is Pickaxe and (self as Pickaxe).strength:
+		full_desc += "[br][color=gray]Mining Power: " + str((self as Pickaxe).strength)
+		if use_delay:
+			full_desc += "[br][color=gray]Use Speed: " + str(use_delay)
+	if damage:
+		full_desc += "[br][color=gray]Damage: " + str(damage)
+		if use_delay:
+			full_desc += "[br][color=gray]Use Speed: " + str(use_delay)
+	return full_desc
+
 func _init(stk:int = 1) -> void:
 	texture = get_texture()
 	stack = stk
+	if not type:
+		type = Type.MATERIAL
 
 func get_texture() -> Texture2D:
 	return load("%s/%s.png" % [
@@ -88,7 +106,7 @@ func on_consume(plr:Player):
 	Global.inv_manager.validate_item_slot(self)
 
 func can_use_item() -> bool:
-	if anim_type == AnimationType.NONE:
+	if anim_type == AnimationType.NONE or Main.instance.inventory_ui.button.is_hovered():
 		return false
 	return true
 

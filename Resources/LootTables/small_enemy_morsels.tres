@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="LootTable" format=3 uid="uid://bmn18t8k764f4"]
+
+[ext_resource type="Script" uid="uid://c5cy7t2bxitk5" path="res://Resources/LootTables/BaseScripts/loot_table_entry.gd" id="1_peegx"]
+[ext_resource type="Script" uid="uid://dx8tuda8vgj8l" path="res://Source/Items/morsel.gd" id="2_p3wwy"]
+[ext_resource type="Script" uid="uid://2c40omrpows4" path="res://Resources/LootTables/BaseScripts/loot_table.gd" id="2_wj3bj"]
+
+[sub_resource type="Resource" id="Resource_8bfpv"]
+script = ExtResource("2_p3wwy")
+metadata/_custom_type_script = "uid://dx8tuda8vgj8l"
+
+[sub_resource type="Resource" id="Resource_0b7f7"]
+script = ExtResource("1_peegx")
+item = SubResource("Resource_8bfpv")
+min_stack = 1
+max_stack = 2
+weight = 1.0
+metadata/_custom_type_script = "uid://c5cy7t2bxitk5"
+
+[resource]
+script = ExtResource("2_wj3bj")
+loot_table = Array[ExtResource("1_peegx")]([SubResource("Resource_0b7f7")])
+drop_chance = 0.4
+metadata/_custom_type_script = "uid://2c40omrpows4"

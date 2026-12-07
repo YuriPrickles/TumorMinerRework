@@ -70,14 +70,21 @@ scroll_active = false
 vertical_alignment = 1
 
 [node name="RichTextLabel" type="RichTextLabel" parent="UI" unique_id=1314571857]
-anchors_preset = 10
+clip_contents = false
+anchors_preset = 1
+anchor_left = 1.0
 anchor_right = 1.0
-offset_bottom = 23.0
-grow_horizontal = 2
+offset_left = -1.0
+offset_bottom = 45.0
+grow_horizontal = 0
+size_flags_horizontal = 8
+mouse_filter = 2
 theme_override_font_sizes/normal_font_size = 32
 bbcode_enabled = true
 text = "Press [F1] for help"
 fit_content = true
+scroll_active = false
+autowrap_mode = 0
 horizontal_alignment = 2
 
 [node name="StartScreen" parent="UI" unique_id=251832512 instance=ExtResource("9_bavwr")]

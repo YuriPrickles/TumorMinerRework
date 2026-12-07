@@ -2,6 +2,7 @@ class_name Sulfurang
 extends Item
 
 func _init(stk:int=1) -> void:
+	type = Type.WEAPON
 	anim_type = AnimationType.INVISIBLE
 	max_stack = 1
 	use_delay = 0.7

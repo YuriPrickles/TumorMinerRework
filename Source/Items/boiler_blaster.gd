@@ -2,13 +2,14 @@ class_name BoilerBlaster
 extends Item
 
 func _init(stk:int=1) -> void:
+	super(stk)
 	max_stack = 20
 	type = Type.WEAPON
 	anim_type = AnimationType.PICKAXE
 	use_delay = 0.8
 	damage = 26
 	auto_use = true
-	super(stk)
+	type = Type.WEAPON
 
 const beam = preload("res://Source/Projectiles/boiling_blast_projectile.tscn")
 func use_item(plr:Player) -> bool:

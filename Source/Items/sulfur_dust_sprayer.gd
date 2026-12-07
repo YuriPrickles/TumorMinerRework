@@ -2,6 +2,7 @@ class_name SulfurDustSprayer
 extends Item
 
 func _init(stk:int=1) -> void:
+	type = Type.WEAPON
 	anim_type = AnimationType.RAISE
 	max_stack = 1
 	use_delay = 0.1

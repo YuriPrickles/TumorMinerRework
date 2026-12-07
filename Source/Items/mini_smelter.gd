@@ -2,7 +2,7 @@ class_name MiniSmelter
 extends Item
 
 func _init(stk:int=1) -> void:
-	type = Type.PLACEABLE
+	type = Type.MINING
 	anim_type = AnimationType.INVISIBLE
 	use_delay = 0.3
 	max_stack = 99
@@ -24,7 +24,6 @@ func use_item(plr:Player) -> bool:
 
 func add_recipes():
 	var recipe = Recipe.new()
-	recipe.add_ingredient(Rock, 8)
-	recipe.add_ingredient(CopperOre, 8)
+	recipe.add_ingredient(Rock, 10)
 	recipe.set_result(MiniSmelter.new())
 	recipe.register()

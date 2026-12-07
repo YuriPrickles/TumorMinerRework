@@ -3,7 +3,43 @@
 [ext_resource type="Script" uid="uid://bgqk240h5mbnb" path="res://Source/inventory_ui.gd" id="1_x3b4g"]
 [ext_resource type="PackedScene" uid="uid://bkd2qlc0w3jyt" path="res://Source/inventory_item_slot.tscn" id="2_2uvxi"]
 
-[node name="InventoryUI" type="Control" unique_id=2022789841 node_paths=PackedStringArray("swap_hint", "grid_containers")]
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_x3b4g"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(1, 1, 1, 0.6627451)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+corner_detail = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_3dvqy"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(0.44, 0.44, 0.44, 1)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+corner_detail = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_2uvxi"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(0.94, 0.94, 0.94, 1)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+corner_detail = 5
+
+[node name="InventoryUI" type="Control" unique_id=2022789841 node_paths=PackedStringArray("swap_hint", "item_desc", "grid_containers", "button", "button_text")]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -13,16 +49,24 @@ grow_vertical = 2
 mouse_filter = 2
 script = ExtResource("1_x3b4g")
 swap_hint = NodePath("HBoxContainer/MarginContainer2/SwapHint")
+item_desc = NodePath("HBoxContainer/MarginContainer/VBoxContainer/DescContainer/MarginContainer/ItemDesc")
 grid_containers = [NodePath("HBoxContainer/MarginContainer/VBoxContainer/InventoryRow1"), NodePath("HBoxContainer/MarginContainer/VBoxContainer/InventoryRow2")]
+button = NodePath("HBoxContainer/MarginContainer/VBoxContainer/DescContainer/ColorRect/Button")
+button_text = NodePath("HBoxContainer/MarginContainer/VBoxContainer/DescContainer/ColorRect/Button/ButtonText")
 
 [node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=1381915270]
 layout_mode = 1
-offset_right = 1844.0
-offset_bottom = 200.0
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
 
 [node name="MarginContainer" type="MarginContainer" parent="HBoxContainer" unique_id=1761190301]
 layout_mode = 2
 size_flags_horizontal = 0
+size_flags_vertical = 0
 theme_override_constants/margin_left = 32
 theme_override_constants/margin_top = 16
 theme_override_constants/margin_right = 32
@@ -30,6 +74,7 @@ theme_override_constants/margin_bottom = 16
 
 [node name="VBoxContainer" type="VBoxContainer" parent="HBoxContainer/MarginContainer" unique_id=1708368260]
 layout_mode = 2
+mouse_filter = 2
 
 [node name="InventoryRow1" type="GridContainer" parent="HBoxContainer/MarginContainer/VBoxContainer" unique_id=1545068275]
 layout_mode = 2
@@ -99,27 +144,95 @@ layout_mode = 2
 [node name="Slot9" parent="HBoxContainer/MarginContainer/VBoxContainer/InventoryRow2" unique_id=1675251914 instance=ExtResource("2_2uvxi")]
 layout_mode = 2
 
-[node name="MarginContainer" type="MarginContainer" parent="HBoxContainer/MarginContainer/VBoxContainer" unique_id=605068801]
-visible = false
+[node name="DescContainer" type="MarginContainer" parent="HBoxContainer/MarginContainer/VBoxContainer" unique_id=605068801]
+z_index = -1
 layout_mode = 2
+size_flags_vertical = 3
 theme_override_constants/margin_left = 32
-theme_override_constants/margin_top = 32
-theme_override_constants/margin_right = 360
-theme_override_constants/margin_bottom = 32
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 32
+theme_override_constants/margin_bottom = 16
 
-[node name="ColorRect" type="ColorRect" parent="HBoxContainer/MarginContainer/VBoxContainer/MarginContainer" unique_id=1686634571]
-custom_minimum_size = Vector2(0, 512)
+[node name="ColorRect" type="ColorRect" parent="HBoxContainer/MarginContainer/VBoxContainer/DescContainer" unique_id=1686634571]
+custom_minimum_size = Vector2(0, 16)
+layout_mode = 2
+mouse_filter = 1
+color = Color(0.22352941, 0.21176471, 0.34117648, 0.54901963)
+
+[node name="Button" type="Button" parent="HBoxContainer/MarginContainer/VBoxContainer/DescContainer/ColorRect" unique_id=2018515661]
+self_modulate = Color(0.70980394, 0.5137255, 0.83137256, 0.54901963)
+custom_minimum_size = Vector2(72, 48)
+custom_maximum_size = Vector2(72, 48)
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -16.0
+offset_top = -32.0
+offset_right = 16.0
+grow_horizontal = 2
+grow_vertical = 0
+size_flags_horizontal = 4
+size_flags_vertical = 4
+offset_transform_enabled = true
+offset_transform_position = Vector2(0, 36)
+offset_transform_visual_only = false
+mouse_default_cursor_shape = 2
+theme_override_font_sizes/font_size = 32
+theme_override_styles/normal = SubResource("StyleBoxFlat_x3b4g")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_3dvqy")
+theme_override_styles/hover = SubResource("StyleBoxFlat_2uvxi")
+
+[node name="ButtonText" type="RichTextLabel" parent="HBoxContainer/MarginContainer/VBoxContainer/DescContainer/ColorRect/Button" unique_id=442947878]
+clip_contents = false
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -19.5
+offset_right = 19.5
+offset_bottom = 37.0
+grow_horizontal = 2
+offset_transform_enabled = true
+offset_transform_position = Vector2(0, -4)
+mouse_filter = 2
+theme_override_font_sizes/normal_font_size = 32
+bbcode_enabled = true
+text = "🢁"
+scroll_active = false
+autowrap_mode = 0
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="MarginContainer" type="MarginContainer" parent="HBoxContainer/MarginContainer/VBoxContainer/DescContainer" unique_id=362040488]
 layout_mode = 2
 mouse_filter = 2
-color = Color(0.70980394, 0.5137255, 0.83137256, 0.54901963)
+theme_override_constants/margin_left = 8
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 8
+theme_override_constants/margin_bottom = 8
+
+[node name="ItemDesc" type="RichTextLabel" parent="HBoxContainer/MarginContainer/VBoxContainer/DescContainer/MarginContainer" unique_id=2023488530]
+visible = false
+clip_contents = false
+layout_mode = 2
+mouse_filter = 2
+theme_override_font_sizes/normal_font_size = 24
+bbcode_enabled = true
+fit_content = true
+scroll_active = false
 
 [node name="MarginContainer2" type="MarginContainer" parent="HBoxContainer" unique_id=1800089300]
 layout_mode = 2
 size_flags_horizontal = 3
+size_flags_vertical = 0
 theme_override_constants/margin_top = 16
 
 [node name="SwapHint" type="RichTextLabel" parent="HBoxContainer/MarginContainer2" unique_id=408892033]
 layout_mode = 2
+size_flags_vertical = 0
 theme_override_font_sizes/normal_font_size = 32
 bbcode_enabled = true
 text = "Alt + [1-9] - Swap current item into selected slot

@@ -4,7 +4,7 @@ extends Item
 var strength: int = 1
 func _init(stk:int=1) -> void:
 	super(stk)
-	type = Type.PICKAXE
+	type = Type.MINING
 	auto_use = true
 	anim_type = AnimationType.PICKAXE
 	use_delay = 0.3

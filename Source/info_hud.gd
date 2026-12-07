@@ -1,6 +1,7 @@
 class_name InfoHud
 extends Control
 @export var health_drain_bar: ProgressBar
+@export var depth_text: RichTextLabel
 
 @export var healthbar: ProgressBar
 @export var hp_text: RichTextLabel
@@ -16,6 +17,7 @@ var status_icon_scene:PackedScene = preload("res://Source/status_effect_icon.tsc
 func _process(delta: float) -> void:
 	var plr :Player = Main.instance.get_player()
 	if not plr: return
+	depth_text.text = str(Global.run_info.depth)
 	for ic:StatusEffectIcon in status_icon_container.get_children():
 		if not ic.status:
 			ic.queue_free()

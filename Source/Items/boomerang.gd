@@ -2,12 +2,13 @@ class_name Boomerang
 extends Item
 
 func _init(stk:int=1) -> void:
+	super(stk)
 	anim_type = AnimationType.INVISIBLE
 	max_stack = 1
 	use_delay = 0.3
 	auto_use = true
 	damage = 8
-	super(stk)
+	type = Type.WEAPON
 
 var rangproj:BoomerangProj
 

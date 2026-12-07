@@ -4,7 +4,8 @@
 [ext_resource type="Script" uid="uid://d1y5n6lrxectr" path="res://Source/Enemies/sulfur_spider.gd" id="2_fnuag"]
 [ext_resource type="Script" uid="uid://2c40omrpows4" path="res://Resources/LootTables/BaseScripts/loot_table.gd" id="3_2vqjp"]
 [ext_resource type="PackedScene" uid="uid://bonjxhernejq6" path="res://Source/EnemySprites/sulfur_spider_sprite.tscn" id="3_fnuag"]
-[ext_resource type="Resource" uid="uid://dd71h8rx2nf66" path="res://Resources/LootTables/sulfur_spider_parts.tres" id="4_isdr3"]
+[ext_resource type="Resource" uid="uid://dd71h8rx2nf66" path="res://Resources/LootTables/PartLootTables/sulfur_spider_parts.tres" id="4_isdr3"]
+[ext_resource type="Resource" uid="uid://bmn18t8k764f4" path="res://Resources/LootTables/small_enemy_morsels.tres" id="5_isdr3"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_coxhp"]
 radius = 432.2962
@@ -16,7 +17,7 @@ z_index = 1
 collision_mask = 5
 script = ExtResource("2_fnuag")
 detection_range = NodePath("DetectionRange")
-loot_tables = Array[ExtResource("3_2vqjp")]([ExtResource("4_isdr3")])
+loot_tables = Array[ExtResource("3_2vqjp")]([ExtResource("4_isdr3"), ExtResource("5_isdr3")])
 enemy_sprite = NodePath("SulfurSpiderSprite")
 health = 30
 movement_speed = 100.0

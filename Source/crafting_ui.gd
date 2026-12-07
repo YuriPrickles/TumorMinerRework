@@ -1,7 +1,7 @@
 class_name CraftingUI
 extends Control
 
-@export var grid_container: GridContainer
+@export var crafting_category_scene:PackedScene
 @export var ingredients_container: GridContainer
 @export var crafting_recipe_button: PackedScene
 @export var item_name: RichTextLabel
@@ -9,6 +9,7 @@ extends Control
 @export var item_description: RichTextLabel
 @export var craft_button: Button
 @export var glossary_button: Button
+@export var category_container: VBoxContainer
 
 var loaded_recipes:Array[Recipe]
 var target_recipe:Recipe = null
@@ -36,14 +37,14 @@ func close_crafting():
 		get_tree().paused = false
 
 func reload():
+	for ctgr:CraftingCategory in category_container.get_children():
+		ctgr.reset()
 	if target_recipe and not target_recipe.check_craftable():
 		target_recipe = null
 		item_name.text = ""
 		item_texture.texture = null
 		item_description.text = ""
 	loaded_recipes.clear()
-	for child in grid_container.get_children():
-		child.queue_free()
 	for child in ingredients_container.get_children():
 		child.queue_free()
 	for recipe in Recipe.recipes:
@@ -57,6 +58,7 @@ func reload():
 		button.stack_number.text = "[right]%s" % recipe.result_item.stack
 		button.name_display.text = recipe.result_item.name
 		if not recipe.check_craftable():
+			button.self_modulate.v = 0.2
 			var sbox:StyleBoxFlat = button.panel.get_theme_stylebox("panel").duplicate()
 			sbox.border_color = Color("ff545dac")
 			(button.panel.remove_theme_stylebox_override("panel"))
@@ -66,8 +68,11 @@ func reload():
 			sbox.border_color = Color("54ff82ac")
 			(button.panel.remove_theme_stylebox_override("panel"))
 			(button.panel.add_theme_stylebox_override("panel",sbox))
-		grid_container.add_child(button)
-	
+			
+		for ctgr:CraftingCategory in category_container.get_children():
+			if ctgr.item_category == recipe.result_item.type:
+				ctgr.grid_container.add_child(button)
+				break
 	
 	if displaying_glossary:
 		glossary_button.text = "View Craftable Only"
@@ -106,6 +111,14 @@ func update_results(recipe:Recipe):
 		button.texture_normal = instance.texture
 		button.stack_number.text = "[right]%s" % recipe.ingredient_list[ingredient]
 		button.name_display.text = instance.name
+		ingredients_container.add_child(button)
+	
+	for rg in recipe.recipe_group_list:
+		var button:CraftingRecipeButton = crafting_recipe_button.instantiate()
+		var instance:Recipe.RecipeGroupRequirement = rg
+		button.texture_array = rg.og_grp.get_icons()
+		button.stack_number.text = "[right]%s" % rg.amount
+		button.name_display.text = str("Any ", instance.og_grp.name)
 		ingredients_container.add_child(button)
 
 func craft():

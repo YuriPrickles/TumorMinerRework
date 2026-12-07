@@ -12,9 +12,11 @@ var plrDefBase : float
 ## but before the floor is refreshed.
 var boss_room:bool:
 	get:
+		if not Global.run_info: return false
 		return Global.run_info.depth % 10 == 0
 var break_room:bool:
 	get:
+		if not Global.run_info: return false
 		return Global.run_info.depth % 5 == 0 and not Global.run_info.depth % 10 == 0
 
 @export_dir var items_texture_path: String
@@ -80,10 +82,14 @@ func load_plr_effects() -> Array[StatusEffect]:
 	return plr_active_effects
 
 @export var popup_text_scene:PackedScene
-
-func popup_text(t:String,pos:Vector2,clr:Color=Color.WHITE) -> void:
-	var pt_inst = (popup_text_scene.instantiate())
+var tracked_popuptext_array:Array[PopupText]
+func popup_text(t:String,pos:Vector2,clr:Color=Color.WHITE,track_popup:bool = false) -> PopupText:
+	var pt_inst:PopupText = (popup_text_scene.instantiate())
 	pt_inst.text = str("[center][color=%s]" % clr.to_html(), t)
 	pt_inst.position = pos
+	pt_inst.is_tracked = track_popup
 	var flr: Floor = Main.instance.current_floor
 	flr.add_child(pt_inst)
+	if track_popup:
+		tracked_popuptext_array.append(pt_inst)
+	return pt_inst

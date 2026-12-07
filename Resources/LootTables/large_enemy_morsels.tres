@@ -1,0 +1,35 @@
+[gd_resource type="Resource" script_class="LootTable" format=3 uid="uid://l1iqck7fuw66"]
+
+[ext_resource type="Script" uid="uid://c5cy7t2bxitk5" path="res://Resources/LootTables/BaseScripts/loot_table_entry.gd" id="1_megbb"]
+[ext_resource type="Script" uid="uid://dx8tuda8vgj8l" path="res://Source/Items/morsel.gd" id="2_g8kxp"]
+[ext_resource type="Script" uid="uid://2c40omrpows4" path="res://Resources/LootTables/BaseScripts/loot_table.gd" id="3_tyad5"]
+
+[sub_resource type="Resource" id="Resource_8bfpv"]
+script = ExtResource("2_g8kxp")
+metadata/_custom_type_script = "uid://dx8tuda8vgj8l"
+
+[sub_resource type="Resource" id="Resource_0b7f7"]
+script = ExtResource("1_megbb")
+item = SubResource("Resource_8bfpv")
+min_stack = 3
+max_stack = 6
+weight = 1.0
+metadata/_custom_type_script = "uid://c5cy7t2bxitk5"
+
+[sub_resource type="Resource" id="Resource_51eu1"]
+script = ExtResource("2_g8kxp")
+metadata/_custom_type_script = "uid://dx8tuda8vgj8l"
+
+[sub_resource type="Resource" id="Resource_c2aq0"]
+script = ExtResource("1_megbb")
+item = SubResource("Resource_51eu1")
+min_stack = 2
+max_stack = 5
+weight = 0.7
+metadata/_custom_type_script = "uid://c5cy7t2bxitk5"
+
+[resource]
+script = ExtResource("3_tyad5")
+loot_table = Array[ExtResource("1_megbb")]([SubResource("Resource_0b7f7"), SubResource("Resource_c2aq0")])
+drop_chance = 1.0
+metadata/_custom_type_script = "uid://2c40omrpows4"

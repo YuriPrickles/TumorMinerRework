@@ -1,16 +1,30 @@
 class_name InventoryUI
 extends Control
 @export var swap_hint: RichTextLabel
+@export var item_desc: RichTextLabel
 
 @export var grid_containers: Array[GridContainer]
+@export var button: Button
+@export var button_text: RichTextLabel
 var inv: Array[Item]
 
+func _ready() -> void:
+	button.pressed.connect(
+		func():
+			item_desc.visible = !item_desc.visible
+	)
 func reset():
 	inv = Global.inv_manager.inventory
+
+
 
 func _process(delta: float) -> void:
 	swap_hint.visible = Input.is_action_pressed("display_swap_hint")
 	if not Main.instance.current_floor: return
+	button_text.text = "🢁" if item_desc.visible else "🢃"
+	if Global.get_current_item() and not Main.instance.in_menu:
+		item_desc.text = Global.get_current_item().get_full_description()
+	else: item_desc.text = ""
 	for i in (inv.size()):
 		var item_slot:ItemSlot = grid_containers[((9 - (i % 9) + i) - 1) / 9].get_child(i % 9)
 		item_slot.selected = Global.current_item_index == (i)

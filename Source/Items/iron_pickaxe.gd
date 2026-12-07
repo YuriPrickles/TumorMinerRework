@@ -5,6 +5,7 @@ func _init(stk:int=1) -> void:
 	super(stk)
 	strength = 2
 	use_delay = 0.25
+	type = Type.MINING
 
 func add_recipes():
 	var recipe = Recipe.new()

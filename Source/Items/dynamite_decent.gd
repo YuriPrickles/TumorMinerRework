@@ -3,10 +3,10 @@ extends Item
 
 func _init(stk:int=1) -> void:
 	max_stack = 20
-	type = Type.WEAPON
+	type = Type.MINING
 	anim_type = AnimationType.PICKAXE
 	use_delay = 0.3
-	damage = 25
+	damage = 30
 	consumable = true
 	super(stk)
 

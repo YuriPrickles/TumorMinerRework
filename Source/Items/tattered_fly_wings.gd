@@ -4,4 +4,4 @@ extends Item
 func _init(stk:int=1) -> void:
 	super(stk)
 	anim_type = AnimationType.NONE
-	max_stack = 8
+	max_stack = 99

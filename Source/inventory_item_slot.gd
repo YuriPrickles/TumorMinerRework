@@ -7,6 +7,8 @@ var selected:bool = false
 var item_name:String = ""
 
 func _ready() -> void:
+	mouse_entered.connect(_on_button_mouse_entered)
+	mouse_exited.connect(_on_button_mouse_exited)
 	pass # Replace with function body.
 
 
