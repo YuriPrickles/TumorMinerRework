@@ -40,9 +40,8 @@ _data = {
 &"hit_flash": SubResource("Animation_octtq")
 }
 
-[node name="EnemySprite" type="Node2D" unique_id=872872831 node_paths=PackedStringArray("animation_player", "hit_flash_player", "sprite")]
+[node name="EnemySprite" type="Node2D" unique_id=872872831 node_paths=PackedStringArray("hit_flash_player", "sprite")]
 script = ExtResource("1_twp3g")
-animation_player = NodePath("")
 hit_flash_player = NodePath("HitFlashPlayer")
 sprite = NodePath("Sprite")
 
