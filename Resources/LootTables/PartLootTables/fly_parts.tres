@@ -1,9 +1,9 @@
 [gd_resource type="Resource" script_class="LootTable" format=3 uid="uid://cq34c6vw14v6t"]
 
-[ext_resource type="Script" uid="uid://c5cy7t2bxitk5" path="res://Resources/LootTables/BaseScripts/loot_table_entry.gd" id="1_w6eqy"]
+[ext_resource type="Script" uid="uid://c5cy7t2bxitk5" path="res://Source/ResourceBaseScripts/loot_table_entry.gd" id="1_w6eqy"]
 [ext_resource type="Script" uid="uid://dph3f24f4uoub" path="res://Source/Items/Parts/fly_wings.gd" id="2_w6eqy"]
 [ext_resource type="Script" uid="uid://dviatlk8cghjr" path="res://Source/Items/tattered_fly_wings.gd" id="3_elpgj"]
-[ext_resource type="Script" uid="uid://2c40omrpows4" path="res://Resources/LootTables/BaseScripts/loot_table.gd" id="4_gefnv"]
+[ext_resource type="Script" uid="uid://2c40omrpows4" path="res://Source/ResourceBaseScripts/loot_table.gd" id="4_gefnv"]
 
 [sub_resource type="Resource" id="Resource_rbj5h"]
 script = ExtResource("2_w6eqy")

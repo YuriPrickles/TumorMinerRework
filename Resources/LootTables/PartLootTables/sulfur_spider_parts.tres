@@ -1,9 +1,9 @@
 [gd_resource type="Resource" script_class="LootTable" format=3 uid="uid://dd71h8rx2nf66"]
 
-[ext_resource type="Script" uid="uid://c5cy7t2bxitk5" path="res://Resources/LootTables/BaseScripts/loot_table_entry.gd" id="1_innge"]
+[ext_resource type="Script" uid="uid://c5cy7t2bxitk5" path="res://Source/ResourceBaseScripts/loot_table_entry.gd" id="1_innge"]
 [ext_resource type="Script" uid="uid://bonvrdsi1yj8u" path="res://Source/Items/Parts/sulfur_glands.gd" id="2_mg4a1"]
 [ext_resource type="Script" uid="uid://btsn384nha4pf" path="res://Source/Items/Parts/sulfur_lungs.gd" id="3_16kk8"]
-[ext_resource type="Script" uid="uid://2c40omrpows4" path="res://Resources/LootTables/BaseScripts/loot_table.gd" id="4_60lys"]
+[ext_resource type="Script" uid="uid://2c40omrpows4" path="res://Source/ResourceBaseScripts/loot_table.gd" id="4_60lys"]
 
 [sub_resource type="Resource" id="Resource_innge"]
 script = ExtResource("2_mg4a1")

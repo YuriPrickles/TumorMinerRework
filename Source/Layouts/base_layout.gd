@@ -23,6 +23,12 @@ var astar_grid:AStarGrid2D
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	rng.seed = randi()
+	if Global.run_info.depth % 10 <= 5:
+		rock_spawn = Main.instance.current_area.early_rock_spawns.pick_random()
+		enemy_spawn = Main.instance.current_area.early_enemy_spawns.pick_random()
+	else:
+		rock_spawn = Main.instance.current_area.late_rock_spawns.pick_random()
+		enemy_spawn = Main.instance.current_area.late_enemy_spawns.pick_random()
 	astar_setup()
 	spawn_things()
 

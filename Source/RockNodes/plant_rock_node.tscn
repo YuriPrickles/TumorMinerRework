@@ -1,0 +1,12 @@
+[gd_scene format=3 uid="uid://d1cqk6qpk3c6"]
+
+[ext_resource type="PackedScene" uid="uid://822x75d388b5" path="res://Source/RockNodes/rock_node.tscn" id="1_lrs4t"]
+[ext_resource type="Script" uid="uid://d14g6v1pxvajt" path="res://Source/RockNodes/plant_rock_node.gd" id="2_lrs4t"]
+[ext_resource type="Texture2D" uid="uid://de5nxhjimuudn" path="res://Assets/Graphics/Gameplay/RockNodes/plant_rock_node.png" id="3_lrs4t"]
+
+[node name="PlantRockNode" unique_id=1300855250 instance=ExtResource("1_lrs4t")]
+script = ExtResource("2_lrs4t")
+health = 3
+
+[node name="Sprite" parent="." index="1" unique_id=1306761943]
+texture = ExtResource("3_lrs4t")

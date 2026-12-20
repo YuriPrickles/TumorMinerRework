@@ -1,0 +1,39 @@
+[gd_resource type="Resource" script_class="RockSpawn" format=3 uid="uid://dcpaje25iv6in"]
+
+[ext_resource type="Script" uid="uid://bcjxt6jjg1htp" path="res://Source/ResourceBaseScripts/rock_weight.gd" id="1_rk0le"]
+[ext_resource type="PackedScene" uid="uid://822x75d388b5" path="res://Source/RockNodes/rock_node.tscn" id="2_7k72w"]
+[ext_resource type="PackedScene" uid="uid://lxutle20rbii" path="res://Source/RockNodes/copper_node.tscn" id="3_52p7x"]
+[ext_resource type="PackedScene" uid="uid://c3kckna5fmsic" path="res://Source/RockNodes/clay_node.tscn" id="4_csxxp"]
+[ext_resource type="PackedScene" uid="uid://d1cqk6qpk3c6" path="res://Source/RockNodes/plant_rock_node.tscn" id="5_36jve"]
+[ext_resource type="Script" uid="uid://bv6mgv53f5afu" path="res://Source/ResourceBaseScripts/rock_spawn.gd" id="6_mh6os"]
+
+[sub_resource type="Resource" id="Resource_bper2"]
+script = ExtResource("1_rk0le")
+rock_type = ExtResource("2_7k72w")
+weight = 1.0
+metadata/_custom_type_script = "uid://bcjxt6jjg1htp"
+
+[sub_resource type="Resource" id="Resource_uep2w"]
+script = ExtResource("1_rk0le")
+rock_type = ExtResource("3_52p7x")
+weight = 0.1
+metadata/_custom_type_script = "uid://bcjxt6jjg1htp"
+
+[sub_resource type="Resource" id="Resource_chkau"]
+script = ExtResource("1_rk0le")
+rock_type = ExtResource("4_csxxp")
+weight = 0.2
+metadata/_custom_type_script = "uid://bcjxt6jjg1htp"
+
+[sub_resource type="Resource" id="Resource_pjrpf"]
+script = ExtResource("1_rk0le")
+rock_type = ExtResource("5_36jve")
+weight = 0.01
+metadata/_custom_type_script = "uid://bcjxt6jjg1htp"
+
+[resource]
+script = ExtResource("6_mh6os")
+rock_weights = Array[ExtResource("1_rk0le")]([SubResource("Resource_bper2"), SubResource("Resource_uep2w"), SubResource("Resource_chkau"), SubResource("Resource_pjrpf")])
+rock_spawn_chance = 0.5
+crate_spawn_chance = 0.35
+metadata/_custom_type_script = "uid://bv6mgv53f5afu"

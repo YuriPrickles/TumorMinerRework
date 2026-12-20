@@ -1,9 +1,9 @@
 [gd_resource type="Resource" script_class="LootTable" format=3 uid="uid://bcvi0pum430eo"]
 
-[ext_resource type="Script" uid="uid://c5cy7t2bxitk5" path="res://Resources/LootTables/BaseScripts/loot_table_entry.gd" id="1_1xm28"]
+[ext_resource type="Script" uid="uid://c5cy7t2bxitk5" path="res://Source/ResourceBaseScripts/loot_table_entry.gd" id="1_1xm28"]
 [ext_resource type="Script" uid="uid://ca1dag055vtbm" path="res://Source/Items/Parts/bat_leg.gd" id="2_1xm28"]
 [ext_resource type="Script" uid="uid://do8863fvi3kic" path="res://Source/Items/Parts/bat_biters.gd" id="3_1xm28"]
-[ext_resource type="Script" uid="uid://2c40omrpows4" path="res://Resources/LootTables/BaseScripts/loot_table.gd" id="4_hwekx"]
+[ext_resource type="Script" uid="uid://2c40omrpows4" path="res://Source/ResourceBaseScripts/loot_table.gd" id="4_hwekx"]
 
 [sub_resource type="Resource" id="Resource_rotsp"]
 script = ExtResource("2_1xm28")

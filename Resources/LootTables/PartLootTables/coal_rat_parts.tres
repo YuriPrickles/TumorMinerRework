@@ -1,9 +1,9 @@
 [gd_resource type="Resource" script_class="LootTable" format=3 uid="uid://dxuyict423nbu"]
 
-[ext_resource type="Script" uid="uid://c5cy7t2bxitk5" path="res://Resources/LootTables/BaseScripts/loot_table_entry.gd" id="1_eab78"]
+[ext_resource type="Script" uid="uid://c5cy7t2bxitk5" path="res://Source/ResourceBaseScripts/loot_table_entry.gd" id="1_eab78"]
 [ext_resource type="Script" uid="uid://ba5c4dp43ua7t" path="res://Source/Items/Parts/coal_rat_brain.gd" id="2_eab78"]
 [ext_resource type="Script" uid="uid://cqtu8g26h3g7w" path="res://Source/Items/Parts/coal_rat_tail.gd" id="3_kj18p"]
-[ext_resource type="Script" uid="uid://2c40omrpows4" path="res://Resources/LootTables/BaseScripts/loot_table.gd" id="4_yhl74"]
+[ext_resource type="Script" uid="uid://2c40omrpows4" path="res://Source/ResourceBaseScripts/loot_table.gd" id="4_yhl74"]
 
 [sub_resource type="Resource" id="Resource_cw3e8"]
 script = ExtResource("2_eab78")

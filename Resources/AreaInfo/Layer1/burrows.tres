@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="AreaInfo" format=3 uid="uid://c8er7dytvmoc"]
+
+[ext_resource type="Script" uid="uid://c0wqrm8yhbqj4" path="res://Source/ResourceBaseScripts/enemy_spawn.gd" id="1_pl5li"]
+[ext_resource type="Script" uid="uid://bv6mgv53f5afu" path="res://Source/ResourceBaseScripts/rock_spawn.gd" id="2_11kcc"]
+[ext_resource type="Resource" uid="uid://d3g5g64rd8u4s" path="res://Resources/LayoutPools/Burrows/burrows_boss.tres" id="2_bqxlp"]
+[ext_resource type="Resource" uid="uid://dtbov7s3umwv6" path="res://Resources/LayoutPools/Burrows/burrows_breakrooms.tres" id="3_4l0qs"]
+[ext_resource type="Script" uid="uid://o0k5hbnfusc4" path="res://Source/layout_pool.gd" id="3_35e5h"]
+[ext_resource type="Script" uid="uid://clfypo46jr2fh" path="res://Source/ResourceBaseScripts/area_info.gd" id="4_oyf08"]
+[ext_resource type="Resource" uid="uid://dyhrawo26c7dv" path="res://Resources/EnemySpawns/Layer1/Burrows/burrows_enemy_early.tres" id="5_cnpup"]
+[ext_resource type="Resource" uid="uid://rlq57i0mir1f" path="res://Resources/RockSpawns/Layer1/Burrows/burrows_rock_early.tres" id="7_4l0qs"]
+[ext_resource type="Resource" uid="uid://gvrl561utl6b" path="res://Resources/EnemySpawns/Layer1/Burrows/burrows_enemy_late.tres" id="7_28e5f"]
+[ext_resource type="Resource" uid="uid://dlecevi0rrqc8" path="res://Resources/LayoutPools/Burrows/burrows_layouts.tres" id="8_4t2lw"]
+[ext_resource type="Resource" uid="uid://dcpaje25iv6in" path="res://Resources/RockSpawns/Layer1/Burrows/burrows_rock_late.tres" id="9_cnpup"]
+
+[resource]
+script = ExtResource("4_oyf08")
+normal_layouts = Array[ExtResource("3_35e5h")]([ExtResource("8_4t2lw")])
+break_layouts = Array[ExtResource("3_35e5h")]([ExtResource("3_4l0qs")])
+boss_layouts = Array[ExtResource("3_35e5h")]([ExtResource("2_bqxlp")])
+early_enemy_spawns = Array[ExtResource("1_pl5li")]([ExtResource("5_cnpup")])
+late_enemy_spawns = Array[ExtResource("1_pl5li")]([ExtResource("7_28e5f")])
+early_rock_spawns = Array[ExtResource("2_11kcc")]([ExtResource("7_4l0qs")])
+late_rock_spawns = Array[ExtResource("2_11kcc")]([ExtResource("9_cnpup")])
+metadata/_custom_type_script = "uid://clfypo46jr2fh"

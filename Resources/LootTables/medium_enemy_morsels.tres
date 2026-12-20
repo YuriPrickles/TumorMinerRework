@@ -1,8 +1,8 @@
 [gd_resource type="Resource" script_class="LootTable" format=3 uid="uid://cvk28p43ovx7a"]
 
-[ext_resource type="Script" uid="uid://c5cy7t2bxitk5" path="res://Resources/LootTables/BaseScripts/loot_table_entry.gd" id="1_5srb6"]
+[ext_resource type="Script" uid="uid://c5cy7t2bxitk5" path="res://Source/ResourceBaseScripts/loot_table_entry.gd" id="1_5srb6"]
 [ext_resource type="Script" uid="uid://dx8tuda8vgj8l" path="res://Source/Items/morsel.gd" id="2_dke72"]
-[ext_resource type="Script" uid="uid://2c40omrpows4" path="res://Resources/LootTables/BaseScripts/loot_table.gd" id="3_exw2m"]
+[ext_resource type="Script" uid="uid://2c40omrpows4" path="res://Source/ResourceBaseScripts/loot_table.gd" id="3_exw2m"]
 
 [sub_resource type="Resource" id="Resource_8bfpv"]
 script = ExtResource("2_dke72")

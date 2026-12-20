@@ -17,9 +17,7 @@ func get_rock_nodes() -> Array[RockNode]:
 @export var environment: Node2D
 
 @export var ladder_scene:PackedScene
-@export var layout_pool:LayoutPool
-@export var boss_layout_pool:LayoutPool
-@export var break_layout_pool:LayoutPool
+@export var area_info: AreaInfo
 
 var current_layout:Layout
 var already_spawned_ladder:bool = false
@@ -29,18 +27,19 @@ var ldr_ch_incr_max: float = 0.04
 var tile_size: int = 64
 var enemies_cleared: bool = false
 func _ready() -> void:
+	area_info = Main.instance.current_area
 	if Global.break_room:
 		var audio = Main.instance.audio
 		Global.level_state = Global.LevelState.BREAK
-		current_layout = break_layout_pool.layout_pool.pick_random().instantiate()
+		current_layout = area_info.get_layout(area_info.break_layouts)
 		audio.activate_track(audio.break_layer)
 	elif Global.boss_room:
-		current_layout = boss_layout_pool.layout_pool.pick_random().instantiate()
+		current_layout = area_info.get_layout(area_info.boss_layouts)
 	else:
 		Global.level_state = Global.LevelState.CALM
 		var audio = Main.instance.audio
 		audio.activate_track(audio.calm_layer)
-		current_layout = layout_pool.layout_pool.pick_random().instantiate()
+		current_layout = area_info.get_layout(area_info.normal_layouts)
 	environment.add_child(current_layout)
 	tile_size = current_layout.layout_tiles.tile_set.tile_size.x
 	queue_redraw()

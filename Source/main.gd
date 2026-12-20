@@ -3,6 +3,7 @@ extends Node
 
 static var instance:Main
 var current_floor: Floor
+@export var current_area:AreaInfo
 @export var game_over_scene: PackedScene
 @export var floor_scene: PackedScene
 @export var fader: Fader

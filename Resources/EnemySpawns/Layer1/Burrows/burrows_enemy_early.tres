@@ -1,0 +1,38 @@
+[gd_resource type="Resource" script_class="EnemySpawn" format=3 uid="uid://dyhrawo26c7dv"]
+
+[ext_resource type="Script" uid="uid://dtatoef65ifuw" path="res://Source/ResourceBaseScripts/enemy_weight.gd" id="1_8wi3l"]
+[ext_resource type="PackedScene" uid="uid://hyk575rjw36g" path="res://Source/Enemies/bat.tscn" id="2_yspgx"]
+[ext_resource type="PackedScene" uid="uid://cpw0ssvtaiorf" path="res://Source/Enemies/fly.tscn" id="3_w4ovg"]
+[ext_resource type="PackedScene" uid="uid://bka711ty6bc8o" path="res://Source/Enemies/luepling.tscn" id="4_gcwc7"]
+[ext_resource type="PackedScene" uid="uid://bmoy6rcuy6utp" path="res://Source/Enemies/coal_rat.tscn" id="5_s7icg"]
+[ext_resource type="Script" uid="uid://c0wqrm8yhbqj4" path="res://Source/ResourceBaseScripts/enemy_spawn.gd" id="6_bl8us"]
+
+[sub_resource type="Resource" id="Resource_h5b18"]
+script = ExtResource("1_8wi3l")
+enemy_type = ExtResource("2_yspgx")
+weight = 0.4
+metadata/_custom_type_script = "uid://dtatoef65ifuw"
+
+[sub_resource type="Resource" id="Resource_4xtxy"]
+script = ExtResource("1_8wi3l")
+enemy_type = ExtResource("3_w4ovg")
+weight = 1.0
+metadata/_custom_type_script = "uid://dtatoef65ifuw"
+
+[sub_resource type="Resource" id="Resource_2kfcb"]
+script = ExtResource("1_8wi3l")
+enemy_type = ExtResource("4_gcwc7")
+weight = 0.2
+metadata/_custom_type_script = "uid://dtatoef65ifuw"
+
+[sub_resource type="Resource" id="Resource_8w7xd"]
+script = ExtResource("1_8wi3l")
+enemy_type = ExtResource("5_s7icg")
+weight = 0.1
+metadata/_custom_type_script = "uid://dtatoef65ifuw"
+
+[resource]
+script = ExtResource("6_bl8us")
+enemy_weights = Array[ExtResource("1_8wi3l")]([SubResource("Resource_h5b18"), SubResource("Resource_4xtxy"), SubResource("Resource_2kfcb"), SubResource("Resource_8w7xd")])
+enemy_spawn_chance = 0.2
+metadata/_custom_type_script = "uid://dtatoef65ifuw"

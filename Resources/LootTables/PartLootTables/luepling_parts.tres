@@ -1,10 +1,10 @@
 [gd_resource type="Resource" script_class="LootTable" format=3 uid="uid://b67csiijd3230"]
 
-[ext_resource type="Script" uid="uid://c5cy7t2bxitk5" path="res://Resources/LootTables/BaseScripts/loot_table_entry.gd" id="1_aqam0"]
+[ext_resource type="Script" uid="uid://c5cy7t2bxitk5" path="res://Source/ResourceBaseScripts/loot_table_entry.gd" id="1_aqam0"]
 [ext_resource type="Script" uid="uid://7mjficwhlr0c" path="res://Source/Items/Parts/luepling_eye.gd" id="2_aqam0"]
 [ext_resource type="Script" uid="uid://bq57nhkk10lfs" path="res://Source/Items/Parts/luepling_fangs.gd" id="3_w2ay8"]
 [ext_resource type="Script" uid="uid://de8ewgjsb8i53" path="res://Source/Items/Parts/luepling_foot.gd" id="4_wu8bk"]
-[ext_resource type="Script" uid="uid://2c40omrpows4" path="res://Resources/LootTables/BaseScripts/loot_table.gd" id="5_w2ay8"]
+[ext_resource type="Script" uid="uid://2c40omrpows4" path="res://Source/ResourceBaseScripts/loot_table.gd" id="5_w2ay8"]
 
 [sub_resource type="Resource" id="Resource_2uvvv"]
 script = ExtResource("2_aqam0")

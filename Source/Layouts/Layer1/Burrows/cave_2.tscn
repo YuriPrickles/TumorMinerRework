@@ -1,8 +1,8 @@
 [gd_scene format=4 uid="uid://bhgrwvmey2df1"]
 
 [ext_resource type="PackedScene" uid="uid://bht1u8g8p1vbq" path="res://Source/Layouts/base_layout.tscn" id="1_qq54u"]
-[ext_resource type="Resource" uid="uid://rlq57i0mir1f" path="res://Resources/RockSpawns/cave_early.tres" id="2_53ik7"]
-[ext_resource type="Resource" uid="uid://dyhrawo26c7dv" path="res://Resources/EnemySpawns/cave_enemy_early.tres" id="3_qq54u"]
+[ext_resource type="Resource" uid="uid://rlq57i0mir1f" path="res://Resources/RockSpawns/Layer1/Burrows/burrows_rock_early.tres" id="2_53ik7"]
+[ext_resource type="Resource" uid="uid://dyhrawo26c7dv" path="res://Resources/EnemySpawns/Layer1/Burrows/burrows_enemy_early.tres" id="3_qq54u"]
 
 [node name="Cave2" unique_id=2101204380 instance=ExtResource("1_qq54u")]
 rock_spawn = ExtResource("2_53ik7")
