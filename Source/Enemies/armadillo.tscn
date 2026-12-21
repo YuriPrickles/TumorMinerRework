@@ -1,0 +1,47 @@
+[gd_scene format=3 uid="uid://dm015pqkgjy7t"]
+
+[ext_resource type="PackedScene" uid="uid://ddqn8m1w1gwt1" path="res://Source/enemy.tscn" id="1_r57r6"]
+[ext_resource type="PackedScene" uid="uid://beadhl5osbgsv" path="res://Source/EnemySprites/armadillo_sprite.tscn" id="2_h815y"]
+[ext_resource type="Script" uid="uid://ce1xu21ufq8aw" path="res://Source/Enemies/armadillo.gd" id="2_uqcli"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_uqcli"]
+size = Vector2(96, 20)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_10oh5"]
+radius = 160.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_b7yhx"]
+radius = 256.0
+
+[node name="Armadillo" unique_id=1878560834 node_paths=PackedStringArray("hitbox", "detection_range", "ground_pound_area", "enemy_sprite") instance=ExtResource("1_r57r6")]
+script = ExtResource("2_uqcli")
+hitbox = NodePath("CollisionShape2D")
+detection_range = NodePath("DetectionRange")
+ground_pound_area = NodePath("GroundPoundArea")
+initial_ball_health = 4
+enemy_sprite = NodePath("ArmadilloSprite")
+health = 54
+kb_res = 0.5
+movement_speed = 250.0
+acceleration = 400.0
+allow_mining = true
+tribes = 1
+
+[node name="ArmadilloSprite" parent="." index="0" unique_id=872872831 instance=ExtResource("2_h815y")]
+
+[node name="CollisionShape2D" parent="." index="1" unique_id=483514922]
+shape = SubResource("RectangleShape2D_uqcli")
+
+[node name="GroundPoundArea" type="Area2D" parent="." index="3" unique_id=650059912]
+collision_layer = 8
+collision_mask = 3
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="GroundPoundArea" index="0" unique_id=466000188]
+shape = SubResource("CircleShape2D_10oh5")
+debug_color = Color(0, 0.5950001, 0.7, 0.1254902)
+
+[node name="DetectionRange" type="Area2D" parent="." index="4" unique_id=361199950]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DetectionRange" index="0" unique_id=2086586899]
+shape = SubResource("CircleShape2D_b7yhx")
+debug_color = Color(0.99, 0, 0.33000016, 0.0627451)
