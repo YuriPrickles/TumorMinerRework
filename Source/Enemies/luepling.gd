@@ -45,10 +45,10 @@ func start_bite():
 	if doing_bite_attack: return
 	var plr : Player = Main.instance.get_player()
 	doing_bite_attack = true
-	enemy_sprite.animate("pre_bite")
+	enemy_sprite.force_animate("pre_bite")
 	await enemy_sprite.animation_player.animation_finished
 	for i in 4:
-		enemy_sprite.animate("bite")
+		enemy_sprite.force_animate("bite")
 		bite_hitbox.rotation = deg_to_rad(90) + plr.position.direction_to(position).angle()
 		await enemy_sprite.hit
 		plr_in_bite_range = bite_hitbox.get_overlapping_bodies().has(plr)
@@ -110,7 +110,7 @@ func basic_movement(delta):
 			var tween:Tween = create_tween()
 			tween.tween_property(self,"position",destination,0.35)
 			tween.tween_callback(func():
-				enemy_sprite.animate("jump_land")
+				enemy_sprite.force_animate("jump_land")
 				await enemy_sprite.hit
 				landed = true
 				jumping = false

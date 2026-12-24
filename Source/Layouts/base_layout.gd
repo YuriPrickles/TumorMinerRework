@@ -4,8 +4,14 @@ extends Node2D
 @export var event_tiles: TileMapLayer
 @export var top_left: Marker2D
 @export var bottom_right: Marker2D
+## Will use what the AreaInfo has if this is empty.[br]
+## Manually set in the editor to override it.
 @export var rock_spawn:RockSpawn
+## Will use what the AreaInfo has if this is empty.[br]
+## Manually set in the editor to override what the AreaInfo has.
 @export var enemy_spawn:EnemySpawn
+## Stop ladders from spawning when breaking rocks.[br]
+## Use for special floors (boss floors, for example)
 @export var allow_random_ladder:bool = true
 const TILE_SIZE = 64
 const WALL = Vector2i(0,0)
@@ -24,11 +30,11 @@ var astar_grid:AStarGrid2D
 func _ready() -> void:
 	rng.seed = randi()
 	if Global.run_info.depth % 10 <= 5:
-		rock_spawn = Main.instance.current_area.early_rock_spawns.pick_random()
-		enemy_spawn = Main.instance.current_area.early_enemy_spawns.pick_random()
+		if not rock_spawn: rock_spawn = Main.instance.current_area.early_rock_spawns.pick_random()
+		if not enemy_spawn: enemy_spawn = Main.instance.current_area.early_enemy_spawns.pick_random()
 	else:
-		rock_spawn = Main.instance.current_area.late_rock_spawns.pick_random()
-		enemy_spawn = Main.instance.current_area.late_enemy_spawns.pick_random()
+		if not rock_spawn: rock_spawn = Main.instance.current_area.late_rock_spawns.pick_random()
+		if not enemy_spawn: enemy_spawn = Main.instance.current_area.late_enemy_spawns.pick_random()
 	astar_setup()
 	spawn_things()
 

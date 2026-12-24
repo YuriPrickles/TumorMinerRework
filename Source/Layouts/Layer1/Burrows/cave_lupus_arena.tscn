@@ -1,67 +1,9 @@
 [gd_scene format=4 uid="uid://dqahygjx0a7kv"]
 
 [ext_resource type="PackedScene" uid="uid://bht1u8g8p1vbq" path="res://Source/Layouts/base_layout.tscn" id="1_42np0"]
-[ext_resource type="Script" uid="uid://bcjxt6jjg1htp" path="res://Source/ResourceBaseScripts/rock_weight.gd" id="2_vnb4d"]
-[ext_resource type="PackedScene" uid="uid://822x75d388b5" path="res://Source/RockNodes/rock_node.tscn" id="3_jh7if"]
-[ext_resource type="PackedScene" uid="uid://lxutle20rbii" path="res://Source/RockNodes/copper_node.tscn" id="4_hfaok"]
-[ext_resource type="PackedScene" uid="uid://c3kckna5fmsic" path="res://Source/RockNodes/clay_node.tscn" id="5_gxfdg"]
-[ext_resource type="PackedScene" uid="uid://byf0fpifdpm7o" path="res://Source/RockNodes/iron_node.tscn" id="6_lmwm7"]
-[ext_resource type="PackedScene" uid="uid://cbfnnemqoqm6h" path="res://Source/RockNodes/sulfur_node.tscn" id="7_fm0bm"]
-[ext_resource type="PackedScene" uid="uid://i0i024wbyr4r" path="res://Source/RockNodes/ruby_node.tscn" id="8_o8ko5"]
-[ext_resource type="PackedScene" uid="uid://dip7sm4yo3epx" path="res://Source/RockNodes/emerald_node.tscn" id="9_gjbs6"]
-[ext_resource type="Script" uid="uid://bv6mgv53f5afu" path="res://Source/ResourceBaseScripts/rock_spawn.gd" id="10_8v717"]
 [ext_resource type="Script" uid="uid://dtatoef65ifuw" path="res://Source/ResourceBaseScripts/enemy_weight.gd" id="11_n5f1u"]
 [ext_resource type="PackedScene" uid="uid://jdr1odlvnnm7" path="res://Source/Enemies/lupus.tscn" id="12_spdqy"]
 [ext_resource type="Script" uid="uid://c0wqrm8yhbqj4" path="res://Source/ResourceBaseScripts/enemy_spawn.gd" id="13_dec6u"]
-
-[sub_resource type="Resource" id="Resource_bper2"]
-script = ExtResource("2_vnb4d")
-rock_type = ExtResource("3_jh7if")
-weight = 1.0
-metadata/_custom_type_script = "uid://bcjxt6jjg1htp"
-
-[sub_resource type="Resource" id="Resource_uep2w"]
-script = ExtResource("2_vnb4d")
-rock_type = ExtResource("4_hfaok")
-weight = 0.1
-metadata/_custom_type_script = "uid://bcjxt6jjg1htp"
-
-[sub_resource type="Resource" id="Resource_chkau"]
-script = ExtResource("2_vnb4d")
-rock_type = ExtResource("5_gxfdg")
-weight = 0.2
-metadata/_custom_type_script = "uid://bcjxt6jjg1htp"
-
-[sub_resource type="Resource" id="Resource_xqos5"]
-script = ExtResource("2_vnb4d")
-rock_type = ExtResource("6_lmwm7")
-weight = 0.05
-metadata/_custom_type_script = "uid://bcjxt6jjg1htp"
-
-[sub_resource type="Resource" id="Resource_roopn"]
-script = ExtResource("2_vnb4d")
-rock_type = ExtResource("7_fm0bm")
-weight = 0.04
-metadata/_custom_type_script = "uid://bcjxt6jjg1htp"
-
-[sub_resource type="Resource" id="Resource_66l0f"]
-script = ExtResource("2_vnb4d")
-rock_type = ExtResource("8_o8ko5")
-weight = 0.01
-metadata/_custom_type_script = "uid://bcjxt6jjg1htp"
-
-[sub_resource type="Resource" id="Resource_pjrpf"]
-script = ExtResource("2_vnb4d")
-rock_type = ExtResource("9_gjbs6")
-weight = 0.01
-metadata/_custom_type_script = "uid://bcjxt6jjg1htp"
-
-[sub_resource type="Resource" id="Resource_7qurv"]
-script = ExtResource("10_8v717")
-rock_weights = Array[ExtResource("2_vnb4d")]([SubResource("Resource_bper2"), SubResource("Resource_uep2w"), SubResource("Resource_chkau"), SubResource("Resource_xqos5"), SubResource("Resource_roopn"), SubResource("Resource_66l0f"), SubResource("Resource_pjrpf")])
-rock_spawn_chance = 1.0
-crate_spawn_chance = 0.2
-metadata/_custom_type_script = "uid://bv6mgv53f5afu"
 
 [sub_resource type="Resource" id="Resource_jdd0h"]
 script = ExtResource("11_n5f1u")
@@ -76,7 +18,6 @@ enemy_spawn_chance = 1.0
 metadata/_custom_type_script = "uid://dtatoef65ifuw"
 
 [node name="CaveLupusArena" unique_id=2101204380 instance=ExtResource("1_42np0")]
-rock_spawn = SubResource("Resource_7qurv")
 enemy_spawn = SubResource("Resource_tqi6n")
 allow_random_ladder = false
 
