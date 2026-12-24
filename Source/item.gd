@@ -54,7 +54,6 @@ var fail_use:bool
 
 func get_full_description():
 	var full_desc:String = ""
-	full_desc += "[font_size=48]%s[font_size=32][br]" % name
 	full_desc += "%s[font_size=24][br]" % description
 	if self is Pickaxe and (self as Pickaxe).strength:
 		full_desc += "[br][color=gray]Mining Power: " + str((self as Pickaxe).strength)

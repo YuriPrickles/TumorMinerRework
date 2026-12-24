@@ -39,7 +39,7 @@ corner_radius_bottom_right = 3
 corner_radius_bottom_left = 3
 corner_detail = 5
 
-[node name="InventoryUI" type="Control" unique_id=2022789841 node_paths=PackedStringArray("swap_hint", "item_desc", "grid_containers", "button", "button_text")]
+[node name="InventoryUI" type="Control" unique_id=2022789841 node_paths=PackedStringArray("swap_hint", "item_desc", "item_name", "desc_container", "grid_containers", "button", "button_text")]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -50,6 +50,8 @@ mouse_filter = 2
 script = ExtResource("1_x3b4g")
 swap_hint = NodePath("HBoxContainer/MarginContainer2/SwapHint")
 item_desc = NodePath("HBoxContainer/MarginContainer/VBoxContainer/DescContainer/MarginContainer/ItemDesc")
+item_name = NodePath("HBoxContainer/MarginContainer/VBoxContainer/ItemName")
+desc_container = NodePath("HBoxContainer/MarginContainer/VBoxContainer/DescContainer")
 grid_containers = [NodePath("HBoxContainer/MarginContainer/VBoxContainer/InventoryRow1"), NodePath("HBoxContainer/MarginContainer/VBoxContainer/InventoryRow2")]
 button = NodePath("HBoxContainer/MarginContainer/VBoxContainer/DescContainer/ColorRect/Button")
 button_text = NodePath("HBoxContainer/MarginContainer/VBoxContainer/DescContainer/ColorRect/Button/ButtonText")
@@ -75,6 +77,7 @@ theme_override_constants/margin_bottom = 16
 [node name="VBoxContainer" type="VBoxContainer" parent="HBoxContainer/MarginContainer" unique_id=1708368260]
 layout_mode = 2
 mouse_filter = 2
+theme_override_constants/separation = 8
 
 [node name="InventoryRow1" type="GridContainer" parent="HBoxContainer/MarginContainer/VBoxContainer" unique_id=1545068275]
 layout_mode = 2
@@ -144,12 +147,19 @@ layout_mode = 2
 [node name="Slot9" parent="HBoxContainer/MarginContainer/VBoxContainer/InventoryRow2" unique_id=1675251914 instance=ExtResource("2_2uvxi")]
 layout_mode = 2
 
+[node name="ItemName" type="RichTextLabel" parent="HBoxContainer/MarginContainer/VBoxContainer" unique_id=1448203324]
+layout_mode = 2
+theme_override_font_sizes/normal_font_size = 24
+bbcode_enabled = true
+text = "Flimsy Pickaxe"
+fit_content = true
+horizontal_alignment = 1
+
 [node name="DescContainer" type="MarginContainer" parent="HBoxContainer/MarginContainer/VBoxContainer" unique_id=605068801]
 z_index = -1
 layout_mode = 2
 size_flags_vertical = 3
 theme_override_constants/margin_left = 32
-theme_override_constants/margin_top = 16
 theme_override_constants/margin_right = 32
 theme_override_constants/margin_bottom = 16
 

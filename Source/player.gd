@@ -96,9 +96,17 @@ func _physics_process(delta: float) -> void:
 	var mouse_vector:Vector2 = position.direction_to(get_global_mouse_position()).normalized()
 	snapped_facing_dir = mouse_vector.snapped(Vector2.ONE)
 	#print(snapped_facing_dir)
+	#region Item Use
 	var current_item = Global.get_current_item()
 	if current_item and current_item.can_use_item():
-		var use_item_method : Callable = Global.get_current_item().use_item.bind(self) if not current_item.can_use_shift() and not Input.is_action_pressed("use_modifier") else Global.get_current_item().shift_use_item.bind(self)
+		var use_item_method : Callable = (
+				Global.get_current_item().use_item.bind(self) 
+			if
+				not current_item.can_use_shift() and
+				not Input.is_action_pressed("use_modifier")
+			else
+				Global.get_current_item().shift_use_item.bind(self)
+			)
 		if current_item.auto_use and Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT):
 			if not held_item.animating:
 				use_item_method.call()
@@ -112,7 +120,7 @@ func _physics_process(delta: float) -> void:
 			get_targeted_interactable().interact(self)
 	#if not held_item.animating:
 	hand_spot.scale.x = (-1 if aim_to_mouse().x < 0 else 1)
-	
+	#endregion
 	#region Limb Logic
 	
 	#Arms
