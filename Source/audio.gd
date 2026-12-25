@@ -9,7 +9,6 @@ extends Node
 @export var boss_layer: AudioStreamPlayer
 @export var boss_vocals_layer: AudioStreamPlayer
 
-
 func _ready() -> void:
 	initialize_tracks()
 

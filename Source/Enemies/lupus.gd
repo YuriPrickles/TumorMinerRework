@@ -106,6 +106,7 @@ func dig_sequence():
 		await enemy_sprite.hit
 		var rock:RockNode = egg_scene.instantiate() if randf_range(0,1) < 0.2 else clay_scene.instantiate()
 		if rock is LuepusEgg:
+			rock.insta_target_player = true
 			rock.TIME_TO_SPAWN = 8
 		grid.set_point_solid(tile)
 		rock.position = tilemap.map_to_local(tile) + rock.rock_placement_offset

@@ -1,0 +1,31 @@
+[gd_scene format=3 uid="uid://bl5k5g4m1b7qq"]
+
+[ext_resource type="PackedScene" uid="uid://ddqn8m1w1gwt1" path="res://Source/enemy.tscn" id="1_afyty"]
+[ext_resource type="Script" uid="uid://flex4vqbyfd1" path="res://Source/Enemies/fire_ant.gd" id="2_g3vha"]
+[ext_resource type="PackedScene" uid="uid://bjk6fy85sich2" path="res://Source/EnemySprites/fire_ant_sprite.tscn" id="2_qt12v"]
+[ext_resource type="PackedScene" uid="uid://cfs0pwyst6ota" path="res://Source/Projectiles/ember.tscn" id="3_g3vha"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_g3vha"]
+size = Vector2(24, 16)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_10oh5"]
+radius = 360.0
+
+[node name="FireAnt" unique_id=1878560834 node_paths=PackedStringArray("detection_range", "enemy_sprite") instance=ExtResource("1_afyty")]
+script = ExtResource("2_g3vha")
+fireball_scene = ExtResource("3_g3vha")
+detection_range = NodePath("DetectionRange")
+enemy_sprite = NodePath("FireAntSprite")
+health = 25
+
+[node name="CollisionShape2D" parent="." index="0" unique_id=483514922]
+position = Vector2(0, -8)
+shape = SubResource("RectangleShape2D_g3vha")
+
+[node name="DetectionRange" type="Area2D" parent="." index="1" unique_id=2012105734]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DetectionRange" index="0" unique_id=1543398271]
+shape = SubResource("CircleShape2D_10oh5")
+debug_color = Color(0.96780187, 0, 0.4385253, 0.16862746)
+
+[node name="FireAntSprite" parent="." index="2" unique_id=872872831 instance=ExtResource("2_qt12v")]
