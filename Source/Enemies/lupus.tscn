@@ -1,13 +1,13 @@
 [gd_scene format=3 uid="uid://jdr1odlvnnm7"]
 
 [ext_resource type="PackedScene" uid="uid://ddqn8m1w1gwt1" path="res://Source/enemy.tscn" id="1_55ouh"]
-[ext_resource type="Shader" uid="uid://c0jfts5eio0ij" path="res://Source/outline.gdshader" id="2_oouby"]
+[ext_resource type="Shader" uid="uid://c0jfts5eio0ij" path="res://Source/Shaders/outline.gdshader" id="2_oouby"]
 [ext_resource type="Script" uid="uid://c5a3nqd23o7iu" path="res://Source/Enemies/lupus.gd" id="3_o7axq"]
 [ext_resource type="PackedScene" uid="uid://bb12kr8ph7f22" path="res://Source/RockNodes/luepus_egg_node.tscn" id="4_usoy4"]
 [ext_resource type="PackedScene" uid="uid://c3kckna5fmsic" path="res://Source/RockNodes/clay_node.tscn" id="5_yd0xe"]
 [ext_resource type="PackedScene" uid="uid://34mxfei54rm5" path="res://Source/Projectiles/rock_node_projectile.tscn" id="6_e78e0"]
 [ext_resource type="PackedScene" uid="uid://bj0a4p32h6mvk" path="res://Source/EnemySprites/lupus_sprite.tscn" id="7_istiu"]
-[ext_resource type="Shader" uid="uid://cdhg26rdlj0dq" path="res://Source/hit_flash.gdshader" id="8_h3cwn"]
+[ext_resource type="Shader" uid="uid://cdhg26rdlj0dq" path="res://Source/Shaders/hit_flash.gdshader" id="8_h3cwn"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_ayy6r"]
 shader = ExtResource("2_oouby")

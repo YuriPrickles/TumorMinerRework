@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://bj0a4p32h6mvk"]
 
 [ext_resource type="PackedScene" uid="uid://c6v8kcfr3mjg7" path="res://Source/enemy_sprite.tscn" id="1_bqevb"]
-[ext_resource type="Shader" uid="uid://cdhg26rdlj0dq" path="res://Source/hit_flash.gdshader" id="2_k6hag"]
+[ext_resource type="Shader" uid="uid://cdhg26rdlj0dq" path="res://Source/Shaders/hit_flash.gdshader" id="2_k6hag"]
 [ext_resource type="Texture2D" uid="uid://b80ab8k32ky" path="res://Assets/Graphics/Gameplay/Enemies/lupus.png" id="3_4l5a6"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_bqevb"]

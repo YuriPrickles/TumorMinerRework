@@ -2,7 +2,7 @@
 
 [ext_resource type="PackedScene" uid="uid://cr5c3wmtrsm7q" path="res://Source/interactable.tscn" id="1_2xfvy"]
 [ext_resource type="Script" uid="uid://cqlhnnopl4hlk" path="res://Source/Interactables/ladder.gd" id="2_lcc81"]
-[ext_resource type="Shader" uid="uid://c0jfts5eio0ij" path="res://Source/outline.gdshader" id="3_shf7l"]
+[ext_resource type="Shader" uid="uid://c0jfts5eio0ij" path="res://Source/Shaders/outline.gdshader" id="3_shf7l"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_shf7l"]
 resource_local_to_scene = true

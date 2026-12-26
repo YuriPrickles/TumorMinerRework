@@ -3,7 +3,7 @@
 [ext_resource type="Script" uid="uid://bvnqdx7s5itc4" path="res://Source/boss_intro.gd" id="1_3o8hv"]
 [ext_resource type="Texture2D" uid="uid://dfmifqghrvd5s" path="res://Assets/Temporary/lupus_intro.png" id="2_ii71g"]
 [ext_resource type="PackedScene" uid="uid://bj0a4p32h6mvk" path="res://Source/EnemySprites/lupus_sprite.tscn" id="3_rdnue"]
-[ext_resource type="Shader" uid="uid://cdhg26rdlj0dq" path="res://Source/hit_flash.gdshader" id="4_5pweg"]
+[ext_resource type="Shader" uid="uid://cdhg26rdlj0dq" path="res://Source/Shaders/hit_flash.gdshader" id="4_5pweg"]
 [ext_resource type="Texture2D" uid="uid://c2xujkto4rrrt" path="res://Assets/Temporary/lupus_introcard.png" id="5_ebcsl"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_3o8hv"]

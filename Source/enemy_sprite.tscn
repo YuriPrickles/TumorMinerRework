@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://c6v8kcfr3mjg7"]
 
 [ext_resource type="Script" uid="uid://c24dg3skkdwgr" path="res://Source/enemy_sprite.gd" id="1_twp3g"]
-[ext_resource type="Material" uid="uid://dmji6gcg7u430" path="res://Resources/hit_flash_shader_material.tres" id="2_twp3g"]
+[ext_resource type="Material" uid="uid://dmji6gcg7u430" path="res://Resources/shaders/hit_flash_shader_material.tres" id="2_twp3g"]
 
 [sub_resource type="Animation" id="Animation_twp3g"]
 length = 0.001

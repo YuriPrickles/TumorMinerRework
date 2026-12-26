@@ -2,7 +2,7 @@
 
 [ext_resource type="PackedScene" uid="uid://cr5c3wmtrsm7q" path="res://Source/interactable.tscn" id="1_u627d"]
 [ext_resource type="Script" uid="uid://b4m3kr1wdwnig" path="res://Source/Interactables/rejuvenator.gd" id="2_28mxo"]
-[ext_resource type="Shader" uid="uid://c0jfts5eio0ij" path="res://Source/outline.gdshader" id="3_ootx8"]
+[ext_resource type="Shader" uid="uid://c0jfts5eio0ij" path="res://Source/Shaders/outline.gdshader" id="3_ootx8"]
 [ext_resource type="Texture2D" uid="uid://b7f6bnf6jyovh" path="res://Assets/Graphics/Gameplay/Interactables/rejuvenator.png" id="4_ootx8"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_t5uwi"]
